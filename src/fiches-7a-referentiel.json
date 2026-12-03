@@ -1,0 +1,40 @@
+[
+  {
+    "id": "referentiel-competences",
+    "theme": "ressource",
+    "titre": "Le référentiel de l'enseignant spécialisé",
+    "resume": "Trois axes : exercer dans un dispositif inclusif, être expert de l'analyse des besoins, être personne ressource. C'est la grille de lecture de la commission.",
+    "sections": [
+      {
+        "h": "D'où il vient, à quoi il sert",
+        "t": "Le « référentiel des compétences caractéristiques d'un enseignant spécialisé » est annexé à la circulaire sur la formation et le CAPPEI.\n- Il **complète** le référentiel des métiers du professorat et de l'éducation (arrêté du 1er juillet 2013) : l'enseignant spécialisé reste d'abord un professeur, qui maîtrise les compétences communes.\n- Il décrit les compétences **particulières et complémentaires** attendues de celui qui accède à une certification spécialisée.\n- Les épreuves sont appréciées au regard de ce référentiel ; pour la VAEP, la FAQ ministérielle précise que l'évaluation s'appuie sur l'ensemble du référentiel."
+      },
+      {
+        "h": "Axe 1 : exercer dans un dispositif d'éducation inclusive",
+        "t": "L'enseignant spécialisé exerce dans le contexte professionnel spécifique d'un dispositif d'éducation inclusive :\n- en contribuant à l'élaboration et à la mise en œuvre d'un projet d'établissement inclusif ;\n- en concevant son action pédagogique en articulation avec toutes les classes de l'établissement ;\n- en concevant avec d'autres enseignants des séquences d'enseignement et en co-intervenant dans le cadre de pratiques inclusives ;\n- en œuvrant à l'accessibilité des apprentissages, dans le cadre des programmes et du socle commun ;\n- en coopérant avec les différents acteurs et partenaires ;\n- en coordonnant des actions avec la communauté éducative."
+      },
+      {
+        "h": "Axe 2 : expert de l'analyse des besoins et des réponses",
+        "t": "Il exerce une fonction d'expert de l'analyse des besoins éducatifs particuliers et des réponses à construire :\n- en assurant une mission de prévention des difficultés d'apprentissage ;\n- en contribuant à l'élaboration de parcours de formation adaptés, visant l'insertion sociale et professionnelle ;\n- en se dotant de méthodes et d'outils d'évaluation adaptés ;\n- en définissant des stratégies d'apprentissage personnalisées et explicites ;\n- en adaptant les situations d'apprentissage, les supports d'enseignement et d'évaluation ;\n- en élaborant des projets individualisés, ou en y contribuant, dans une perspective de parcours de réussite."
+      },
+      {
+        "h": "Axe 3 : personne ressource pour l'éducation inclusive",
+        "t": "Il exerce une fonction de personne ressource dans des situations diverses :\n- en s'appropriant et en diffusant les enjeux éthiques et sociétaux de l'école inclusive ;\n- en répondant aux demandes de conseil sur l'élaboration de réponses pédagogiques concertées ;\n- en mobilisant les cadres législatif et réglementaire ;\n- en connaissant la diversité des partenaires et en coopérant avec eux ;\n- en construisant des relations professionnelles avec les familles, associées au parcours de formation ;\n- en concevant et en mettant en œuvre des modalités de co-intervention ;\n- en construisant et en animant des actions de sensibilisation et d'information, en participant à des actions de formation ;\n- en prévenant l'apparition de difficultés chez les élèves ayant une fragilité particulière."
+      },
+      {
+        "h": "S'en servir pour préparer les épreuves",
+        "t": "- **Épreuve 1** : elle mobilise surtout l'axe 2 (évaluer, adapter, expliciter) et l'axe 1 (accessibilité dans le cadre des programmes, articulation avec les classes).\n- **Épreuve 2** : le dossier montre la fonction d'expert (axe 2) et votre inscription dans un collectif (axe 1).\n- **Épreuve 3** : elle porte directement sur l'axe 3.\nUn exercice utile : pour chaque item, notez une situation vécue qui l'illustre. Les items restés vides désignent ce qu'il vous reste à travailler, ou à aller chercher dans votre pratique."
+      }
+    ],
+    "oral": [
+      "Savoir nommer les trois axes sans hésiter, et situer chacune de ses réponses dans l'un d'eux.",
+      "Expert ne veut pas dire seul compétent : l'expertise porte sur l'analyse des besoins, pas sur la prise en charge exclusive des élèves.",
+      "La prévention figure dans deux axes : elle ne concerne pas seulement le RASED.",
+      "Le premier verbe du référentiel est « contribuer » : l'enseignant spécialisé agit sur le projet de l'établissement, pas à côté."
+    ],
+    "sources": [
+      {"l": "Référentiel des compétences caractéristiques d'un enseignant spécialisé, reproduit dans le vademecum ministériel « Se former et obtenir le CAPPEI » (Éduscol)", "u": "https://eduscol.education.fr/document/21169/download"},
+      {"l": "FAQ ministérielle « VAEP – CAPPEI », DGESCO, juin 2024 (Éduscol)", "u": "https://eduscol.education.fr/document/58911/download"}
+    ]
+  }
+]

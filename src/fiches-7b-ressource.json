@@ -1,0 +1,86 @@
+[
+  {
+    "id": "personne-ressource",
+    "theme": "ressource",
+    "titre": "Le rôle de personne ressource",
+    "resume": "Aider les collègues et les partenaires à répondre eux-mêmes aux besoins des élèves, sans devenir le spécialiste auquel on délègue.",
+    "sections": [
+      {
+        "h": "Ce que le rôle recouvre",
+        "t": "L'enseignant spécialisé n'intervient pas seulement auprès des élèves. Il met ses connaissances au service de la communauté éducative pour que l'école, dans son ensemble, devienne plus accessible. Concrètement :\n- informer et sensibiliser : expliquer un trouble, un dispositif, une procédure à des collègues, à des AESH, à des parents ;\n- conseiller : aider un collègue à analyser une situation et à choisir des adaptations ;\n- outiller : proposer des supports, des démarches, des ressources ;\n- contribuer aux projets et aux instances : équipe éducative, équipe de suivi de la scolarisation, conseils de cycle, projet d'école ou d'établissement ;\n- faire le lien avec les partenaires : familles, médico-social, soin."
+      },
+      {
+        "h": "Une posture",
+        "t": "La personne ressource ne fait pas à la place. Elle part de la demande du collègue et de ce qu'il fait déjà, elle analyse avec lui, elle propose plusieurs pistes et elle le laisse choisir. Sa légitimité tient à sa connaissance des élèves, des textes et des gestes professionnels, et non à une position hiérarchique : elle n'évalue pas ses collègues.\nDeux dérives sont à connaître : l'expert qui prescrit des solutions sans tenir compte des contraintes de la classe, et le recours qui prend l'élève en charge à part, ce qui dispense la classe de s'adapter."
+      },
+      {
+        "h": "Pour la troisième épreuve",
+        "t": "Une action solide se raconte en cinq temps : le besoin ou la demande de départ et la façon dont il a été repéré ; les destinataires ; les partenaires associés ; ce qui a été fait ; les effets observés et ce qui en reste. Le jury attend que vous montriez votre connaissance des modalités de scolarisation et que vous sachiez situer votre action dans le fonctionnement de l'école ou de l'établissement."
+      }
+    ],
+    "oral": [
+      "Comment définissez-vous le rôle de personne ressource ?",
+      "Quelle différence faites-vous entre conseiller un collègue et faire à sa place ?",
+      "Un collègue vous dit qu'il ne peut pas accueillir tel élève dans sa classe : que faites-vous ?",
+      "Comment mesurez-vous l'effet de votre action sur les pratiques de l'équipe ?"
+    ],
+    "sources": []
+  },
+  {
+    "id": "coenseignement",
+    "theme": "ressource",
+    "titre": "Co-intervention et co-enseignement",
+    "resume": "Deux enseignants pour un même groupe : la forme choisie dépend de l'objectif, et elle se prépare à deux.",
+    "sections": [
+      {
+        "h": "Trois façons d'intervenir",
+        "t": "- **Le regroupement hors de la classe** : l'enseignant spécialisé travaille avec un petit groupe dans un autre lieu. Il permet un travail intensif, mais éloigne l'élève de sa classe et du travail en cours.\n- **La co-intervention** : les deux enseignants sont dans le même lieu, chacun avec un groupe et une tâche distincts.\n- **Le co-enseignement** : les deux enseignants partagent la responsabilité de la même séance, pour tous les élèves, de la préparation à l'évaluation."
+      },
+      {
+        "h": "Six configurations de co-enseignement",
+        "t": "La typologie la plus citée, celle de Friend et Cook, distingue :\n- l'un enseigne, l'autre observe ;\n- l'un enseigne, l'autre apporte une aide individuelle ;\n- l'enseignement en ateliers, les élèves tournant d'un poste à l'autre ;\n- l'enseignement en parallèle, la classe étant partagée en deux groupes qui travaillent le même contenu ;\n- l'enseignement alternatif, l'un des deux prenant un petit groupe pour un temps de préparation, de reprise ou d'approfondissement ;\n- l'enseignement en tandem, les deux menant ensemble la séance.\nAucune n'est meilleure en soi. Si l'un des deux reste toujours dans le rôle de celui qui aide, le dispositif reproduit une aide individuelle dans la classe."
+      },
+      {
+        "h": "Conditions de réussite",
+        "t": "Un temps de préparation commun, des objectifs partagés pour tous les élèves, une répartition des rôles explicite et qui change d'une séance à l'autre, un bilan après la séance. Pour l'enseignant spécialisé, le co-enseignement est aussi un levier de personne ressource : les adaptations pensées pour quelques élèves profitent à la classe et restent dans la pratique du collègue."
+      }
+    ],
+    "oral": [
+      "Pourquoi avez-vous choisi de travailler dans la classe, ou au contraire en regroupement ?",
+      "Comment préparez-vous une séance avec l'enseignant de la classe ?",
+      "Quelle différence faites-vous entre co-intervention et co-enseignement ?"
+    ],
+    "sources": [
+      { "l": "M. Friend et L. Cook, Interactions: Collaboration Skills for School Professionals" },
+      { "l": "P. Tremblay, Inclusion scolaire : dispositifs et pratiques pédagogiques, De Boeck, 2012" }
+    ]
+  },
+  {
+    "id": "analyse-reflexive",
+    "theme": "ressource",
+    "titre": "Analyser sa pratique",
+    "resume": "Le jury ne cherche pas une séance parfaite : il cherche un professionnel capable d'expliquer ses choix et d'en tirer des enseignements.",
+    "sections": [
+      {
+        "h": "Le praticien réflexif",
+        "t": "Donald Schön distingue la réflexion dans l'action, quand le professionnel ajuste sa conduite en cours de route, et la réflexion sur l'action, quand il revient après coup sur ce qui s'est passé pour le comprendre. Les trois épreuves du CAPPEI sollicitent cette seconde forme : l'entretien après la séance, le dossier de pratique professionnelle, la présentation d'une action."
+      },
+      {
+        "h": "Une démarche en quatre temps",
+        "t": "- **Décrire** : ce qui était prévu, ce qui s'est passé, ce que les élèves ont réellement fait et dit. Des faits, pas des impressions.\n- **Analyser** : expliquer l'écart entre le prévu et le réalisé, en mobilisant des connaissances : besoins des élèves, didactique, cadre institutionnel, références théoriques.\n- **Évaluer** : ce que les élèves ont appris, et sur quels indices on s'appuie pour le dire.\n- **Réguler** : ce que l'on modifierait, et pourquoi."
+      },
+      {
+        "h": "Devant la commission",
+        "t": "Reconnaître une limite de sa séance et proposer une alternative argumentée est une preuve de compétence, pas un aveu de faiblesse. À l'inverse, défendre tous ses choix ou tout remettre en cause sont deux façons de ne pas analyser.\nUne référence théorique se justifie par ce qu'elle a changé dans la pratique : citez moins d'auteurs, mais sachez dire comment chacun se traduit dans la classe."
+      }
+    ],
+    "oral": [
+      "Quel écart constatez-vous entre ce que vous aviez prévu et ce qui s'est passé ?",
+      "Si vous deviez refaire cette séance, que changeriez-vous ?",
+      "Qu'est-ce qui a le plus changé dans votre pratique depuis le début de la formation ?"
+    ],
+    "sources": [
+      { "l": "D. A. Schön, Le praticien réflexif, Éditions Logiques, 1994" }
+    ]
+  }
+]

@@ -1,0 +1,457 @@
+[
+ {
+  "id": "dis-01",
+  "theme": "dispositifs",
+  "fiche": "modalites-scolarisation",
+  "q": "Qu'appelle-t-on l'établissement de référence d'un élève en situation de handicap ?",
+  "choix": [
+   "L'école ou l'établissement le plus proche de son domicile, où il est inscrit",
+   "L'établissement médico-social qui le suit",
+   "L'école où est implantée l'ULIS la plus proche",
+   "Le siège de la MDPH de son département"
+  ],
+  "exp": "Tout enfant est inscrit dans l'école la plus proche de son domicile. Cette inscription est conservée même s'il est orienté ailleurs."
+ },
+ {
+  "id": "dis-02",
+  "theme": "dispositifs",
+  "fiche": "modalites-scolarisation",
+  "q": "Qui décide de l'orientation d'un élève vers une ULIS ou un établissement médico-social ?",
+  "choix": [
+   "La CDAPH",
+   "Le DASEN",
+   "Le conseil des maîtres",
+   "L'enseignant référent"
+  ],
+  "exp": "La CDAPH décide de l'orientation, après évaluation par l'équipe pluridisciplinaire et avec l'accord de la famille."
+ },
+ {
+  "id": "dis-03",
+  "theme": "dispositifs",
+  "fiche": "modalites-scolarisation",
+  "q": "La CDAPH a notifié une orientation en ULIS. Qui affecte l'élève dans un dispositif précis ?",
+  "choix": [
+   "Le DASEN",
+   "La CDAPH",
+   "Le coordonnateur de l'ULIS",
+   "Le maire"
+  ],
+  "exp": "L'orientation relève de la CDAPH ; l'affectation relève du DASEN, selon les besoins de l'élève et les places disponibles."
+ },
+ {
+  "id": "dis-04",
+  "theme": "dispositifs",
+  "fiche": "modalites-scolarisation",
+  "q": "Où le choix du mode de communication d'un élève sourd est-il inscrit ?",
+  "choix": [
+   "Dans son PPS",
+   "Dans son PAI",
+   "Dans le projet d'école",
+   "Dans le règlement intérieur"
+  ],
+  "exp": "La famille choisit entre communication bilingue et communication en langue française ; ce choix figure dans le PPS."
+ },
+ {
+  "id": "dis-05",
+  "theme": "dispositifs",
+  "fiche": "ulis",
+  "q": "Quelle est la classe de référence d'un élève qui bénéficie de l'ULIS ?",
+  "choix": [
+   "La classe ordinaire correspondant approximativement à sa classe d'âge",
+   "Le regroupement de l'ULIS",
+   "La classe où il y a le moins d'élèves",
+   "La classe de l'enseignant coordonnateur"
+  ],
+  "exp": "L'élève est inscrit dans une classe ordinaire, conformément à son PPS, et vient en regroupement dans l'ULIS autant que de besoin."
+ },
+ {
+  "id": "dis-06",
+  "theme": "dispositifs",
+  "fiche": "ulis",
+  "q": "Quel est l'effectif maximal d'une ULIS école ?",
+  "choix": [
+   "12 élèves",
+   "8 élèves",
+   "15 élèves",
+   "20 élèves"
+  ],
+  "exp": "12 au maximum à l'école ; 10 au maximum au collège et au lycée général et technologique."
+ },
+ {
+  "id": "dis-07",
+  "theme": "dispositifs",
+  "fiche": "ulis",
+  "q": "Quel est l'effectif maximal d'une ULIS collège ?",
+  "choix": [
+   "10 élèves",
+   "12 élèves",
+   "16 élèves",
+   "7 élèves"
+  ],
+  "exp": "10 élèves au maximum au collège ; 12 à l'école."
+ },
+ {
+  "id": "dis-08",
+  "theme": "dispositifs",
+  "fiche": "ulis",
+  "q": "Que désigne l'expression « AESH-co » ?",
+  "choix": [
+   "L'AESH affecté au dispositif ULIS, qui apporte une aide collective",
+   "Un AESH partagé entre deux écoles",
+   "Le coordonnateur des AESH du PIAL",
+   "Un AESH qui co-enseigne"
+  ],
+  "exp": "Un AESH est affecté à l'ULIS. Sauf besoin particulier, l'élève orienté en ULIS n'a donc pas besoin d'un AESH individuel."
+ },
+ {
+  "id": "dis-09",
+  "theme": "dispositifs",
+  "fiche": "ulis",
+  "q": "Quelle circulaire encadre les ULIS ?",
+  "choix": [
+   "La circulaire n° 2015-129 du 21 août 2015",
+   "La circulaire n° 2014-107 du 18 août 2014",
+   "La circulaire n° 2015-176 du 28 octobre 2015",
+   "La circulaire n° 2015-016 du 22 janvier 2015"
+  ],
+  "exp": "2015-129 : ULIS. 2014-107 : RASED. 2015-176 : SEGPA. 2015-016 : PAP."
+ },
+ {
+  "id": "dis-10",
+  "theme": "dispositifs",
+  "fiche": "ulis",
+  "q": "Une famille refuse l'orientation en ULIS notifiée par la CDAPH. Que se passe-t-il ?",
+  "choix": [
+   "L'élève reste scolarisé dans son école de référence",
+   "L'élève est affecté d'office par le DASEN",
+   "L'élève est orienté en établissement médico-social",
+   "Le PPS est annulé"
+  ],
+  "exp": "L'orientation suppose l'accord des parents. En cas de refus, l'élève reste dans son école de référence et la famille peut demander d'autres modalités."
+ },
+ {
+  "id": "dis-11",
+  "theme": "dispositifs",
+  "fiche": "segpa-erea",
+  "q": "À quels élèves la SEGPA s'adresse-t-elle ?",
+  "choix": [
+   "Aux élèves présentant des difficultés scolaires graves et persistantes",
+   "Aux élèves reconnus en situation de handicap uniquement",
+   "Aux élèves allophones nouvellement arrivés",
+   "Aux élèves à haut potentiel"
+  ],
+  "exp": "La SEGPA relève de la grande difficulté scolaire, lorsque les actions de prévention, d'aide et de soutien n'ont pas suffi."
+ },
+ {
+  "id": "dis-12",
+  "theme": "dispositifs",
+  "fiche": "segpa-erea",
+  "q": "Quelle commission examine le dossier d'orientation en SEGPA d'un élève qui n'est pas en situation de handicap ?",
+  "choix": [
+   "La CDOEA",
+   "La CDAPH",
+   "Le conseil d'école",
+   "Le principal du collège"
+  ],
+  "exp": "La CDOEA examine le dossier et rend un avis ; le DASEN décide, avec l'accord des parents. La CDAPH est compétente pour les élèves en situation de handicap."
+ },
+ {
+  "id": "dis-13",
+  "theme": "dispositifs",
+  "fiche": "segpa-erea",
+  "q": "Quel diplôme atteste les acquis de l'élève en fin de SEGPA ?",
+  "choix": [
+   "Le certificat de formation générale (CFG)",
+   "Le baccalauréat professionnel",
+   "Le CAPPEI",
+   "Le brevet de technicien"
+  ],
+  "exp": "La SEGPA prépare au CFG ; les élèves peuvent aussi présenter le diplôme national du brevet, plutôt dans sa série professionnelle."
+ },
+ {
+  "id": "dis-14",
+  "theme": "dispositifs",
+  "fiche": "segpa-erea",
+  "q": "Que recouvre le sigle EGPA ?",
+  "choix": [
+   "Les SEGPA et les EREA",
+   "Les ULIS et les SEGPA",
+   "Les IME et les ITEP",
+   "Les RASED et les ULIS"
+  ],
+  "exp": "Les enseignements généraux et professionnels adaptés regroupent les SEGPA et les EREA (ou LEA)."
+ },
+ {
+  "id": "dis-15",
+  "theme": "dispositifs",
+  "fiche": "segpa-erea",
+  "q": "Quelle particularité l'EREA peut-il proposer ?",
+  "choix": [
+   "Un internat éducatif",
+   "Une équipe de soins intégrée",
+   "Un effectif limité à 7 élèves",
+   "Une scolarité sans programme"
+  ],
+  "exp": "L'EREA propose si nécessaire un internat éducatif, cadre de socialisation et d'accompagnement global."
+ },
+ {
+  "id": "dis-16",
+  "theme": "dispositifs",
+  "fiche": "rased",
+  "q": "Auprès de quels élèves le RASED intervient-il ?",
+  "choix": [
+   "Les élèves de l'école primaire, de la maternelle au CM2",
+   "Les collégiens de SEGPA",
+   "Uniquement les élèves qui ont un PPS",
+   "Les élèves de lycée professionnel"
+  ],
+  "exp": "Le RASED intervient à l'école maternelle et élémentaire. Il ne s'adresse pas spécifiquement aux élèves en situation de handicap."
+ },
+ {
+  "id": "dis-17",
+  "theme": "dispositifs",
+  "fiche": "rased",
+  "q": "Qui compose un RASED ?",
+  "choix": [
+   "Des enseignants spécialisés et des psychologues de l'Éducation nationale",
+   "Des AESH et des éducateurs",
+   "Des orthophonistes et des médecins",
+   "Des enseignants référents"
+  ],
+  "exp": "Enseignants spécialisés chargés de l'aide à dominante pédagogique ou relationnelle, et psychologues de l'Éducation nationale."
+ },
+ {
+  "id": "dis-18",
+  "theme": "dispositifs",
+  "fiche": "rased",
+  "q": "Que doit comporter tout projet d'aide spécialisée ?",
+  "choix": [
+   "Un document écrit précisant objectifs, démarche, durée estimée et modalités d'évaluation",
+   "Une notification de la CDAPH",
+   "Un avis du médecin de l'Éducation nationale",
+   "Une convention avec un établissement médico-social"
+  ],
+  "exp": "Le projet d'aide spécialisée est écrit ; les parents sont informés et associés, et leur accord est requis."
+ },
+ {
+  "id": "dis-19",
+  "theme": "dispositifs",
+  "fiche": "rased",
+  "q": "Un élève a des difficultés à comprendre et à apprendre, sans difficulté de comportement. Quelle aide du RASED est indiquée ?",
+  "choix": [
+   "L'aide à dominante pédagogique",
+   "L'aide à dominante relationnelle",
+   "Une aide humaine",
+   "Un PAI"
+  ],
+  "exp": "L'aide à dominante pédagogique vise les méthodes de travail et l'appropriation des savoirs ; l'aide à dominante relationnelle vise le rapport de l'élève aux exigences de l'école."
+ },
+ {
+  "id": "dis-20",
+  "theme": "dispositifs",
+  "fiche": "rased",
+  "q": "Quelle circulaire fixe le fonctionnement des RASED ?",
+  "choix": [
+   "La circulaire n° 2014-107 du 18 août 2014",
+   "La circulaire n° 2015-129 du 21 août 2015",
+   "La circulaire n° 2016-117 du 8 août 2016",
+   "La circulaire n° 2017-026 du 14 février 2017"
+  ],
+  "exp": "2014-107 : RASED. 2015-129 : ULIS. 2016-117 : parcours de formation des élèves en situation de handicap. 2017-026 : CAPPEI."
+ },
+ {
+  "id": "dis-21",
+  "theme": "dispositifs",
+  "fiche": "ue-esms",
+  "q": "Quel établissement accueille des jeunes dont les troubles du comportement perturbent gravement la socialisation et l'accès aux apprentissages ?",
+  "choix": [
+   "L'ITEP",
+   "L'IEM",
+   "L'IME",
+   "L'EEAP"
+  ],
+  "exp": "ITEP : institut thérapeutique, éducatif et pédagogique. IEM : déficience motrice. IME : déficience intellectuelle. EEAP : polyhandicap."
+ },
+ {
+  "id": "dis-22",
+  "theme": "dispositifs",
+  "fiche": "ue-esms",
+  "q": "Qu'est-ce qu'une unité d'enseignement externalisée ?",
+  "choix": [
+   "L'unité d'enseignement d'un établissement médico-social implantée dans une école ou un établissement scolaire",
+   "Une ULIS installée dans un IME",
+   "Une classe du CNED",
+   "Un service de soins à domicile"
+  ],
+  "exp": "L'UEE scolarise dans une école ordinaire des élèves accueillis par un établissement médico-social."
+ },
+ {
+  "id": "dis-23",
+  "theme": "dispositifs",
+  "fiche": "ue-esms",
+  "q": "Qui prononce l'admission d'un élève dans un établissement médico-social, une fois l'orientation notifiée ?",
+  "choix": [
+   "Le directeur de l'établissement, dans la limite des places",
+   "La CDAPH",
+   "Le DASEN",
+   "L'enseignant référent"
+  ],
+  "exp": "La CDAPH oriente ; la famille contacte les établissements ; le directeur valide l'admission selon les places."
+ },
+ {
+  "id": "dis-24",
+  "theme": "dispositifs",
+  "fiche": "ue-esms",
+  "q": "Que permet le fonctionnement en « dispositif intégré » ?",
+  "choix": [
+   "Faire évoluer les modalités d'accompagnement sans nouvelle décision de la CDAPH, avec l'accord de la famille",
+   "Se passer de PPS",
+   "Affecter un élève sans notification",
+   "Remplacer l'enseignant par un éducateur"
+  ],
+  "exp": "En dispositif intégré (DITEP, DIME…), l'accompagnement s'ajuste aux besoins du jeune dès lors que la famille et l'équipe sont d'accord."
+ },
+ {
+  "id": "dis-25",
+  "theme": "dispositifs",
+  "fiche": "ue-esms",
+  "q": "Un élève scolarisé en IME a-t-il un enseignant référent ?",
+  "choix": [
+   "Oui, comme tout élève en situation de handicap, quel que soit son lieu de scolarisation",
+   "Non, le directeur de l'IME en tient lieu",
+   "Seulement s'il est en temps partagé",
+   "Seulement jusqu'à 16 ans"
+  ],
+  "exp": "L'enseignant référent réunit l'ESS quels que soient le lieu et le mode de scolarisation."
+ },
+ {
+  "id": "dis-26",
+  "theme": "dispositifs",
+  "fiche": "autisme-tnd-dispositifs",
+  "q": "Combien d'enfants une UEMA accueille-t-elle au maximum ?",
+  "choix": [
+   "Sept",
+   "Dix",
+   "Douze",
+   "Quinze"
+  ],
+  "exp": "L'UEMA accueille sept enfants au maximum, à partir de 3 ans, pour trois ans au plus."
+ },
+ {
+  "id": "dis-27",
+  "theme": "dispositifs",
+  "fiche": "autisme-tnd-dispositifs",
+  "q": "Où une UEEA est-elle implantée ?",
+  "choix": [
+   "Dans une école élémentaire",
+   "Dans un IME",
+   "Dans un collège",
+   "Dans un hôpital de jour"
+  ],
+  "exp": "L'unité d'enseignement en élémentaire autisme accueille de sept à dix élèves de 6 à 11 ans dans une école élémentaire."
+ },
+ {
+  "id": "dis-28",
+  "theme": "dispositifs",
+  "fiche": "autisme-tnd-dispositifs",
+  "q": "Dans un dispositif d'autorégulation, où les élèves sont-ils scolarisés ?",
+  "choix": [
+   "Dans leur classe de référence",
+   "Dans une classe séparée à temps plein",
+   "Dans l'établissement médico-social",
+   "À domicile"
+  ],
+  "exp": "Les élèves restent dans leur classe ; l'équipe médico-sociale installée dans l'établissement travaille avec eux et avec les enseignants."
+ },
+ {
+  "id": "dis-29",
+  "theme": "dispositifs",
+  "fiche": "autisme-tnd-dispositifs",
+  "q": "Qui décide de l'orientation d'un élève vers une UEMA ou une UEEA ?",
+  "choix": [
+   "La CDAPH",
+   "Le directeur de l'école",
+   "L'établissement médico-social porteur",
+   "L'IEN de circonscription"
+  ],
+  "exp": "Comme pour les autres dispositifs relevant de la compensation, l'orientation est décidée par la CDAPH."
+ },
+ {
+  "id": "dis-30",
+  "theme": "dispositifs",
+  "fiche": "pial-pas",
+  "q": "Quelle est la fonction du PIAL ?",
+  "choix": [
+   "Coordonner les moyens d'aide humaine sur un secteur",
+   "Décider des orientations en ULIS",
+   "Rédiger les PPS",
+   "Former les enseignants spécialisés"
+  ],
+  "exp": "Le pôle inclusif d'accompagnement localisé organise l'accompagnement par les AESH des élèves notifiés, à l'échelle d'un groupe d'écoles et d'établissements."
+ },
+ {
+  "id": "dis-31",
+  "theme": "dispositifs",
+  "fiche": "pial-pas",
+  "q": "De qui le binôme d'un pôle d'appui à la scolarité (PAS) est-il composé ?",
+  "choix": [
+   "Un enseignant coordonnateur et un éducateur du secteur médico-social",
+   "Un AESH et un enseignant référent",
+   "Un médecin et un psychologue",
+   "Un IEN et un directeur d'école"
+  ],
+  "exp": "Le PAS associe l'Éducation nationale et le médico-social pour une réponse de premier niveau."
+ },
+ {
+  "id": "dis-32",
+  "theme": "dispositifs",
+  "fiche": "pial-pas",
+  "q": "Le PAS intervient-il seulement après une reconnaissance de handicap ?",
+  "choix": [
+   "Non, il apporte une réponse de premier niveau sans attendre une reconnaissance de handicap",
+   "Oui, après notification de la CDAPH",
+   "Oui, après avis du médecin de l'Éducation nationale",
+   "Oui, après une ESS"
+  ],
+  "exp": "C'est sa raison d'être : répondre vite, avec les ressources disponibles, et accompagner la famille vers la MDPH si cela ne suffit pas."
+ },
+ {
+  "id": "dis-33",
+  "theme": "dispositifs",
+  "fiche": "pial-pas",
+  "q": "Qui peut solliciter le PAS ?",
+  "choix": [
+   "Les parents, l'élève, un professeur, un directeur ou un chef d'établissement",
+   "Uniquement la MDPH",
+   "Uniquement l'enseignant référent",
+   "Uniquement l'IEN-ASH"
+  ],
+  "exp": "Le PAS peut être mobilisé directement par les familles comme par les professionnels de l'école."
+ },
+ {
+  "id": "dis-34",
+  "theme": "dispositifs",
+  "fiche": "apadhe",
+  "q": "À qui s'adresse l'APADHE ?",
+  "choix": [
+   "À l'élève empêché de suivre sa scolarité pour raison de santé",
+   "À l'élève exclu temporairement",
+   "À l'élève allophone",
+   "À tout élève en situation de handicap"
+  ],
+  "exp": "L'accompagnement pédagogique à domicile, à l'hôpital ou à l'école garantit la poursuite de la scolarité et le lien avec la classe."
+ },
+ {
+  "id": "dis-35",
+  "theme": "dispositifs",
+  "fiche": "apadhe",
+  "q": "Quel objectif l'APADHE poursuit-il en plus de la continuité des apprentissages ?",
+  "choix": [
+   "Maintenir le lien de l'élève avec sa classe et préparer son retour",
+   "Préparer une orientation en établissement médico-social",
+   "Remplacer le PPS",
+   "Évaluer le taux d'incapacité"
+  ],
+  "exp": "Limiter les ruptures, maintenir le lien social, relier famille, école et soignants, anticiper le retour en classe."
+ }
+]

@@ -1,0 +1,6 @@
+__pycache__/
+node_modules/
+essais/sessions.json
+essais/vues/
+.env
+*.local

@@ -1,0 +1,241 @@
+[
+  {
+    "id": "bep-notion",
+    "theme": "bep",
+    "titre": "Les besoins éducatifs particuliers",
+    "resume": "Raisonner à partir de ce dont l'élève a besoin pour apprendre, et non à partir de son diagnostic.",
+    "sections": [
+      {
+        "h": "D'où vient la notion",
+        "t": "L'expression vient du rapport Warnock (Royaume-Uni, 1978), qui propose de parler de besoins éducatifs particuliers plutôt que de catégories de handicap. La Déclaration de Salamanque (UNESCO, 1994) la reprend et pose que l'école ordinaire doit accueillir tous les enfants.\nEn France, la notion couvre une population large : élèves en situation de handicap, élèves malades, élèves en grande difficulté scolaire, élèves allophones nouvellement arrivés, enfants de familles itinérantes et de voyageurs, élèves à haut potentiel, mineurs scolarisés en milieu pénitentiaire."
+      },
+      {
+        "h": "Du trouble au besoin",
+        "t": "Un diagnostic ne dit pas ce qu'il faut faire en classe. Deux élèves qui ont le même trouble peuvent avoir des besoins différents, et deux élèves sans diagnostic commun peuvent avoir le même besoin.\nLa démarche de l'enseignant spécialisé suit quatre temps :\n- observer l'élève en situation d'apprentissage ;\n- repérer les obstacles qu'il rencontre et les points d'appui dont il dispose ;\n- formuler le besoin ;\n- choisir une réponse pédagogique, puis en évaluer l'effet."
+      },
+      {
+        "h": "Bien formuler un besoin",
+        "t": "Un besoin se formule du point de vue de l'élève et de l'apprentissage visé. « A besoin d'un AESH » nomme un moyen, pas un besoin. « A besoin que les consignes soient données une à une pour s'engager dans la tâche » nomme un besoin, auquel plusieurs moyens peuvent répondre : une consigne fractionnée, un support visuel, un pair tuteur, une aide humaine.\nCette formulation évite deux pièges : enfermer l'élève dans son diagnostic, et confondre le besoin avec la solution que l'on a déjà en tête."
+      }
+    ],
+    "oral": [
+      "Comment passez-vous de l'observation d'un élève à la formulation de ses besoins ?",
+      "Quelle différence faites-vous entre un trouble, une difficulté et un besoin ?",
+      "Donnez un exemple de besoin que vous avez identifié, et la réponse que vous y avez apportée."
+    ],
+    "sources": [
+      { "l": "Déclaration de Salamanque et cadre d'action pour l'éducation et les besoins spéciaux, UNESCO, 1994" },
+      { "l": "Rapport Warnock, Special Educational Needs, Royaume-Uni, 1978" }
+    ]
+  },
+  {
+    "id": "integration-inclusion",
+    "theme": "bep",
+    "titre": "De l'intégration à l'inclusion",
+    "resume": "Dans l'intégration, l'élève s'adapte à l'école. Dans l'inclusion, c'est l'école qui s'adapte à la diversité de ses élèves.",
+    "sections": [
+      {
+        "h": "Trois logiques successives",
+        "t": "- **Ségrégation** : les élèves handicapés sont scolarisés à part, dans des établissements ou des classes spécialisés.\n- **Intégration** : l'élève rejoint l'école ordinaire à condition de pouvoir s'y adapter ; les aides portent sur lui.\n- **Inclusion** : l'école est d'emblée celle de tous ; elle transforme son fonctionnement et ses pratiques pour être accessible, et compense ce qui ne peut pas l'être.\nLa loi du 11 février 2005 marque le passage vers la logique d'inclusion ; la loi du 8 juillet 2013 inscrit le principe de l'inclusion scolaire dans le code de l'éducation."
+      },
+      {
+        "h": "Modèle médical et modèle social",
+        "t": "Le modèle médical situe le handicap dans la personne : une déficience à soigner ou à rééduquer. Le modèle social le situe dans la rencontre entre une personne et un environnement qui fait obstacle.\nLa Classification internationale du fonctionnement, du handicap et de la santé (CIF, OMS, 2001) articule les deux : le handicap résulte de l'interaction entre un problème de santé et des facteurs contextuels, personnels et environnementaux. On parle pour cette raison de « situation de handicap » : la situation peut changer si l'environnement change."
+      },
+      {
+        "h": "Ce que cela change dans la classe",
+        "t": "L'enseignant ne se demande plus si l'élève « a le niveau » pour être là, mais ce qui, dans la situation proposée, fait obstacle à sa participation et à ses apprentissages. L'inclusion ne se réduit pas à la présence physique : elle vise la participation, l'appartenance au groupe et des apprentissages réels."
+      }
+    ],
+    "oral": [
+      "Quelle différence faites-vous entre intégration et inclusion ? Illustrez par une situation de votre pratique.",
+      "Un élève présent en classe est-il pour autant inclus ?",
+      "Pourquoi parle-t-on de « situation de handicap » ?"
+    ],
+    "sources": [
+      { "l": "Classification internationale du fonctionnement, du handicap et de la santé (CIF), OMS, 2001" }
+    ]
+  },
+  {
+    "id": "accessibilite-pedagogique",
+    "theme": "bep",
+    "titre": "Accessibilité, compensation, différenciation",
+    "resume": "L'accessibilité agit sur l'environnement pour tous ; la compensation répond aux besoins d'une personne ; la différenciation organise la classe pour que chacun atteigne l'objectif.",
+    "sections": [
+      {
+        "h": "Accessibilité et compensation",
+        "t": "Ce sont les deux piliers de la loi du 11 février 2005.\n- L'**accessibilité** rend l'environnement utilisable par tous, sans démarche individuelle : locaux, supports, consignes, organisation de la classe.\n- La **compensation** répond aux besoins propres d'une personne lorsque l'accessibilité ne suffit pas : aide humaine, matériel pédagogique adapté, orientation vers un dispositif. Elle relève d'une décision de la CDAPH.\nPour l'enseignant, l'accessibilité pédagogique vient en premier : plus la situation d'apprentissage est accessible, moins la compensation individuelle est nécessaire."
+      },
+      {
+        "h": "Différencier",
+        "t": "Différencier, c'est faire varier les moyens pour que tous les élèves atteignent un même objectif. On peut agir sur :\n- les contenus : ce sur quoi l'élève travaille pour atteindre l'objectif ;\n- les processus : les démarches, le guidage, le temps, les outils ;\n- les productions : la façon dont l'élève montre ce qu'il a appris ;\n- les structures : les modalités de travail et de regroupement.\nAdapter n'est pas renoncer : on aménage le chemin, on ne supprime pas l'objectif tant que ce n'est pas nécessaire."
+      },
+      {
+        "h": "La conception universelle de l'apprentissage",
+        "t": "La conception universelle de l'apprentissage (CUA) consiste à prévoir dès la préparation une situation utilisable par le plus grand nombre, au lieu d'adapter après coup pour quelques-uns. Elle repose sur trois principes : offrir plusieurs moyens d'engagement (le pourquoi de l'apprentissage), plusieurs moyens de représentation (le quoi) et plusieurs moyens d'action et d'expression (le comment)."
+      }
+    ],
+    "oral": [
+      "Dans votre séance, qu'est-ce qui relève de l'accessibilité pour tous et qu'est-ce qui relève d'une adaptation individuelle ?",
+      "Comment évitez-vous que l'adaptation abaisse l'exigence ?",
+      "Qu'apporte la conception universelle de l'apprentissage par rapport à la différenciation ?"
+    ],
+    "sources": [
+      { "l": "Loi n° 2005-102 du 11 février 2005 pour l'égalité des droits et des chances, la participation et la citoyenneté des personnes handicapées" }
+    ]
+  },
+  {
+    "id": "etayage",
+    "theme": "bep",
+    "titre": "Étayage et médiation",
+    "resume": "Aider sans faire à la place : l'aide vise ce que l'élève sait presque faire, et elle est faite pour être retirée.",
+    "sections": [
+      {
+        "h": "La zone proximale de développement",
+        "t": "Pour Vygotski, l'apprentissage se joue dans l'écart entre ce que l'enfant réussit seul et ce qu'il réussit avec l'aide d'un adulte ou d'un pair plus avancé. Une tâche trop facile n'apprend rien ; une tâche hors de portée même avec aide décourage. L'enseignant cherche la tâche qui se trouve juste au-delà de ce que l'élève maîtrise."
+      },
+      {
+        "h": "Les six fonctions de l'étayage",
+        "t": "Bruner décrit ce que fait le tuteur :\n- l'enrôlement : susciter l'intérêt et l'adhésion de l'élève à la tâche ;\n- la réduction des degrés de liberté : simplifier la tâche pour la mettre à sa portée ;\n- le maintien de l'orientation : garder l'élève tourné vers le but ;\n- la signalisation des caractéristiques déterminantes : attirer son attention sur ce qui compte ;\n- le contrôle de la frustration : éviter que l'erreur ne devienne un échec ;\n- la démonstration : montrer un modèle de solution que l'élève pourra imiter."
+      },
+      {
+        "h": "Désétayer",
+        "t": "L'étayage est provisoire. Un élève qui ne réussit qu'avec l'adulte à ses côtés n'a pas encore appris. Le sur-étayage, qui consiste à faire à la place de l'élève pour qu'il réussisse la tâche, donne une réussite apparente et installe une dépendance. Retirer l'aide par étapes, et dire à l'élève ce qu'il sait maintenant faire seul, fait partie de l'enseignement."
+      },
+      {
+        "h": "Les gestes professionnels",
+        "t": "Dominique Bucheton décrit l'action de l'enseignant comme un « multi-agenda » de cinq préoccupations menées de front : le pilotage de la séance, l'atmosphère, le tissage (donner du sens, relier à ce qui précède), l'étayage, et les savoirs visés, qui en sont la cible. Ce cadre aide à analyser une séance : sur quoi mon attention s'est-elle portée, et qu'ai-je laissé de côté ?"
+      }
+    ],
+    "oral": [
+      "À quel moment de votre séance avez-vous étayé, et comment avez-vous prévu de retirer cette aide ?",
+      "Comment vous assurez-vous que l'aide de l'AESH ne se substitue pas à l'activité de l'élève ?",
+      "Qu'est-ce que le sur-étayage ? En avez-vous un exemple ?"
+    ],
+    "sources": [
+      { "l": "J. S. Bruner, Le développement de l'enfant : savoir faire, savoir dire, PUF, 1983" },
+      { "l": "L. S. Vygotski, Pensée et langage, 1934" },
+      { "l": "D. Bucheton et Y. Soulé, « Les gestes professionnels et le jeu des postures de l'enseignant dans la classe », Éducation et didactique, 2009" }
+    ]
+  },
+  {
+    "id": "tnd-tsla",
+    "theme": "bep",
+    "titre": "Troubles spécifiques du langage et des apprentissages",
+    "resume": "Les troubles « dys » sont durables et touchent une fonction précise chez un enfant dont l'intelligence est préservée.",
+    "sections": [
+      {
+        "h": "De quoi parle-t-on",
+        "t": "Les troubles spécifiques du langage et des apprentissages (TSLA) font partie des troubles du neurodéveloppement. Ils sont dits spécifiques parce qu'ils ne s'expliquent ni par une déficience intellectuelle, ni par un trouble sensoriel, ni par un manque de scolarisation. Ils sont durables : on ne les guérit pas, on apprend à les contourner.\n- **Dyslexie et dysorthographie** : trouble de l'acquisition de la lecture et de l'orthographe.\n- **Dyscalculie** : trouble de l'acquisition du nombre et du calcul.\n- **Dysphasie**, ou trouble développemental du langage : trouble du langage oral.\n- **Dyspraxie**, ou trouble développemental de la coordination : trouble de la planification et de l'automatisation des gestes ; elle s'accompagne souvent d'une dysgraphie.\nCes troubles sont fréquemment associés entre eux ou à un trouble de l'attention."
+      },
+      {
+        "h": "Le rôle de l'école",
+        "t": "L'enseignant ne pose pas de diagnostic : il repère, il décrit ce qu'il observe et il adapte. Le diagnostic relève de professionnels de santé.\nLe point commun de ces élèves est la double tâche : ce qui est automatique pour les autres (déchiffrer, former les lettres, poser un calcul) leur coûte une attention qui n'est plus disponible pour comprendre ou raisonner. Les adaptations cherchent à lever ce coût : lecture des consignes à voix haute, textes aérés, réduction de la quantité d'écrit, outil numérique, temps majoré, évaluation à l'oral."
+      },
+      {
+        "h": "Quel cadre",
+        "t": "Lorsque le trouble n'appelle pas de compensation décidée par la MDPH, les aménagements sont formalisés dans un plan d'accompagnement personnalisé (PAP). Si la famille saisit la MDPH et que le handicap est reconnu, ils s'inscrivent dans un projet personnalisé de scolarisation (PPS)."
+      }
+    ],
+    "oral": [
+      "Comment distinguez-vous une difficulté d'apprentissage d'un trouble spécifique ?",
+      "Un élève dyslexique de votre groupe doit lire un texte documentaire : que faites-vous ?",
+      "PAP ou PPS : sur quoi repose le choix ?"
+    ],
+    "sources": []
+  },
+  {
+    "id": "tsa",
+    "theme": "bep",
+    "titre": "Troubles du spectre de l'autisme",
+    "resume": "Deux domaines de signes, une très grande diversité de profils, et un besoin constant de prévisibilité et de clarté.",
+    "sections": [
+      {
+        "h": "Ce qui définit le trouble",
+        "t": "Le trouble du spectre de l'autisme (TSA) est un trouble du neurodéveloppement défini par deux ensembles de signes :\n- des difficultés persistantes de la communication et des interactions sociales ;\n- des comportements, des intérêts ou des activités restreints et répétitifs, auxquels se rattachent les particularités sensorielles (hypersensibilité ou hyposensibilité au bruit, à la lumière, au toucher).\nOn parle de spectre parce que les profils vont d'élèves sans langage oral avec un trouble du développement intellectuel associé à des élèves au langage élaboré et aux compétences scolaires élevées."
+      },
+      {
+        "h": "Besoins fréquents en classe",
+        "t": "- Prévisibilité : emploi du temps visuel, annonce des changements, routines.\n- Clarté : consignes courtes, explicites, sans implicite ni second degré ; un début et une fin visibles pour chaque tâche.\n- Structuration de l'espace et du temps : zones repérées, durée matérialisée.\n- Prise en compte du sensoriel : place dans la classe, possibilité de s'isoler, casque anti-bruit.\n- Enseignement explicite des habiletés sociales, que l'élève n'acquiert pas par simple imprégnation.\n- Appui sur les centres d'intérêt de l'élève pour l'engager.\nUn comportement difficile a une fonction : obtenir, éviter, communiquer une gêne. On cherche ce qui le déclenche avant de chercher à le faire cesser."
+      },
+      {
+        "h": "Repères institutionnels",
+        "t": "La Haute Autorité de santé recommande des interventions éducatives, comportementales et développementales, précoces et coordonnées avec la famille. La scolarisation s'appuie, selon les besoins, sur la classe ordinaire avec ou sans aide humaine, sur une ULIS, ou sur des unités d'enseignement spécifiques implantées dans les écoles et adossées au secteur médico-social."
+      }
+    ],
+    "oral": [
+      "Comment structurez-vous l'environnement pour un élève avec TSA ?",
+      "Face à une crise en classe, quelle est votre analyse et que faites-vous ?",
+      "Comment travaillez-vous avec les professionnels du médico-social qui suivent l'élève ?"
+    ],
+    "sources": []
+  },
+  {
+    "id": "tdah",
+    "theme": "bep",
+    "titre": "Trouble déficit de l'attention avec ou sans hyperactivité",
+    "resume": "Inattention, agitation, impulsivité : l'élève ne manque pas de volonté, il manque de moyens pour se réguler.",
+    "sections": [
+      {
+        "h": "Trois dimensions",
+        "t": "Le TDAH est un trouble du neurodéveloppement qui associe, à des degrés variables :\n- un déficit de l'attention : difficulté à maintenir son attention, à s'organiser, à terminer, oublis fréquents ;\n- une hyperactivité motrice : agitation, besoin de bouger ;\n- une impulsivité : difficulté à attendre, à différer une réponse, à inhiber un geste.\nLa forme avec inattention prédominante, sans agitation visible, passe souvent inaperçue. Les signes doivent être durables et présents dans plusieurs cadres de vie ; le diagnostic est médical."
+      },
+      {
+        "h": "Réponses pédagogiques",
+        "t": "- Placer l'élève près de l'enseignant, loin des sources de distraction.\n- Donner une consigne à la fois et la faire reformuler.\n- Fractionner les tâches et rendre le temps visible.\n- Autoriser le mouvement dans un cadre défini : responsabilités, matériel à manipuler, pauses.\n- Donner des retours immédiats et fréquents, et valoriser le comportement attendu plutôt que sanctionner chaque écart.\n- Outiller l'organisation : check-lists, cahier unique, routines.\nLes aménagements se formalisent le plus souvent dans un PAP, ou dans un PPS si le handicap est reconnu par la MDPH."
+      }
+    ],
+    "oral": [
+      "Comment gardez-vous engagé un élève dont l'attention décroche au bout de quelques minutes ?",
+      "Comment distinguez-vous ce que l'élève ne veut pas faire de ce qu'il ne peut pas faire ?"
+    ],
+    "sources": []
+  },
+  {
+    "id": "tdi",
+    "theme": "bep",
+    "titre": "Troubles des fonctions cognitives",
+    "resume": "L'élève apprend, mais plus lentement, avec un besoin durable de concret, de répétition et d'aide au transfert.",
+    "sections": [
+      {
+        "h": "De quoi parle-t-on",
+        "t": "L'Éducation nationale parle de troubles des fonctions cognitives ou mentales (TFC) ; les classifications médicales parlent de trouble du développement intellectuel (TDI). Celui-ci associe des limitations du fonctionnement intellectuel (raisonnement, abstraction, résolution de problèmes) et des limitations du comportement adaptatif (autonomie, vie sociale, vie quotidienne), apparues pendant le développement."
+      },
+      {
+        "h": "Besoins fréquents",
+        "t": "- Passer par la manipulation et le concret avant l'abstraction, et y rester plus longtemps.\n- Répéter et réactiver souvent : la mémorisation est plus lente et plus fragile.\n- Enseigner explicitement les stratégies que d'autres élèves découvrent seuls.\n- Travailler le transfert : une compétence acquise dans une situation n'est pas spontanément réutilisée dans une autre.\n- Stabiliser les supports et les consignes pour alléger la charge cognitive.\n- Viser l'autonomie dans la vie sociale et, à l'adolescence, le projet d'orientation et d'insertion.\nL'écart avec les élèves du même âge grandit avec le temps : les objectifs sont individualisés à partir des programmes et du socle commun, sans renoncer aux apprentissages fondamentaux."
+      }
+    ],
+    "oral": [
+      "Comment fixez-vous des objectifs d'apprentissage à un élève très éloigné du niveau de sa classe d'âge ?",
+      "Comment travaillez-vous le transfert d'une compétence d'un contexte à un autre ?"
+    ],
+    "sources": []
+  },
+  {
+    "id": "grande-difficulte",
+    "theme": "bep",
+    "titre": "La grande difficulté scolaire",
+    "resume": "Des difficultés graves et durables qui ne relèvent pas du handicap, et qui appellent d'abord une réponse dans la classe.",
+    "sections": [
+      {
+        "h": "Difficulté ordinaire, grande difficulté",
+        "t": "La difficulté fait partie de tout apprentissage. On parle de grande difficulté scolaire lorsque les difficultés sont graves, qu'elles durent, et que les aides apportées dans la classe n'ont pas suffi à les réduire. Elle ne relève pas, en soi, du champ du handicap et ne passe pas par la MDPH."
+      },
+      {
+        "h": "Des réponses graduées",
+        "t": "- Dans la classe : la différenciation pédagogique est la première réponse, sous la responsabilité de l'enseignant.\n- Le programme personnalisé de réussite éducative (PPRE) coordonne des actions ciblées lorsque l'élève risque de ne pas maîtriser certaines connaissances et compétences du socle commun.\n- À l'école primaire, le RASED apporte des aides spécialisées, à dominante pédagogique ou relationnelle, et l'appui d'un psychologue de l'Éducation nationale.\n- Au collège, la SEGPA accueille les élèves dont les difficultés scolaires graves et persistantes n'ont pas pu être résolues par les actions de prévention, d'aide et de soutien."
+      },
+      {
+        "h": "Comprendre avant d'aider",
+        "t": "Aider suppose de savoir ce qui fait obstacle : les connaissances, les procédures, la compréhension de ce que l'école attend, le rapport au savoir, l'estime de soi. Les recherches sur les malentendus sociocognitifs montrent que certains élèves font la tâche sans percevoir l'apprentissage qu'elle vise : ils « font » sans « apprendre ». Rendre explicites les attendus, les procédures et ce que l'on a appris est une réponse centrale."
+      }
+    ],
+    "oral": [
+      "Comment distinguez-vous une difficulté passagère d'une grande difficulté scolaire ?",
+      "Que faites-vous lorsqu'un élève exécute la tâche sans comprendre ce qu'il est en train d'apprendre ?",
+      "Comment articulez-vous votre aide avec le travail de l'enseignant de la classe ?"
+    ],
+    "sources": []
+  }
+]

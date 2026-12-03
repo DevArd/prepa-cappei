@@ -1,0 +1,313 @@
+[
+ {
+  "id": "e1",
+  "num": 1,
+  "court": "Séance pédagogique et entretien",
+  "titre": "Épreuve 1 : séance pédagogique avec un groupe d'élèves, suivie d'un entretien avec la commission",
+  "format": [
+   "Séance pédagogique de 45 minutes avec un groupe d'élèves (au moins deux, sauf situation particulière)",
+   "Entretien de 45 minutes avec la commission",
+   "La séance évalue, en situation, les compétences pédagogiques spécifiques ; l'entretien porte sur le choix des démarches et l'analyse de la pratique, par référence aux aspects théoriques et institutionnels"
+  ],
+  "evalue": [
+   "Des objectifs d'apprentissage ciblés, référés aux programmes et aux exigences institutionnelles",
+   "Des adaptations et des compensations appropriées aux besoins identifiés, une différenciation effective",
+   "La cohérence avec les projets individuels des élèves",
+   "Des indicateurs pour apprécier les productions et les progrès des élèves",
+   "La capacité à expliciter et à argumenter ses choix pédagogiques et didactiques",
+   "La prise de recul : analyse de ce qui a fonctionné ou non, pistes d'ajustement",
+   "La prise en compte du partenariat, dans l'école et au-dehors",
+   "Dans l'entretien : écoute, maîtrise des concepts, cohérence du propos, distance critique"
+  ],
+  "champ": "La séance que vous présentez",
+  "aide": "Élèves du groupe, objectif d'apprentissage, déroulement, adaptations prévues, rôle de l'AESH s'il y en a un. Une quinzaine de lignes suffisent.",
+  "exemple": "Séance de résolution de problèmes avec cinq élèves du dispositif. Objectif : … Déroulement : … Adaptations prévues pour chaque élève : … Ce qui s'est passé : …",
+  "questions": [
+   {
+    "cat": "La séance et ses objectifs",
+    "q": "Quel était l'objectif d'apprentissage de la séance, et comment savez-vous s'il a été atteint par chaque élève ?"
+   },
+   {
+    "cat": "La séance et ses objectifs",
+    "q": "Comment cette séance s'inscrit-elle dans votre séquence et dans les projets individuels des élèves ?"
+   },
+   {
+    "cat": "La séance et ses objectifs",
+    "q": "Quel écart constatez-vous entre ce que vous aviez prévu et ce qui s'est passé ?"
+   },
+   {
+    "cat": "La séance et ses objectifs",
+    "q": "Si vous deviez refaire cette séance demain, que changeriez-vous, et pourquoi ?"
+   },
+   {
+    "cat": "La séance et ses objectifs",
+    "q": "Pourquoi avoir constitué le groupe de cette façon ?"
+   },
+   {
+    "cat": "Besoins des élèves et adaptations",
+    "q": "Sur quelles observations ou évaluations vous êtes-vous appuyé pour identifier les besoins de cet élève ?"
+   },
+   {
+    "cat": "Besoins des élèves et adaptations",
+    "q": "Quelles adaptations avez-vous prévues, et à quel besoin précis chacune répond-elle ?"
+   },
+   {
+    "cat": "Besoins des élèves et adaptations",
+    "q": "Comment avez-vous choisi les supports et le matériel ?"
+   },
+   {
+    "cat": "Besoins des élèves et adaptations",
+    "q": "À quel moment avez-vous étayé, et comment prévoyez-vous de retirer cette aide ?"
+   },
+   {
+    "cat": "Besoins des élèves et adaptations",
+    "q": "Comment évaluez-vous les progrès d'un élève dont les acquis sont très éloignés de ceux de sa classe d'âge ?"
+   },
+   {
+    "cat": "Besoins des élèves et adaptations",
+    "q": "Comment les élèves prennent-ils conscience de ce qu'ils ont appris pendant la séance ?"
+   },
+   {
+    "cat": "Cadre et références",
+    "q": "Quels éléments des programmes et du socle commun visez-vous dans cette séance ?"
+   },
+   {
+    "cat": "Cadre et références",
+    "q": "Comment la séance s'articule-t-elle avec le projet personnalisé de scolarisation, ou le projet, des élèves concernés ?"
+   },
+   {
+    "cat": "Cadre et références",
+    "q": "Sur quels apports théoriques ou de la formation appuyez-vous vos choix ?"
+   },
+   {
+    "cat": "Cadre et références",
+    "q": "Quel texte encadre le fonctionnement de votre dispositif, et que dit-il de vos missions ?"
+   },
+   {
+    "cat": "Travail en équipe et partenaires",
+    "q": "Quel était le rôle de l'AESH pendant la séance, et comment l'aviez-vous préparé ensemble ?"
+   },
+   {
+    "cat": "Travail en équipe et partenaires",
+    "q": "Comment les enseignants des classes de référence savent-ils ce que les élèves travaillent avec vous ?"
+   },
+   {
+    "cat": "Travail en équipe et partenaires",
+    "q": "Comment associez-vous les familles au suivi des apprentissages ?"
+   },
+   {
+    "cat": "Travail en équipe et partenaires",
+    "q": "Comment travaillez-vous avec les professionnels du soin ou du médico-social qui suivent ces élèves ?"
+   },
+   {
+    "cat": "Posture d'enseignant spécialisé",
+    "q": "En quoi cette séance aide-t-elle les élèves à mieux réussir dans leur classe ?"
+   },
+   {
+    "cat": "Posture d'enseignant spécialisé",
+    "q": "Qu'est-ce qui, dans votre pratique, relève en propre de l'enseignant spécialisé ?"
+   },
+   {
+    "cat": "Posture d'enseignant spécialisé",
+    "q": "Qu'est-ce qui a le plus changé dans votre façon de préparer une séance depuis le début de la formation ?"
+   }
+  ]
+ },
+ {
+  "id": "e2",
+  "num": 2,
+  "court": "Dossier de pratique professionnelle",
+  "titre": "Épreuve 2 : entretien avec la commission à partir d'un dossier élaboré par le candidat sur sa pratique professionnelle",
+  "format": [
+   "Présentation du dossier : 15 minutes au plus",
+   "Entretien de 45 minutes avec la commission",
+   "Le dossier porte sur la pratique professionnelle : une sélection de documents choisis et un texte qui justifie et commente ce choix"
+  ],
+  "evalue": [
+   "La cohérence entre la problématique et le corpus de documents",
+   "Une question réellement référée à une activité professionnelle",
+   "L'articulation entre théorie et pratique",
+   "La distance réflexive : une analyse a posteriori, pas un récit",
+   "Une présentation qui éclaire la démarche sans paraphraser le dossier",
+   "Dans l'entretien : écoute, maîtrise des concepts, cohérence du propos, distance critique"
+  ],
+  "champ": "Votre dossier, tel que vous le présenteriez à la commission",
+  "aide": "Question professionnelle traitée, contexte, documents retenus et raisons de ce choix, ce que vous en avez tiré. Vous pouvez coller le texte de votre présentation orale.",
+  "exemple": "Mon dossier porte sur… J'ai retenu ces documents parce que… Ils montrent que… Ce travail a modifié ma pratique sur…",
+  "questions": [
+   {
+    "cat": "Le dossier et sa problématique",
+    "q": "Pourquoi avoir retenu cette problématique ? En quoi est-ce une question professionnelle pour vous ?"
+   },
+   {
+    "cat": "Le dossier et sa problématique",
+    "q": "Comment avez-vous choisi les documents du dossier, et qu'avez-vous écarté ?"
+   },
+   {
+    "cat": "Le dossier et sa problématique",
+    "q": "Quel document montre le mieux l'évolution de votre pratique ?"
+   },
+   {
+    "cat": "Le dossier et sa problématique",
+    "q": "Quelle est la principale limite de votre travail ?"
+   },
+   {
+    "cat": "Le dossier et sa problématique",
+    "q": "Si vous poursuiviez ce travail une année de plus, quelle en serait la suite ?"
+   },
+   {
+    "cat": "Analyse de la pratique",
+    "q": "Racontez une situation qui ne s'est pas déroulée comme prévu, et ce que vous en avez tiré."
+   },
+   {
+    "cat": "Analyse de la pratique",
+    "q": "Sur quels indices vous appuyez-vous pour dire que les élèves ont progressé ?"
+   },
+   {
+    "cat": "Analyse de la pratique",
+    "q": "Dans les progrès observés, comment distinguez-vous ce qui tient à votre action de ce qui tient à d'autres facteurs ?"
+   },
+   {
+    "cat": "Analyse de la pratique",
+    "q": "Qu'est-ce qui a changé dans votre pratique entre le début et la fin de la formation ?"
+   },
+   {
+    "cat": "Références théoriques",
+    "q": "Quel auteur ou quel concept a le plus modifié votre façon de faire, et comment cela se voit-il dans votre classe ?"
+   },
+   {
+    "cat": "Références théoriques",
+    "q": "Vous citez ce concept : comment le définissez-vous, et quelles en sont les limites ?"
+   },
+   {
+    "cat": "Références théoriques",
+    "q": "Quelle différence faites-vous entre adapter et différencier ?"
+   },
+   {
+    "cat": "Cadre institutionnel",
+    "q": "Quels textes encadrent votre poste, et que disent-ils de vos missions ?"
+   },
+   {
+    "cat": "Cadre institutionnel",
+    "q": "Comment votre action s'inscrit-elle dans le projet d'école ou d'établissement ?"
+   },
+   {
+    "cat": "Cadre institutionnel",
+    "q": "Quelle différence faites-vous entre un PPS, un PAP et un PPRE ?"
+   },
+   {
+    "cat": "Cadre institutionnel",
+    "q": "Qui décide de l'orientation d'un élève vers votre dispositif, et selon quelle procédure ?"
+   },
+   {
+    "cat": "Éthique et partenariat",
+    "q": "Quelles informations partagez-vous avec vos partenaires, et lesquelles ne partagez-vous pas ?"
+   },
+   {
+    "cat": "Éthique et partenariat",
+    "q": "Comment avez-vous associé les familles au travail que vous présentez ?"
+   },
+   {
+    "cat": "Éthique et partenariat",
+    "q": "Racontez un désaccord avec un collègue ou un partenaire, et la façon dont vous l'avez traité."
+   },
+   {
+    "cat": "Éthique et partenariat",
+    "q": "Comment les élèves ont-ils été associés à leur propre projet ?"
+   }
+  ]
+ },
+ {
+  "id": "e3",
+  "num": 3,
+  "court": "Action de personne ressource",
+  "titre": "Épreuve 3 : présentation d'une action conduite par le candidat, témoignant de son rôle de personne ressource en matière d'éducation inclusive",
+  "format": [
+   "Présentation de 10 minutes d'une action conduite par le candidat",
+   "Échange de 20 minutes avec la commission",
+   "L'action témoigne du rôle de personne ressource et de la connaissance des modalités de scolarisation ; tout support écrit ou numérique est admis"
+  ],
+  "evalue": [
+   "Une analyse préalable du contexte : quel besoin, quelle demande, de qui",
+   "Une action concrètement conduite auprès de professionnels de l'éducation ou de partenaires",
+   "Une action évaluée, ou en cours d'évaluation, à partir d'indicateurs précis",
+   "La compréhension de la dynamique inclusive",
+   "Le positionnement de personne ressource : aider sans faire à la place",
+   "La connaissance des modalités de scolarisation des élèves à besoins éducatifs particuliers",
+   "Le respect du temps et la qualité du dialogue avec la commission"
+  ],
+  "champ": "L'action que vous avez conduite",
+  "aide": "Besoin ou demande de départ, destinataires, partenaires associés, déroulement, effets observés.",
+  "exemple": "À la demande de…, j'ai conduit… auprès de… Les partenaires associés étaient… J'ai observé ensuite que…",
+  "questions": [
+   {
+    "cat": "L'action présentée",
+    "q": "De quel besoin ou de quelle demande cette action est-elle partie, et qui l'a formulé ?"
+   },
+   {
+    "cat": "L'action présentée",
+    "q": "Pourquoi avoir choisi cette forme d'action plutôt qu'une autre ?"
+   },
+   {
+    "cat": "L'action présentée",
+    "q": "À qui l'action s'adressait-elle, et comment avez-vous tenu compte de ce public ?"
+   },
+   {
+    "cat": "L'action présentée",
+    "q": "Quels effets avez-vous observés, et comment les avez-vous appréciés ?"
+   },
+   {
+    "cat": "L'action présentée",
+    "q": "Que restera-t-il de cette action quand vous aurez quitté ce poste ?"
+   },
+   {
+    "cat": "Posture de personne ressource",
+    "q": "Comment définissez-vous le rôle de personne ressource ?"
+   },
+   {
+    "cat": "Posture de personne ressource",
+    "q": "Quelle différence faites-vous entre conseiller un collègue et faire à sa place ?"
+   },
+   {
+    "cat": "Posture de personne ressource",
+    "q": "Un collègue vous dit qu'il ne peut pas accueillir un élève dans sa classe : comment réagissez-vous ?"
+   },
+   {
+    "cat": "Posture de personne ressource",
+    "q": "Sur quoi repose votre légitimité auprès de vos collègues ?"
+   },
+   {
+    "cat": "Posture de personne ressource",
+    "q": "Comment évitez-vous d'apparaître comme la seule personne compétente pour cet élève ?"
+   },
+   {
+    "cat": "Modalités de scolarisation",
+    "q": "Un collègue vous demande ce qu'il peut mettre en place pour un élève en difficulté qui n'a pas de dossier à la MDPH : que lui répondez-vous ?"
+   },
+   {
+    "cat": "Modalités de scolarisation",
+    "q": "Vers qui orientez-vous une famille qui s'interroge sur une demande à la MDPH ?"
+   },
+   {
+    "cat": "Modalités de scolarisation",
+    "q": "Quels sont les modes de scolarisation possibles pour un élève en situation de handicap ?"
+   },
+   {
+    "cat": "Modalités de scolarisation",
+    "q": "Quel est le rôle de l'enseignant référent, et comment travaillez-vous avec lui ?"
+   },
+   {
+    "cat": "Partenariat",
+    "q": "Quels partenaires avez-vous mobilisés, et comment les rôles ont-ils été répartis ?"
+   },
+   {
+    "cat": "Partenariat",
+    "q": "Comment avez-vous associé la direction de l'école ou de l'établissement ?"
+   },
+   {
+    "cat": "Partenariat",
+    "q": "Quelle place les familles ont-elles eue dans cette action ?"
+   }
+  ]
+ }
+]

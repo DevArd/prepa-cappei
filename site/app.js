@@ -1,0 +1,863 @@
+/* Prépa CAPPEI : application. Tout texte affiché passe par textContent, jamais par innerHTML. */
+(() => {
+"use strict";
+
+const CLE = "prepa-cappei:v2";
+const INTERVALLES = [0, 1, 3, 7, 16, 35];   // jours avant la prochaine révision, selon le niveau 0 à 5
+const TAILLE_SESSION = 10;
+const TAILLES = [["100%", "normal"], ["112.5%", "grand"], ["125%", "très grand"]];
+const FICHIERS = ["meta", "themes", "fiches", "quiz", "sigles", "jury", "referentiel"];
+const vue = document.getElementById("vue");
+let D = null;           // contenu chargé
+let session = null;     // session de quiz en cours
+let prepa = null;       // écran de préparation d'entretien : { epreuve }
+let banque = null;      // identifiant de l'épreuve dont on affiche les questions types
+let appel = null;       // appel à Claude en cours : { ctl, type, texte, erreur }
+
+/* ---------- Outils ---------- */
+function h(tag, attrs, ...enfants) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, "");
+    else if (k === "value") el.value = v;
+    else el.setAttribute(k, v);
+  }
+  for (const e of enfants.flat(Infinity)) {
+    if (e == null || e === false) continue;
+    el.append(e.nodeType ? e : document.createTextNode(String(e)));
+  }
+  return el;
+}
+function afficher(...noeuds) { vue.replaceChildren(...noeuds.flat(Infinity).filter(Boolean)); }
+function melanger(t) { const a = t.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+function isoLocal(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function jour() { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+function dateFr(iso) { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+function gras(s) { return String(s).split(/\*\*(.+?)\*\*/g).map((p, i) => (i % 2 ? h("strong", { text: p }) : p)); }
+/* Texte simple -> paragraphes, listes à puces et intertitres. Tout passe par textContent. */
+function texteRiche(txt) {
+  const bloc = h("div", { class: "prose" });
+  let ul = null, m;
+  for (const brute of String(txt).split("\n")) {
+    const l = brute.trim();
+    if (!l) { ul = null; continue; }
+    if ((m = l.match(/^#{1,4}\s+(.*)$/))) { ul = null; bloc.append(h("h3", null, gras(m[1]))); }
+    else if ((m = l.match(/^[-•*]\s+(.*)$/))) { if (!ul) { ul = h("ul"); bloc.append(ul); } ul.append(h("li", null, gras(m[1]))); }
+    else { ul = null; bloc.append(h("p", null, gras(l))); }
+  }
+  return bloc;
+}
+/* ---------- Connexion au serveur ---------- */
+const CFG = window.PREPA_CAPPEI || {};
+const sb = (window.supabase && CFG.url && CFG.cle) ? window.supabase.createClient(CFG.url, CFG.cle) : null;
+let utilisateur = null;   // personne connectée : { id, email }
+let acces = null;         // ses droits : { autorise, admin }
+let connexion = { etape: "adresse", email: "", erreur: "", info: "" };
+let restantJury = null;   // échanges avec le jury encore possibles aujourd'hui, quand le serveur l'a indiqué
+let admin = { invitations: null, contenus: null, usage: null, erreur: "", message: "" };
+
+/* ---------- Progression (appareil et compte) ---------- */
+const etatVide = () => ({ v: 1, maj: 0, quiz: {}, lues: {}, examen: null, taille: 0, jury: { session: null, bilans: [], contexte: "" } });
+function normaliser(o) {
+  const e = Object.assign(etatVide(), o || {});
+  e.jury = Object.assign(etatVide().jury, e.jury || {});
+  if (!Array.isArray(e.jury.bilans)) e.jury.bilans = [];
+  if (!e.quiz || typeof e.quiz !== "object") e.quiz = {};
+  if (!e.lues || typeof e.lues !== "object") e.lues = {};
+  return e;
+}
+/* Chaque personne a sa propre copie sur l'appareil : deux comptes sur le même ordinateur ne se mélangent pas. */
+function cleLocale() { return utilisateur ? CLE + ":" + utilisateur.id : null; }
+function lire() { const k = cleLocale(); try { const t = k && localStorage.getItem(k); if (t) return normaliser(JSON.parse(t)); } catch (e) {} return etatVide(); }
+let etat = etatVide();
+let syncOk = false, syncConfirmee = false, minuterie = null, enAttente = false, ecriture = false, aRecrire = false;
+function planifier(ms) { enAttente = true; clearTimeout(minuterie); minuterie = setTimeout(pousser, ms); }
+function enregistrer() {
+  etat.maj = Date.now();
+  const k = cleLocale();
+  if (!k) return;
+  try { localStorage.setItem(k, JSON.stringify(etat)); } catch (e) {}
+  if (syncOk) planifier(2500);
+}
+async function pousser() {
+  clearTimeout(minuterie); enAttente = false;
+  if (!sb || !utilisateur || !syncOk) return;
+  if (ecriture) { aRecrire = true; return; }
+  ecriture = true; aRecrire = false;
+  const moi = utilisateur.id;
+  let echec = false;
+  try { const r = await sb.from("progressions").upsert({ user_id: moi, etat: etat, maj: new Date().toISOString() }); echec = !!r.error; }
+  catch (e) { echec = true; }
+  ecriture = false;
+  if (!utilisateur || utilisateur.id !== moi) return;
+  syncConfirmee = !echec;
+  piedSync();
+  if (echec) planifier(30000);
+  else if (aRecrire) await pousser();
+}
+async function initSync() {
+  const moi = utilisateur.id;
+  try {
+    const r = await sb.from("progressions").select("etat").eq("user_id", moi).maybeSingle();
+    if (r.error || !utilisateur || utilisateur.id !== moi) return;
+    const d = r.data && r.data.etat;
+    syncOk = true;
+    if (d && Number(d.maj) > etat.maj) {
+      etat = normaliser(d);
+      try { localStorage.setItem(cleLocale(), JSON.stringify(etat)); } catch (e) {}
+      syncConfirmee = true;
+      appliquerTaille();
+    } else if (etat.maj && (!d || Number(d.maj) < etat.maj)) pousser();
+    else syncConfirmee = !!d;
+    piedSync();
+  } catch (e) {}
+}
+function piedSync() {
+  document.getElementById("pied-sync").textContent = !utilisateur ? ""
+    : (syncOk && syncConfirmee) ? "Votre progression est enregistrée sur cet appareil et dans votre compte : vous la retrouvez sur vos autres appareils."
+    : "Votre progression est enregistrée sur cet appareil.";
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && enAttente) pousser(); });
+
+/* ---------- Taille du texte ---------- */
+function appliquerTaille() {
+  const t = TAILLES[etat.taille] || TAILLES[0];
+  document.documentElement.style.fontSize = t[0];
+  document.getElementById("taille-etat").textContent = t[1];
+}
+document.getElementById("taille").addEventListener("click", () => {
+  etat.taille = ((etat.taille || 0) + 1) % TAILLES.length;
+  appliquerTaille(); enregistrer();
+});
+appliquerTaille();
+
+/* ---------- Répétition espacée ---------- */
+function statut(q) { const e = etat.quiz[q.id]; return !e ? "nouvelle" : e.b >= 3 ? "maitrisee" : "encours"; }
+function bilanListe(liste) {
+  const r = { total: liste.length, maitrisee: 0, encours: 0, nouvelle: 0, dues: 0 }, j = jour();
+  for (const q of liste) { r[statut(q)]++; const e = etat.quiz[q.id]; if (e && e.d <= j) r.dues++; }
+  return r;
+}
+function composerSession(liste, n) {
+  const j = jour();
+  const dues = melanger(liste.filter(q => etat.quiz[q.id] && etat.quiz[q.id].d <= j)).sort((a, b) => etat.quiz[a.id].b - etat.quiz[b.id].b);
+  const neuves = melanger(liste.filter(q => !etat.quiz[q.id]));
+  let s = dues.slice(0, n);
+  if (s.length < n) s = s.concat(neuves.slice(0, n - s.length));
+  if (s.length < n) {
+    const reste = liste.filter(q => !s.includes(q)).sort((a, b) => etat.quiz[a.id].d - etat.quiz[b.id].d);
+    s = s.concat(reste.slice(0, n - s.length));
+  }
+  return melanger(s);
+}
+function noter(q, juste) {
+  const e = etat.quiz[q.id] || { b: 0, n: 0, ok: 0 };
+  e.n++;
+  if (juste) { e.ok++; e.b = Math.min(5, e.b + 1); } else e.b = 0;
+  e.d = jour() + INTERVALLES[e.b];
+  etat.quiz[q.id] = e;
+  enregistrer();
+}
+function jauge(b) {
+  const pct = n => (b.total ? (100 * n / b.total) : 0) + "%";
+  const m = h("i", { class: "m" }), c = h("i", { class: "c" });
+  m.style.width = pct(b.maitrisee); c.style.width = pct(b.encours);
+  return h("span", { class: "jauge", role: "img", "aria-label": b.maitrisee + " maîtrisées, " + b.encours + " en cours, " + b.nouvelle + " jamais vues, sur " + b.total }, m, c);
+}
+function questionsDe(themeId) { return themeId === "sigles" ? D.qSigles : D.quiz.filter(q => q.theme === themeId); }
+function toutesQuestions() { return D.quiz.concat(D.qSigles); }
+function nomTheme(id) { if (id === "sigles") return "Sigles"; const t = D.themes.find(x => x.id === id); return t ? t.titre : ""; }
+
+/* ---------- Chargement ---------- */
+async function charger() {
+  const r = await sb.from("contenus").select("cle,donnees");
+  if (r.error) throw r.error;
+  const d = {};
+  for (const l of r.data || []) d[l.cle] = l.donnees;
+  for (const n of FICHIERS) if (d[n] == null) throw new Error(n);
+  D = d;
+  D.qSigles = D.sigles.map(s => ({ id: "s-" + s.s, theme: "sigles", sigle: s }));
+  const m = D.meta || {};
+  if (m.verifie) document.getElementById("pied-source").textContent =
+    "Outil de révision indépendant, sans lien avec le ministère de l'Éducation nationale. Points réglementaires contrôlés sur les sources officielles le " + dateFr(m.verifie) + " ; les textes publiés au Bulletin officiel et sur Légifrance font foi.";
+}
+
+/* ---------- Accueil ---------- */
+function compteARebours() {
+  const boite = h("div", { class: "rebours" });
+  const dessiner = () => {
+    boite.replaceChildren();
+    if (etat.examen) {
+      const n = Math.round((Date.parse(etat.examen + "T00:00:00") - Date.parse(isoLocal(new Date()) + "T00:00:00")) / 86400000);
+      boite.append(
+        h("span", { class: "jours" }, n > 0 ? "J-" + n : n === 0 ? "Jour J" : "Épreuve passée"),
+        h("span", { class: "doux" }, n >= 0 ? "avant votre épreuve du " + dateFr(etat.examen + "T00:00:00") : ""),
+        h("button", { class: "lien", type: "button", onclick: () => { etat.examen = null; enregistrer(); dessiner(); } }, "Modifier")
+      );
+    } else {
+      const champ = h("input", { type: "date", id: "date-examen", min: isoLocal(new Date()) });
+      boite.append(
+        h("label", { for: "date-examen", class: "doux petit" }, "Date de votre première épreuve"),
+        champ,
+        h("button", { class: "btn sec mini", type: "button", onclick: () => { if (champ.value) { etat.examen = champ.value; enregistrer(); dessiner(); } } }, "Enregistrer")
+      );
+    }
+  };
+  dessiner();
+  return boite;
+}
+function vueAccueil() {
+  const toutes = toutesQuestions(), b = bilanListe(toutes);
+  let phrase;
+  if (b.dues) phrase = pluriel(b.dues, "question") + " à revoir aujourd'hui" + (b.nouvelle ? ", " + b.nouvelle + " jamais vues." : ".");
+  else if (b.nouvelle) phrase = "Rien à revoir aujourd'hui. " + pluriel(b.nouvelle, "question") + " sur " + b.total + " n'ont pas encore été vues.";
+  else phrase = "Tout est à jour. Une session supplémentaire entretient vos acquis.";
+
+  const lignes = D.themes.map(t => {
+    const qs = questionsDe(t.id), bt = bilanListe(qs);
+    const fs = D.fiches.filter(f => f.theme === t.id), lues = fs.filter(f => etat.lues[f.id]).length;
+    return h("li", null,
+      h("div", null,
+        h("div", { class: "nom" }, t.titre),
+        h("div", { class: "meta" }, lues + "/" + fs.length + " fiches lues · " + bt.maitrisee + "/" + bt.total + " questions maîtrisées")),
+      jauge(bt),
+      h("button", { class: "btn sec mini", type: "button", disabled: !qs.length, onclick: () => lancerSession(t.titre, qs) }, "Quiz"));
+  });
+  const bs = bilanListe(D.qSigles);
+  lignes.push(h("li", null,
+    h("div", null, h("div", { class: "nom" }, "Sigles"), h("div", { class: "meta" }, bs.maitrisee + "/" + bs.total + " sigles maîtrisés")),
+    jauge(bs),
+    h("button", { class: "btn sec mini", type: "button", onclick: () => lancerSession("Sigles", D.qSigles) }, "Quiz")));
+
+  const dernier = etat.jury.bilans[0];
+  const nonLues = D.fiches.filter(f => !etat.lues[f.id]);
+  afficher(
+    h("div", { class: "entete" }, h("h1", null, "Votre préparation"), compteARebours()),
+    h("section", { class: "carte phare" },
+      h("div", null, h("h2", null, "Session du jour"), h("p", { class: "doux" }, phrase)),
+      h("button", { class: "btn", type: "button", onclick: () => lancerSession("Session du jour", toutes) }, "Lancer " + TAILLE_SESSION + " questions")),
+    h("section", { class: "pile" },
+      h("div", { class: "entete" }, h("h2", null, "Progression par thème"),
+        h("div", { class: "legende" }, h("span", { class: "m" }, "maîtrisé"), h("span", { class: "c" }, "en cours"), h("span", null, "jamais vu"))),
+      h("ul", { class: "themes" }, lignes)),
+    h("section", { class: "duo" },
+      h("div", { class: "carte" },
+        h("h2", null, "Entretien avec le jury"),
+        h("p", { class: "doux" }, etat.jury.session && !etat.jury.session.termine ? "Un entretien est en cours."
+          : dernier ? "Dernier bilan : " + dateFr(dernier.date) + "." : "Un jury simulé vous interroge sur votre séance, votre dossier ou votre action de personne ressource, puis vous remet un bilan."),
+        h("a", { class: "btn sec", href: "#jury" }, etat.jury.session && !etat.jury.session.termine ? "Reprendre l'entretien" : "S'entraîner à l'oral")),
+      h("div", { class: "carte" },
+        h("h2", null, "Fiches à lire"),
+        h("p", { class: "doux" }, nonLues.length ? pluriel(nonLues.length, "fiche") + " sur " + D.fiches.length + " restent à lire." : "Vous avez lu toutes les fiches."),
+        nonLues.length ? h("a", { class: "btn sec", href: "#f-" + nonLues[0].id }, "Lire : " + nonLues[0].titre) : h("a", { class: "btn sec", href: "#fiches" }, "Revoir les fiches")))
+  );
+}
+
+/* ---------- Fiches ---------- */
+function vueFiches() {
+  const blocs = D.themes.map(t => {
+    const fs = D.fiches.filter(f => f.theme === t.id);
+    if (!fs.length) return null;
+    return h("section", { class: "pile" },
+      h("div", null, h("h2", null, t.titre), h("p", { class: "doux" }, t.desc)),
+      h("ul", { class: "liste-fiches" }, fs.map(f => h("li", null, h("a", { href: "#f-" + f.id },
+        h("span", null, h("span", { class: "titre" }, f.titre), h("span", { class: "res" }, f.resume)),
+        etat.lues[f.id] ? h("span", { class: "pastille ok" }, "lue") : null)))));
+  });
+  afficher(h("div", null, h("h1", null, "Fiches de révision"),
+    h("p", { class: "doux" }, "L'essentiel à connaître, avec le renvoi aux textes officiels et les questions que le jury peut poser.")), blocs);
+}
+function vueFiche(id) {
+  const f = D.fiches.find(x => x.id === id);
+  if (!f) { location.hash = "#fiches"; return; }
+  const idx = D.fiches.indexOf(f), suivante = D.fiches[idx + 1];
+  const qs = D.quiz.filter(q => q.fiche === f.id);
+  const lue = !!etat.lues[f.id];
+  const btnLue = h("button", { class: lue ? "btn discret" : "btn", type: "button", onclick: () => {
+    if (etat.lues[f.id]) delete etat.lues[f.id]; else etat.lues[f.id] = jour();
+    enregistrer(); rendre();
+  } }, lue ? "Marquer comme non lue" : "J'ai lu cette fiche");
+  afficher(h("article", { class: "fiche pile" },
+    h("p", null, h("a", { href: "#fiches" }, "← Toutes les fiches")),
+    h("div", null, h("span", { class: "etiquette" }, nomTheme(f.theme)), h("h1", null, f.titre)),
+    h("p", { class: "chapo" }, f.resume),
+    (f.sections || []).map(s => h("section", null, h("h2", null, s.h), texteRiche(s.t))),
+    f.oral && f.oral.length ? h("section", { class: "note" }, h("h3", null, "Ce que le jury peut vous demander"), h("ul", null, f.oral.map(o => h("li", null, o)))) : null,
+    f.sources && f.sources.length ? h("section", { class: "sources" }, h("h3", null, "Textes de référence"),
+      h("ul", null, f.sources.map(s => h("li", null, /^https:\/\//.test(s.u || "") ? h("a", { href: s.u, target: "_blank", rel: "noopener" }, s.l) : s.l)))) : null,
+    h("div", { class: "rang" },
+      btnLue,
+      qs.length ? h("button", { class: "btn sec", type: "button", onclick: () => lancerSession(f.titre, qs, qs.length) }, "Me tester sur cette fiche (" + qs.length + ")") : null,
+      suivante ? h("a", { class: "btn discret", href: "#f-" + suivante.id }, "Fiche suivante →") : null)));
+}
+
+/* ---------- Quiz ---------- */
+function preparer(q) {
+  if (q.sigle) {
+    const autres = melanger(D.sigles.filter(s => s.s !== q.sigle.s && s.d !== q.sigle.d)).slice(0, 3);
+    return { q, enonce: "Que signifie le sigle " + q.sigle.s + " ?", exp: q.sigle.x || "",
+      choix: melanger([{ texte: q.sigle.d, juste: true }].concat(autres.map(s => ({ texte: s.d, juste: false })))), repondu: null };
+  }
+  return { q, enonce: q.q, exp: q.exp || "", choix: melanger(q.choix.map((c, i) => ({ texte: c, juste: i === 0 }))), repondu: null };
+}
+function lancerSession(titre, liste, n) {
+  const qs = composerSession(liste, Math.min(n || TAILLE_SESSION, liste.length));
+  if (!qs.length) return;
+  session = { titre, liste, items: qs.map(preparer), i: 0, bonnes: 0, fini: false };
+  if (location.hash === "#quiz") rendre(); else location.hash = "#quiz";
+}
+function vueQuiz() {
+  if (session) return session.fini ? vueResultat() : vueQuestion();
+  const toutes = toutesQuestions(), b = bilanListe(toutes);
+  const lignes = D.themes.concat([{ id: "sigles", titre: "Sigles" }]).map(t => {
+    const qs = questionsDe(t.id), bt = bilanListe(qs);
+    return h("li", null,
+      h("div", null, h("div", { class: "nom" }, t.titre),
+        h("div", { class: "meta" }, pluriel(bt.total, "question") + (bt.dues ? " · " + bt.dues + " à revoir" : ""))),
+      jauge(bt),
+      h("button", { class: "btn sec mini", type: "button", disabled: !qs.length, onclick: () => lancerSession(t.titre, qs) }, "Commencer"));
+  });
+  afficher(
+    h("div", null, h("h1", null, "Quiz"),
+      h("p", { class: "doux" }, "Une question réussie revient plus tard, une question manquée revient dès la session suivante : c'est ce rythme qui fixe les connaissances.")),
+    h("section", { class: "carte phare" },
+      h("div", null, h("h2", null, "Session du jour"),
+        h("p", { class: "doux" }, "Les questions à revoir d'abord, complétées par des nouvelles. " + b.dues + " à revoir, " + b.nouvelle + " jamais vues.")),
+      h("button", { class: "btn", type: "button", onclick: () => lancerSession("Session du jour", toutes) }, "Lancer " + TAILLE_SESSION + " questions")),
+    h("section", { class: "pile" }, h("h2", null, "Par thème"), h("ul", { class: "themes" }, lignes)));
+}
+function vueQuestion() {
+  const s = session, item = s.items[s.i], q = item.q;
+  const fiche = q.fiche ? D.fiches.find(f => f.id === q.fiche) : null;
+  const retour = h("div", { class: "pile", "aria-live": "polite" });
+  const av = h("i", { class: "c" }); av.style.width = (100 * s.i / s.items.length) + "%"; av.style.opacity = "1";
+  const boutons = item.choix.map((c, k) => h("button", { type: "button", class: "choix", onclick: () => repondre(k) }, c.texte));
+  function montrer() {
+    const k = item.repondu, juste = item.choix[k].juste;
+    boutons.forEach((b, i) => { b.disabled = true; if (item.choix[i].juste) b.classList.add("juste"); else if (i === k) b.classList.add("faux"); });
+    const dernier = s.i === s.items.length - 1;
+    const suite = h("button", { class: "btn", type: "button", onclick: () => { if (dernier) s.fini = true; else s.i++; rendre(); } }, dernier ? "Voir mon résultat" : "Question suivante");
+    retour.replaceChildren(
+      h("p", { class: "verdict " + (juste ? "ok" : "ko") }, juste ? "Bonne réponse." : "Ce n'est pas la bonne réponse."),
+      item.exp ? h("p", null, item.exp) : null,
+      fiche ? h("p", { class: "petit" }, "Pour revoir ce point : ", h("a", { href: "#f-" + fiche.id }, fiche.titre)) : null,
+      h("div", null, suite));
+    suite.focus();
+  }
+  function repondre(k) {
+    if (item.repondu != null) return;
+    item.repondu = k;
+    const juste = item.choix[k].juste;
+    noter(q, juste);
+    if (juste) s.bonnes++;
+    montrer();
+  }
+  afficher(h("div", { class: "question" },
+    h("div", { class: "avance" }, h("span", null, "Question " + (s.i + 1) + " sur " + s.items.length), h("span", { class: "jauge" }, av),
+      h("button", { class: "lien", type: "button", onclick: () => { session = null; rendre(); } }, "Quitter")),
+    h("div", null, h("span", { class: "etiquette" }, s.titre === nomTheme(q.theme) ? s.titre : s.titre + " · " + nomTheme(q.theme)), h("h2", null, item.enonce)),
+    h("div", { class: "choix-liste" }, boutons),
+    retour));
+  if (item.repondu != null) montrer();
+}
+function vueResultat() {
+  const s = session, total = s.items.length;
+  const rates = s.items.filter(it => !it.choix[it.repondu].juste);
+  afficher(h("div", { class: "question" },
+    h("div", null, h("span", { class: "etiquette" }, s.titre), h("h1", null, "Résultat de la session")),
+    h("p", null, h("span", { class: "score" }, s.bonnes + "/" + total), " ", h("span", { class: "doux" }, rates.length ? "Les questions manquées reviendront dès votre prochaine session." : "Sans faute. Ces questions reviendront plus tard pour vérifier qu'elles tiennent.")),
+    rates.length ? h("section", { class: "pile" }, h("h2", null, "À revoir"),
+      h("ol", { class: "erreurs" }, rates.map(it => {
+        const fiche = it.q.fiche ? D.fiches.find(f => f.id === it.q.fiche) : null;
+        return h("li", null, h("div", { class: "pile", style: "gap:.25rem" },
+          h("strong", null, it.enonce),
+          h("span", null, "Réponse attendue : " + it.choix.find(c => c.juste).texte),
+          it.exp ? h("span", { class: "doux petit" }, it.exp) : null,
+          fiche ? h("a", { class: "petit", href: "#f-" + fiche.id }, "Fiche : " + fiche.titre) : null));
+      }))) : null,
+    h("div", { class: "rang" },
+      rates.length ? h("button", { class: "btn", type: "button", onclick: () => { const l = rates.map(it => it.q); session = { titre: s.titre, liste: s.liste, items: melanger(l).map(preparer), i: 0, bonnes: 0, fini: false }; rendre(); } }, "Refaire mes erreurs") : null,
+      h("button", { class: rates.length ? "btn sec" : "btn", type: "button", onclick: () => lancerSession(s.titre, s.liste) }, "Nouvelle session"),
+      h("a", { class: "btn discret", href: "#accueil", onclick: () => { session = null; } }, "Retour à l'accueil"))));
+}
+
+/* ---------- Sigles ---------- */
+function vueSigles() {
+  const liste = h("dl", { class: "sigles" });
+  const vide = h("p", { class: "doux", hidden: true }, "Aucun sigle ne correspond à cette recherche.");
+  const champ = h("input", { type: "search", id: "recherche-sigle", placeholder: "ULIS, PPS, médico-social…", autocomplete: "off" });
+  const norme = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const tri = D.sigles.slice().sort((a, b) => a.s.localeCompare(b.s, "fr"));
+  const dessiner = () => {
+    const r = norme(champ.value.trim());
+    const res = tri.filter(s => !r || norme(s.s + " " + s.d + " " + (s.x || "")).includes(r));
+    liste.replaceChildren(...res.map(s => h("div", null, h("dt", null, s.s), h("dd", null, h("span", { class: "dev" }, s.d), s.x ? h("span", { class: "def" }, s.x) : null))));
+    vide.hidden = res.length > 0;
+  };
+  champ.addEventListener("input", dessiner);
+  dessiner();
+  afficher(
+    h("div", { class: "entete" },
+      h("div", null, h("h1", null, "Sigles"), h("p", { class: "doux" }, pluriel(D.sigles.length, "sigle") + " de l'école inclusive, à savoir développer sans hésiter devant le jury.")),
+      h("button", { class: "btn sec", type: "button", onclick: () => lancerSession("Sigles", D.qSigles) }, "M'entraîner sur les sigles")),
+    h("div", { class: "champ" }, h("label", { for: "recherche-sigle" }, "Rechercher"), champ),
+    liste, vide);
+}
+
+/* ---------- Jury ---------- */
+function epreuve(id) { return D.jury.find(e => e.id === id); }
+function messageErreur(e) {
+  const c = e && e.code;
+  if (c === "plafond_personnel") return "Vous avez atteint le nombre d'échanges avec le jury prévu pour une journée. Votre entretien est conservé : vous pourrez le reprendre demain.";
+  if (c === "plafond_general") return "Le jury simulé a beaucoup servi aujourd'hui et fait une pause. Votre entretien est conservé : réessayez plus tard.";
+  if (c === "rate_limited") return "Trop de demandes en peu de temps. Patientez un instant avant de réessayer.";
+  if (c === "non_connecte") return "Votre connexion a expiré. Rechargez la page, reconnectez-vous, puis reprenez l'entretien : il est conservé.";
+  if (c === "non_autorise") return "Votre adresse n'est plus sur la liste des personnes autorisées.";
+  if (c === "refused") return "Le jury n'a pas pu traiter ce message. Reformulez votre réponse, puis réessayez.";
+  if (c === "demande_invalide" || c === "demande_refusee") return "L'entretien est devenu trop long pour être envoyé. Demandez le bilan maintenant, ou commencez un nouvel entretien.";
+  if (c === "non_configure") return "Le jury simulé n'est pas encore activé sur ce site. Les questions types restent accessibles pour vous entraîner.";
+  return "La réponse a été interrompue. Réessayez.";
+}
+async function appelJury(type) {
+  const s = etat.jury.session;
+  if (!s || !sb) return;
+  const moi = appel = { ctl: new AbortController(), type, texte: "", erreur: null };
+  rendre();
+  const echec = (code) => { if (appel !== moi) return; moi.erreur = { code }; rendre(); };
+  try {
+    const ses = await sb.auth.getSession();
+    const jeton = ses.data && ses.data.session && ses.data.session.access_token;
+    if (!jeton) return echec("non_connecte");
+    const rep = await fetch(CFG.url + "/functions/v1/jury", {
+      method: "POST", signal: moi.ctl.signal,
+      headers: { "Content-Type": "application/json", apikey: CFG.cle, Authorization: "Bearer " + jeton },
+      body: JSON.stringify({ epreuve: s.epreuve, type, contexte: s.contexte || "", nb: s.nb, tours: s.tours.map(t => ({ role: t.role, content: t.content })) })
+    });
+    if (!rep.ok) {
+      let code = rep.status === 401 ? "non_connecte" : "upstream_error";
+      try { const j = await rep.json(); if (rep.status !== 401 && j && j.code) code = j.code; } catch (e) {}
+      return echec(code);
+    }
+    /* La réponse arrive ligne par ligne : des fragments de texte, puis une ligne de fin ou d'erreur. */
+    let fin = null, erreur = null, tampon = "";
+    const traiter = (ligne) => {
+      if (!ligne.trim()) return;
+      let o; try { o = JSON.parse(ligne); } catch (e) { return; }
+      if (o.t === "delta") moi.texte += o.v;
+      else if (o.t === "reprise") moi.texte = "";
+      else if (o.t === "fin") fin = o;
+      else if (o.t === "erreur") erreur = o.code || "upstream_error";
+      const z = document.getElementById("flux");
+      if (z && appel === moi && moi.texte) z.textContent = moi.texte;
+    };
+    const lecteur = rep.body.getReader(), decodeur = new TextDecoder();
+    for (;;) {
+      const { done, value } = await lecteur.read();
+      if (value) tampon += decodeur.decode(value, { stream: true });
+      let i;
+      while ((i = tampon.indexOf("\n")) >= 0) { traiter(tampon.slice(0, i)); tampon = tampon.slice(i + 1); }
+      if (done) break;
+    }
+    traiter(tampon);
+    if (appel !== moi || etat.jury.session !== s) return;
+    if (erreur) return echec(erreur);
+    if (!fin || !fin.texte) return echec("upstream_error");
+    if (typeof fin.restant === "number") restantJury = fin.restant;
+    if (type === "question") s.tours.push({ role: "assistant", content: fin.texte });
+    else {
+      s.bilan = fin.texte; s.termine = true;
+      etat.jury.bilans.unshift({ date: new Date().toISOString(), epreuve: s.epreuve, texte: fin.texte });
+      etat.jury.bilans = etat.jury.bilans.slice(0, 5);
+    }
+    appel = null; enregistrer(); rendre();
+  } catch (e) {
+    if (appel !== moi) return;
+    if (e && e.name === "AbortError") { appel = null; rendre(); return; }
+    echec("upstream_error");
+  }
+}
+function vueJury() {
+  const s = etat.jury.session;
+  if (s) return s.termine ? vueBilan(s) : vueEntretien(s);
+  if (prepa) return vuePreparation();
+  if (banque) return vueBanque();
+  const cartes = D.jury.map(ep => h("div", { class: "carte" },
+    h("div", null, h("span", { class: "etiquette" }, "Épreuve " + ep.num), h("h2", null, ep.court)),
+    h("ul", null, ep.format.map(f => h("li", null, f))),
+    h("div", { class: "rang" },
+      h("button", { class: "btn mini", type: "button", onclick: () => { prepa = { epreuve: ep.id }; rendre(); } }, "Entretien simulé"),
+      h("button", { class: "btn sec mini", type: "button", onclick: () => { banque = ep.id; rendre(); } }, "Questions types"))));
+  const bilans = etat.jury.bilans;
+  afficher(
+    h("div", null, h("h1", null, "Entretien avec le jury"),
+      h("p", { class: "doux" }, "Choisissez une épreuve. Vous présentez votre travail par écrit, un jury simulé vous interroge question après question, puis vous recevez un bilan appuyé sur le référentiel de compétences.")),
+    h("section", { class: "epreuves" }, cartes),
+    h("p", { class: "note" }, "Le jury simulé est joué par Claude, un modèle d'intelligence artificielle d'Anthropic : le texte de votre entretien lui est transmis pour produire les questions et le bilan, et il est enregistré avec votre progression. Ses bilans sont une aide à l'entraînement et ne préjugent pas de l'appréciation d'une commission réelle."),
+    bilans.length ? h("section", { class: "pile" }, h("h2", null, "Vos derniers bilans"),
+      h("div", null, bilans.map(b => h("details", null, h("summary", null, "Épreuve " + (epreuve(b.epreuve) || {}).num + " · " + dateFr(b.date)), texteRiche(b.texte))))) : null);
+}
+function vueBanque() {
+  const ep = epreuve(banque);
+  const cats = [];
+  for (const q of ep.questions) { let c = cats.find(x => x.nom === q.cat); if (!c) { c = { nom: q.cat, qs: [] }; cats.push(c); } c.qs.push(q.q); }
+  afficher(
+    h("p", null, h("button", { class: "lien", type: "button", onclick: () => { banque = null; rendre(); } }, "← Les trois épreuves")),
+    h("div", null, h("span", { class: "etiquette" }, "Épreuve " + ep.num + " · questions types"), h("h1", null, ep.court),
+      h("p", { class: "doux" }, "Répondez à voix haute, en deux minutes par question, comme devant la commission.")),
+    h("section", { class: "note" }, h("h3", null, "Ce que la commission apprécie"), h("ul", null, ep.evalue.map(e => h("li", null, e)))),
+    cats.map(c => h("section", { class: "pile" }, h("h2", null, c.nom), h("ol", { class: "banque" }, c.qs.map(q => h("li", null, q))))),
+    h("div", { class: "rang" }, h("button", { class: "btn", type: "button", onclick: () => { banque = null; prepa = { epreuve: ep.id }; rendre(); } }, "Passer à l'entretien simulé")));
+}
+function vuePreparation() {
+  const ep = epreuve(prepa.epreuve);
+  const ctx = h("textarea", { id: "jury-contexte", maxlength: "1500", value: etat.jury.contexte || "", placeholder: "Par exemple : coordonnatrice d'ULIS école depuis deux ans, 12 élèves de 7 à 11 ans, école de 9 classes." });
+  ctx.style.minHeight = "4.5rem";
+  const pres = h("textarea", { id: "jury-presentation", maxlength: "8000", placeholder: ep.exemple || "" });
+  pres.style.minHeight = "12rem";
+  const nb = h("select", { id: "jury-nb" }, [5, 8, 12].map(n => h("option", { value: String(n) }, n + " questions")));
+  nb.value = "8"; nb.style.width = "auto";
+  const alerte = h("p", { class: "note erreur", hidden: true }, "Décrivez ce que vous présentez en quelques phrases au moins : le jury part de votre texte pour vous interroger.");
+  afficher(
+    h("p", null, h("button", { class: "lien", type: "button", onclick: () => { prepa = null; rendre(); } }, "← Les trois épreuves")),
+    h("div", null, h("span", { class: "etiquette" }, "Épreuve " + ep.num + " · préparation"), h("h1", null, ep.court)),
+    h("form", { class: "pile", style: "max-width:42rem", onsubmit: (ev) => {
+      ev.preventDefault();
+      const texte = pres.value.trim();
+      if (texte.length < 80) { alerte.hidden = false; pres.focus(); return; }
+      etat.jury.contexte = ctx.value.trim();
+      etat.jury.session = { epreuve: ep.id, contexte: etat.jury.contexte, nb: Number(nb.value), debut: new Date().toISOString(),
+        tours: [{ role: "user", content: "PRÉSENTATION DU CANDIDAT :\n" + texte }], termine: false, bilan: null };
+      prepa = null; enregistrer(); appelJury("question");
+    } },
+      h("div", { class: "champ" }, h("label", { for: "jury-contexte" }, "Votre contexte d'exercice"),
+        h("span", { class: "aide" }, "Poste, dispositif ou structure, élèves accompagnés. Il est conservé pour vos prochains entretiens."), ctx),
+      h("div", { class: "champ" }, h("label", { for: "jury-presentation" }, ep.champ),
+        h("span", { class: "aide" }, ep.aide), pres),
+      alerte,
+      h("p", { class: "note alerte" }, "N'écrivez aucun nom d'élève, de famille, de collègue ou d'établissement : désignez les élèves par une initiale ou un prénom d'emprunt."),
+      h("div", { class: "rang" }, h("div", { class: "champ" }, h("label", { for: "jury-nb" }, "Durée de l'entretien"), nb)),
+      h("div", { class: "rang" }, h("button", { class: "btn", type: "submit" }, "Commencer l'entretien"))));
+}
+function vueEntretien(s) {
+  const ep = epreuve(s.epreuve);
+  const posees = s.tours.filter(t => t.role === "assistant").length;
+  const reponses = s.tours.filter(t => t.role === "user").length - 1;
+  const enCours = appel && !appel.erreur;
+  const attendJury = s.tours[s.tours.length - 1].role === "user";
+  const fil = h("div", { class: "fil" }, s.tours.map((t, i) => h("div", { class: "tour " + (t.role === "assistant" ? "jury" : "moi") },
+    h("span", { class: "etiquette" }, t.role === "assistant" ? "Jury" : i === 0 ? "Votre présentation" : "Vous"),
+    h("div", { class: "bulle" }, i === 0 ? t.content.replace(/^PRÉSENTATION DU CANDIDAT :\n/, "") : t.content))));
+  if (enCours) fil.append(h("div", { class: "tour jury" },
+    h("span", { class: "etiquette" }, appel.type === "bilan" ? "Bilan en cours de rédaction" : "Jury"),
+    h("div", { class: "bulle", id: "flux", "aria-live": "polite" }, appel.texte || (appel.type === "bilan" ? "Le jury délibère…" : "Le jury prépare sa question…"))));
+  const bas = h("div", { class: "pile" });
+  if (appel && appel.erreur) {
+    const type = appel.type;
+    bas.append(h("p", { class: "note erreur" }, messageErreur(appel.erreur)),
+      h("div", { class: "rang" },
+        h("button", { class: "btn", type: "button", onclick: () => appelJury(type) }, "Réessayer"),
+        reponses > 0 && type !== "bilan" ? h("button", { class: "btn sec", type: "button", onclick: () => appelJury("bilan") }, "Demander le bilan") : null));
+  } else if (enCours) {
+    bas.append(h("div", { class: "rang" }, h("button", { class: "btn discret", type: "button", onclick: () => appel && appel.ctl.abort() }, "Arrêter")));
+  } else if (attendJury) {
+    bas.append(h("div", { class: "rang" },
+      h("button", { class: "btn", type: "button", onclick: () => appelJury(posees >= s.nb ? "bilan" : "question") }, posees >= s.nb ? "Obtenir le bilan" : "Reprendre l'entretien")));
+  } else {
+    const rep = h("textarea", { id: "jury-reponse", maxlength: "4000", placeholder: "Votre réponse, comme vous la diriez à l'oral." });
+    const derniere = posees >= s.nb;
+    bas.append(h("form", { class: "pile", onsubmit: (ev) => {
+      ev.preventDefault();
+      const t = rep.value.trim();
+      if (!t) { rep.focus(); return; }
+      s.tours.push({ role: "user", content: t });
+      enregistrer();
+      appelJury(derniere ? "bilan" : "question");
+    } },
+      h("div", { class: "champ" }, h("label", { for: "jury-reponse" }, "Votre réponse"), rep),
+      h("div", { class: "rang" },
+        h("button", { class: "btn", type: "submit" }, derniere ? "Répondre et obtenir le bilan" : "Répondre"),
+        reponses > 0 && !derniere ? h("button", { class: "btn sec", type: "button", onclick: () => { const t = rep.value.trim(); if (t) { s.tours.push({ role: "user", content: t }); enregistrer(); } else if (s.tours[s.tours.length - 1].role === "assistant") { s.tours.pop(); } appelJury("bilan"); } }, "Terminer et obtenir le bilan") : null)));
+  }
+  const quitter = h("button", { class: "lien", type: "button" }, "Abandonner cet entretien");
+  quitter.addEventListener("click", () => {
+    if (quitter.dataset.sur) { if (appel && appel.ctl) appel.ctl.abort(); appel = null; etat.jury.session = null; enregistrer(); rendre(); }
+    else { quitter.dataset.sur = "1"; quitter.textContent = "Confirmer l'abandon : l'entretien sera effacé"; }
+  });
+  afficher(
+    h("div", { class: "entete" },
+      h("div", null, h("span", { class: "etiquette" }, "Épreuve " + ep.num + " · entretien simulé"), h("h1", null, ep.court)),
+      h("span", { class: "pastille" }, "Question " + Math.min(Math.max(posees, 1), s.nb) + " sur " + s.nb)),
+    fil, bas,
+    restantJury != null && restantJury <= 10 ? h("p", { class: "petit doux" }, "Il vous reste " + pluriel(restantJury, "échange") + " avec le jury pour aujourd'hui.") : null,
+    h("p", { class: "petit" }, quitter));
+  const cible = document.getElementById("jury-reponse") || document.getElementById("flux");
+  if (cible && posees > 0) cible.scrollIntoView({ block: "nearest" });
+}
+function vueBilan(s) {
+  const ep = epreuve(s.epreuve);
+  afficher(
+    h("div", null, h("span", { class: "etiquette" }, "Épreuve " + ep.num + " · bilan de l'entretien"), h("h1", null, ep.court)),
+    h("section", { class: "carte bilan" }, texteRiche(s.bilan || "")),
+    h("p", { class: "note" }, "Ce bilan est produit par une IA à partir de vos seules réponses écrites. Il ne remplace ni l'avis de vos formateurs ni la lecture des textes officiels."),
+    h("details", null, h("summary", null, "Relire l'entretien"),
+      h("div", { class: "fil", style: "padding-top:.8rem" }, s.tours.map((t, i) => h("div", { class: "tour " + (t.role === "assistant" ? "jury" : "moi") },
+        h("span", { class: "etiquette" }, t.role === "assistant" ? "Jury" : i === 0 ? "Votre présentation" : "Vous"),
+        h("div", { class: "bulle" }, i === 0 ? t.content.replace(/^PRÉSENTATION DU CANDIDAT :\n/, "") : t.content))))),
+    h("div", { class: "rang" },
+      h("button", { class: "btn", type: "button", onclick: () => { etat.jury.session = null; enregistrer(); rendre(); } }, "Nouvel entretien"),
+      h("a", { class: "btn discret", href: "#accueil" }, "Retour à l'accueil")));
+}
+
+/* ---------- Navigation ---------- */
+function rendre() {
+  if (!D) return;
+  const nom = (location.hash || "#accueil").slice(1);
+  let rubrique = nom;
+  if (nom.slice(0, 2) === "f-") { rubrique = "fiches"; vueFiche(nom.slice(2)); }
+  else if (nom === "fiches") vueFiches();
+  else if (nom === "quiz") vueQuiz();
+  else if (nom === "jury") vueJury();
+  else if (nom === "sigles") vueSigles();
+  else if (nom === "admin" && acces && acces.admin) { rubrique = ""; vueAdmin(); }
+  else { rubrique = "accueil"; vueAccueil(); }
+  document.querySelectorAll(".nav a").forEach(a => {
+    if (a.dataset.vue === rubrique) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", () => {
+  if ((location.hash || "").slice(1) !== "jury") { prepa = null; banque = null; }
+  if ((location.hash || "").slice(1) !== "admin") admin.invitations = null;
+  rendre();
+  window.scrollTo(0, 0);
+  vue.focus({ preventScroll: true });
+});
+
+function echecChargement() {
+  afficher(h("h1", null, "Votre préparation"),
+    h("p", { class: "note erreur" }, "Le contenu n'a pas pu être chargé. Vérifiez votre connexion, puis réessayez."),
+    h("div", null, h("button", { class: "btn", type: "button", onclick: ouvrir }, "Réessayer")));
+}
+/* ---------- Connexion, accès, compte ---------- */
+function barre(visible) { document.querySelector(".nav").hidden = !visible; }
+function piedCompte() {
+  const p = document.getElementById("pied-compte");
+  if (!utilisateur) { p.replaceChildren(); return; }
+  p.replaceChildren("Connecté : " + utilisateur.email + " · ",
+    h("button", { class: "lien", type: "button", onclick: deconnecter }, "Se déconnecter"),
+    acces && acces.admin ? " · " : null,
+    acces && acces.admin ? h("a", { href: "#admin" }, "Administration") : null);
+}
+function erreurConnexion(e) {
+  const c = e && (e.code || ""), m = e && (e.message || "");
+  if (c === "over_email_send_rate_limit" || c === "over_request_rate_limit" || (e && e.status === 429)) return "Trop de demandes en peu de temps. Patientez une minute, puis réessayez.";
+  if (c === "otp_expired" || c === "invalid_credentials") return "Ce code n'est pas le bon, ou il a expiré. Vérifiez-le, ou demandez un nouveau courriel.";
+  if (c === "signup_disabled" || c === "otp_disabled" || c === "hook_payload_invalid_content_type" || /liste des personnes autoris/.test(m)) return "Cette adresse ne figure pas sur la liste des personnes autorisées. Vérifiez l'adresse saisie, ou contactez la personne qui vous a proposé l'outil.";
+  if (c === "validation_failed" || c === "email_address_invalid") return "Cette adresse ne semble pas valide.";
+  return "La connexion n'a pas abouti. Vérifiez votre accès à Internet, puis réessayez.";
+}
+async function demanderCourriel(email) {
+  connexion.erreur = ""; connexion.info = "";
+  const r = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+  if (utilisateur) return;
+  if (r.error) { connexion.erreur = erreurConnexion(r.error); }
+  else { connexion.etape = "code"; connexion.email = email; }
+  vueConnexion();
+}
+function vueConnexion() {
+  if (connexion.etape === "code") {
+    const code = h("input", { id: "connexion-code", type: "text", inputmode: "numeric", autocomplete: "one-time-code", maxlength: "10", placeholder: "123456" });
+    code.style.maxWidth = "12rem";
+    const bouton = h("button", { class: "btn", type: "submit" }, "Valider le code");
+    afficher(
+      h("div", null, h("h1", null, "Consultez votre messagerie"),
+        h("p", { class: "doux" }, "Un courriel vient d'être envoyé à " + connexion.email + ". Cliquez sur le lien qu'il contient ou, s'il affiche un code, saisissez-le ici. Pensez à regarder dans les courriers indésirables.")),
+      h("form", { class: "pile", style: "max-width:26rem", onsubmit: async (ev) => {
+        ev.preventDefault();
+        const t = code.value.replace(/\D/g, "");
+        if (t.length < 6) { code.focus(); return; }
+        bouton.disabled = true;
+        const r = await sb.auth.verifyOtp({ email: connexion.email, token: t, type: "email" });
+        if (r.error && !utilisateur) { connexion.erreur = erreurConnexion(r.error); vueConnexion(); }
+      } },
+        h("div", { class: "champ" }, h("label", { for: "connexion-code" }, "Code reçu par courriel"), code),
+        connexion.erreur ? h("p", { class: "note erreur", role: "alert" }, connexion.erreur) : null,
+        connexion.info ? h("p", { class: "note", role: "status" }, connexion.info) : null,
+        h("div", { class: "rang" }, bouton,
+          h("button", { class: "btn discret", type: "button", onclick: () => { connexion = { etape: "adresse", email: connexion.email, erreur: "", info: "" }; vueConnexion(); } }, "Changer d'adresse"))),
+      h("p", { class: "petit doux" }, "Rien reçu après quelques minutes ? ",
+        h("button", { class: "lien", type: "button", onclick: async (ev) => { ev.target.disabled = true; await demanderCourriel(connexion.email); if (!connexion.erreur) { connexion.info = "Un nouveau courriel a été envoyé."; vueConnexion(); } } }, "Renvoyer le courriel")));
+    code.focus();
+    return;
+  }
+  const email = h("input", { id: "connexion-email", type: "email", autocomplete: "email", required: true, maxlength: "254", value: connexion.email || "", placeholder: "prenom.nom@exemple.fr" });
+  const bouton = h("button", { class: "btn", type: "submit" }, "Recevoir le courriel de connexion");
+  afficher(
+    h("div", null, h("h1", null, "Connexion"),
+      h("p", { class: "doux" }, "Cet outil de révision du CAPPEI est réservé aux personnes invitées. Indiquez l'adresse avec laquelle vous avez été invité : vous recevrez un courriel pour vous connecter, sans mot de passe à retenir.")),
+    h("form", { class: "pile", style: "max-width:26rem", onsubmit: async (ev) => {
+      ev.preventDefault();
+      const a = email.value.trim().toLowerCase();
+      if (!a) { email.focus(); return; }
+      bouton.disabled = true; bouton.textContent = "Envoi en cours…";
+      await demanderCourriel(a);
+    } },
+      h("div", { class: "champ" }, h("label", { for: "connexion-email" }, "Votre adresse électronique"), email),
+      connexion.erreur ? h("p", { class: "note erreur", role: "alert" }, connexion.erreur) : null,
+      h("div", { class: "rang" }, bouton)));
+}
+function vueNonAutorise() {
+  afficher(
+    h("div", null, h("h1", null, "Accès réservé"),
+      h("p", { class: "doux" }, "Vous êtes connecté avec l'adresse " + utilisateur.email + ", mais elle ne figure pas sur la liste des personnes autorisées.")),
+    h("p", { class: "note" }, "Si vous avez été invité avec une autre adresse, déconnectez-vous et reconnectez-vous avec celle-là. Sinon, contactez la personne qui vous a proposé l'outil."),
+    h("div", { class: "rang" },
+      h("button", { class: "btn", type: "button", onclick: ouvrir }, "Réessayer"),
+      h("button", { class: "btn discret", type: "button", onclick: deconnecter }, "Se déconnecter")));
+}
+async function deconnecter() {
+  if (syncOk && (enAttente || ecriture)) { try { await pousser(); } catch (e) {} }
+  /* La copie de l'appareil n'est retirée que si le compte en ligne est à jour. */
+  const k = cleLocale();
+  if (k && syncOk && syncConfirmee && !enAttente && !ecriture) { try { localStorage.removeItem(k); } catch (e) {} }
+  await sb.auth.signOut({ scope: "local" });
+}
+function surSession(s) {
+  const u = s && s.user ? { id: s.user.id, email: s.user.email || "" } : null;
+  if (u && utilisateur && u.id === utilisateur.id) return;   // simple renouvellement de la connexion
+  if (appel && appel.ctl) appel.ctl.abort();
+  clearTimeout(minuterie);
+  utilisateur = u; acces = null; D = null; session = null; prepa = null; banque = null; appel = null;
+  syncOk = false; syncConfirmee = false; enAttente = false; restantJury = null;
+  admin = { invitations: null, contenus: null, usage: null, erreur: "", message: "" };
+  etat = lire(); appliquerTaille(); piedCompte(); piedSync();
+  if (!u) { barre(false); connexion = { etape: "adresse", email: "", erreur: "", info: "" }; vueConnexion(); return; }
+  ouvrir();
+}
+async function ouvrir() {
+  const moi = utilisateur.id;
+  barre(false);
+  afficher(h("h1", null, "Votre préparation"), h("p", { class: "attente" }, "Chargement des fiches, des questions et des sujets d'entretien…"));
+  try {
+    const r = await sb.rpc("mon_acces");
+    if (r.error) throw r.error;
+    if (!utilisateur || utilisateur.id !== moi) return;
+    acces = r.data || {};
+    piedCompte();
+    if (!acces.autorise) { vueNonAutorise(); return; }
+    await Promise.all([charger(), initSync()]);
+    if (!utilisateur || utilisateur.id !== moi) return;
+    barre(true); rendre();
+  } catch (e) { if (utilisateur && utilisateur.id === moi) echecChargement(); }
+}
+
+/* ---------- Administration ---------- */
+async function chargerAdmin() {
+  const depuis = new Date(Date.now() - 86400000).toISOString();
+  const [a, b, c] = await Promise.all([
+    sb.from("invitations").select("email,admin,note,cree_le").order("email"),
+    sb.from("contenus").select("cle,maj").order("cle"),
+    sb.from("jury_appels").select("user_id,tokens_entree,tokens_sortie").gte("cree_le", depuis).limit(2000)
+  ]);
+  admin.invitations = a.data || []; admin.contenus = b.data || []; admin.usage = c.data || [];
+  admin.erreur = (a.error || b.error || c.error) ? "Une partie des informations n'a pas pu être chargée. Rechargez la page pour réessayer." : "";
+  if ((location.hash || "").slice(1) === "admin") rendre();
+}
+function vueAdmin() {
+  if (!admin.invitations) {
+    afficher(h("h1", null, "Administration"), h("p", { class: "attente" }, "Chargement…"));
+    chargerAdmin();
+    return;
+  }
+  const dire = (texte) => { admin.message = texte; admin.invitations = null; rendre(); };
+  /* Personnes invitées */
+  const email = h("input", { id: "invite-email", type: "email", required: true, maxlength: "254", placeholder: "prenom.nom@exemple.fr" });
+  const note = h("input", { id: "invite-note", type: "text", maxlength: "200", placeholder: "Facultatif : promotion, académie…" });
+  const estAdmin = h("input", { id: "invite-admin", type: "checkbox" });
+  const alerte = h("p", { class: "note erreur", role: "alert", hidden: true });
+  const lignes = admin.invitations.map(i => {
+    const moi = i.email === utilisateur.email.toLowerCase();
+    const retirer = h("button", { class: "lien", type: "button" }, "Retirer");
+    retirer.addEventListener("click", async () => {
+      if (!retirer.dataset.sur) { retirer.dataset.sur = "1"; retirer.textContent = "Confirmer le retrait"; return; }
+      retirer.disabled = true;
+      const r = await sb.from("invitations").delete().eq("email", i.email);
+      dire(r.error ? "Le retrait n'a pas abouti." : i.email + " n'a plus accès à l'outil.");
+    });
+    return h("div", null,
+      h("div", null, h("strong", null, i.email), i.admin ? h("span", { class: "pastille ok", style: "margin-left:.5rem" }, "Administration") : null,
+        i.note ? h("span", { class: "def" }, i.note) : null),
+      moi ? h("span", { class: "petit doux" }, "Vous") : retirer);
+  });
+  /* Contenus */
+  const fichiers = h("input", { id: "contenus-fichiers", type: "file", accept: ".json,application/json", multiple: true });
+  const etatImport = h("p", { class: "note", role: "status", hidden: true });
+  const publier = h("button", { class: "btn sec", type: "button" }, "Publier les fichiers choisis");
+  publier.addEventListener("click", async () => {
+    const liste = Array.from(fichiers.files || []);
+    if (!liste.length) { fichiers.focus(); return; }
+    publier.disabled = true;
+    const faits = [], refus = [];
+    for (const f of liste) {
+      const cle = f.name.replace(/\.json$/i, "");
+      try {
+        if (!FICHIERS.includes(cle)) throw new Error("nom");
+        const donnees = JSON.parse(await f.text());
+        if (cle === "meta" ? (!donnees || typeof donnees !== "object" || Array.isArray(donnees)) : (!Array.isArray(donnees) || !donnees.length)) throw new Error("forme");
+        const r = await sb.from("contenus").upsert({ cle, donnees, maj: new Date().toISOString() });
+        if (r.error) throw r.error;
+        faits.push(cle);
+      } catch (e) { refus.push(f.name); }
+    }
+    if (faits.length) { try { await charger(); } catch (e) {} }
+    dire((faits.length ? "Publié : " + faits.join(", ") + ". " : "") + (refus.length ? "Refusé : " + refus.join(", ") + " (le nom doit être celui d'un contenu, par exemple fiches.json, et le fichier doit sortir de build.py)." : ""));
+  });
+  /* Jury */
+  const u = admin.usage, personnes = new Set(u.map(x => x.user_id)).size;
+  const entree = u.reduce((n, x) => n + (x.tokens_entree || 0), 0), sortie = u.reduce((n, x) => n + (x.tokens_sortie || 0), 0);
+  afficher(
+    h("div", null, h("h1", null, "Administration"), h("p", { class: "doux" }, "Cette page n'est visible que des personnes qui administrent l'outil.")),
+    admin.message ? h("p", { class: "note", role: "status" }, admin.message) : null,
+    admin.erreur ? h("p", { class: "note erreur", role: "alert" }, admin.erreur) : null,
+    h("section", { class: "pile" }, h("h2", null, "Personnes invitées"),
+      h("p", { class: "doux" }, pluriel(admin.invitations.length, "adresse") + ". Une personne invitée se connecte avec son adresse, sans mot de passe ; la retirer lui ferme l'accès aussitôt."),
+      h("div", { class: "lignes" }, lignes),
+      h("form", { class: "pile carte", style: "max-width:32rem", onsubmit: async (ev) => {
+        ev.preventDefault();
+        const a = email.value.trim().toLowerCase();
+        if (!a) { email.focus(); return; }
+        const r = await sb.from("invitations").insert({ email: a, note: note.value.trim() || null, admin: estAdmin.checked });
+        if (r.error) { alerte.hidden = false; alerte.textContent = r.error.code === "23505" ? "Cette adresse est déjà invitée." : "L'invitation n'a pas abouti. Vérifiez l'adresse."; return; }
+        dire(a + " peut maintenant se connecter. Pensez à lui transmettre l'adresse du site.");
+      } },
+        h("h3", null, "Inviter une personne"),
+        h("div", { class: "champ" }, h("label", { for: "invite-email" }, "Adresse électronique"), email),
+        h("div", { class: "champ" }, h("label", { for: "invite-note" }, "Note"), note),
+        h("label", { class: "case", for: "invite-admin" }, estAdmin, "Peut aussi administrer l'outil"),
+        alerte,
+        h("div", { class: "rang" }, h("button", { class: "btn", type: "submit" }, "Inviter")))),
+    h("section", { class: "pile" }, h("h2", null, "Contenus publiés"),
+      h("div", { class: "lignes" }, admin.contenus.map(c => h("div", null, h("strong", null, c.cle + ".json"), h("span", { class: "petit doux" }, "mis à jour le " + dateFr(c.maj))))),
+      h("div", { class: "champ", style: "max-width:32rem" }, h("label", { for: "contenus-fichiers" }, "Remplacer des contenus"),
+        h("span", { class: "aide" }, "Choisissez un ou plusieurs fichiers du dossier data produit par build.py. Ils remplacent aussitôt les contenus du même nom pour tout le monde."), fichiers),
+      etatImport, h("div", { class: "rang" }, publier)),
+    h("section", { class: "pile" }, h("h2", null, "Jury simulé"),
+      h("p", null, u.length ? "Sur les dernières 24 heures : " + pluriel(u.length, "échange") + " avec le jury, par " + pluriel(personnes, "personne") + " ; environ " + entree.toLocaleString("fr-FR") + " jetons lus et " + sortie.toLocaleString("fr-FR") + " jetons écrits par Claude."
+        : "Aucun échange avec le jury sur les dernières 24 heures."),
+      h("p", { class: "petit doux" }, "Chaque question et chaque bilan compte pour un échange. Les plafonds par personne et pour l'ensemble du site se règlent dans la base (table private.reglages).")));
+  admin.message = "";
+}
+
+/* ---------- Démarrage ---------- */
+if (!sb) {
+  afficher(h("h1", null, "Prépa CAPPEI"), h("p", { class: "note erreur" }, "Le site n'est pas configuré : le fichier config.js ou la bibliothèque de connexion est introuvable."));
+} else {
+  /* La bibliothèque signale la session trouvée au chargement, puis chaque connexion ou déconnexion.
+     On sort de son rappel avant de l'interroger de nouveau. */
+  sb.auth.onAuthStateChange((evenement, s) => { setTimeout(() => surSession(s), 0); });
+}
+})();

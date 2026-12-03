@@ -1,0 +1,9 @@
+[
+{"id":"examen","titre":"L'examen et la formation","desc":"Les trois épreuves, la commission, la notation, la formation et la voie de la VAEP."},
+{"id":"cadre","titre":"Cadre législatif et réglementaire","desc":"Les lois et les textes internationaux qui fondent l'école inclusive."},
+{"id":"parcours","titre":"Projets et parcours de l'élève","desc":"PPS, PAP, PPRE, PAI : à qui s'adresse chaque projet, qui le décide, qui le suit."},
+{"id":"dispositifs","titre":"Dispositifs et structures","desc":"ULIS, SEGPA, RASED, unités d'enseignement, établissements et services médico-sociaux."},
+{"id":"acteurs","titre":"Acteurs et partenaires","desc":"Les personnes et les instances avec lesquelles l'enseignant spécialisé travaille."},
+{"id":"bep","titre":"Besoins particuliers et réponses pédagogiques","desc":"Les notions, les troubles les plus fréquents et les gestes professionnels qui y répondent."},
+{"id":"ressource","titre":"Enseignant spécialisé et personne ressource","desc":"Le référentiel de compétences, la posture, le travail avec les collègues."}
+]
