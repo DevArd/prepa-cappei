@@ -77,21 +77,20 @@ Dans le tableau de bord Supabase du projet `prepa-cappei` :
 6. **Courriel en français** (facultatif) — Authentication → Email Templates →
    « Magic Link » : traduire le message ; pour un code à saisir, y placer `{{ .Token }}`.
 
-## Hébergement : Cloudflare Pages
+## Hébergement : Cloudflare
 
 Le site est le dossier `site/`, servi tel quel, sans étape de construction.
-Dans Cloudflare : Workers & Pages → Create → Pages → Connect to Git, choisir ce
-dépôt, puis :
-
-- Framework preset : `None`
-- Build command : laisser vide
-- Build output directory : `site`
+Le dépôt est relié à Cloudflare (Workers & Pages → importer un dépôt Git) ; le
+fichier `wrangler.jsonc`, à la racine, indique à Cloudflare de ne publier que
+`site/`. Sans lui, Cloudflare choisit lui-même un dossier et peut publier le
+mauvais. Aucun réglage n'est à saisir dans Cloudflare : commande de
+construction vide, commande de déploiement par défaut (`npx wrangler deploy`).
 
 Chaque envoi sur la branche principale met le site à jour. Le fichier
 `site/_headers` ajoute les en-têtes de sécurité (pas d'affichage dans un cadre,
 pas d'indexation par les moteurs de recherche).
 
-L'adresse obtenue (`https://….pages.dev` ou votre propre domaine) est celle à
+L'adresse obtenue (`https://….workers.dev` ou votre propre domaine) est celle à
 indiquer dans Supabase, Authentication → URL Configuration → « Site URL ».
 
 ## Essayer le site sur son ordinateur

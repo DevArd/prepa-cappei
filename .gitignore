@@ -4,3 +4,4 @@ essais/sessions.json
 essais/vues/
 .env
 *.local
+.wrangler/
