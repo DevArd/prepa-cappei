@@ -1,0 +1,470 @@
+[
+ {
+  "id": "cad-01",
+  "theme": "cadre",
+  "fiche": "loi-2005",
+  "q": "Quel est l'intitulé de la loi du 11 février 2005 ?",
+  "choix": [
+   "Loi pour l'égalité des droits et des chances, la participation et la citoyenneté des personnes handicapées",
+   "Loi d'orientation en faveur des personnes handicapées",
+   "Loi d'orientation et de programmation pour la refondation de l'école de la République",
+   "Loi pour une école de la confiance"
+  ],
+  "exp": "La loi d'orientation en faveur des personnes handicapées date de 1975, la refondation de 2013, l'école de la confiance de 2019."
+ },
+ {
+  "id": "cad-02",
+  "theme": "cadre",
+  "fiche": "loi-2005",
+  "q": "Quels sont les deux principes issus de la loi de 2005 ?",
+  "choix": [
+   "L'accessibilité et la compensation",
+   "L'intégration et la rééducation",
+   "L'obligation scolaire et la gratuité",
+   "La différenciation et la remédiation"
+  ],
+  "exp": "L'accessibilité (un accès à tout pour tous) et la compensation (des mesures individuelles rétablissant l'égalité des droits et des chances)."
+ },
+ {
+  "id": "cad-03",
+  "theme": "cadre",
+  "fiche": "loi-2005",
+  "q": "Dans la définition légale du handicap, quelle expression traduit le rôle du contexte ?",
+  "choix": [
+   "« subie dans son environnement »",
+   "« d'origine médicale »",
+   "« constatée par un médecin »",
+   "« reconnue par l'école »"
+  ],
+  "exp": "Le handicap est une limitation d'activité ou une restriction de participation « subie dans son environnement » : la situation naît de la rencontre entre une personne et un environnement."
+ },
+ {
+  "id": "cad-04",
+  "theme": "cadre",
+  "fiche": "loi-2005",
+  "q": "Selon la loi de 2005, où l'enfant en situation de handicap a-t-il le droit d'être inscrit ?",
+  "choix": [
+   "Dans l'établissement scolaire le plus proche de son domicile, dit établissement de référence",
+   "Dans l'établissement médico-social le plus proche",
+   "Dans l'école qui dispose d'une ULIS",
+   "Dans l'école désignée par la MDPH"
+  ],
+  "exp": "La loi proclame le droit à la scolarisation dans l'établissement le plus proche du domicile. L'élève y reste inscrit même s'il est scolarisé ailleurs."
+ },
+ {
+  "id": "cad-05",
+  "theme": "cadre",
+  "fiche": "loi-2005",
+  "q": "Lequel de ces éléments n'a pas été créé par la loi de 2005 ?",
+  "choix": [
+   "Le plan d'accompagnement personnalisé (PAP)",
+   "Le projet personnalisé de scolarisation (PPS)",
+   "Les maisons départementales des personnes handicapées (MDPH)",
+   "Les équipes de suivi de la scolarisation (ESS)"
+  ],
+  "exp": "Le PAP est issu de la loi du 8 juillet 2013 et de ses textes d'application. PPS, ESS et MDPH datent de 2005."
+ },
+ {
+  "id": "cad-06",
+  "theme": "cadre",
+  "fiche": "loi-2005",
+  "q": "Parmi ces mesures, laquelle relève de l'accessibilité plutôt que de la compensation ?",
+  "choix": [
+   "Des supports de cours lisibles et aérés pour toute la classe",
+   "L'attribution d'une aide humaine individuelle",
+   "Le prêt d'un ordinateur notifié par la CDAPH",
+   "L'orientation vers un SESSAD"
+  ],
+  "exp": "L'accessibilité bénéficie à tous sans démarche individuelle. Les trois autres mesures sont des compensations décidées par la CDAPH."
+ },
+ {
+  "id": "cad-07",
+  "theme": "cadre",
+  "fiche": "loi-2005",
+  "q": "Quelles fonctions la définition de 2005 cite-t-elle ?",
+  "choix": [
+   "Physiques, sensorielles, mentales, cognitives ou psychiques",
+   "Physiques et sensorielles uniquement",
+   "Motrices, visuelles et auditives",
+   "Intellectuelles et comportementales"
+  ],
+  "exp": "La définition nomme cinq types de fonctions, auxquels s'ajoutent le polyhandicap et le trouble de santé invalidant."
+ },
+ {
+  "id": "cad-08",
+  "theme": "cadre",
+  "fiche": "lois-2013-2019",
+  "q": "Quelle loi consacre le principe d'inclusion scolaire ?",
+  "choix": [
+   "La loi du 8 juillet 2013 de refondation de l'école",
+   "La loi du 11 février 2005",
+   "La loi du 30 juin 1975",
+   "La loi du 26 juillet 2019"
+  ],
+  "exp": "La loi d'orientation et de programmation pour la refondation de l'école de la République inscrit l'inclusion scolaire dans le code de l'éducation."
+ },
+ {
+  "id": "cad-09",
+  "theme": "cadre",
+  "fiche": "lois-2013-2019",
+  "q": "Quel article du code de l'éducation pose que le service public de l'éducation veille à la scolarisation inclusive de tous les enfants, sans aucune distinction ?",
+  "choix": [
+   "L'article L. 111-1",
+   "L'article L. 351-1",
+   "L'article L. 131-1",
+   "L'article L. 912-1"
+  ],
+  "exp": "L'article L. 111-1 ouvre le code de l'éducation. La formule de 2013, « inclusion scolaire », y a été remplacée en 2019 par « scolarisation inclusive »."
+ },
+ {
+  "id": "cad-10",
+  "theme": "cadre",
+  "fiche": "lois-2013-2019",
+  "q": "Laquelle de ces créations est due à la loi du 26 juillet 2019 ?",
+  "choix": [
+   "Les pôles inclusifs d'accompagnement localisés (PIAL)",
+   "Les maisons départementales des personnes handicapées",
+   "Le projet personnalisé de scolarisation",
+   "Les SEGPA"
+  ],
+  "exp": "La loi pour une école de la confiance crée les PIAL dans chaque département (article L. 351-3) et institue l'entretien de rentrée entre la famille, les enseignants et l'AESH."
+ },
+ {
+  "id": "cad-11",
+  "theme": "cadre",
+  "fiche": "lois-2013-2019",
+  "q": "Selon la lecture qu'en fait le ministère, que change le principe d'inclusion scolaire ?",
+  "choix": [
+   "C'est à l'école de s'assurer que l'environnement est adapté à la scolarité de l'élève",
+   "C'est à l'élève de s'adapter aux exigences de l'école ordinaire",
+   "C'est à la MDPH d'adapter les programmes",
+   "C'est à la famille de financer les adaptations"
+  ],
+  "exp": "Formule du préambule de la circulaire du 14 février 2017 : quels que soient les besoins particuliers de l'élève, l'école s'assure que l'environnement est adapté."
+ },
+ {
+  "id": "cad-12",
+  "theme": "cadre",
+  "fiche": "lois-2013-2019",
+  "q": "Qu'a modifié la loi de 2019 concernant l'instruction obligatoire ?",
+  "choix": [
+   "Elle l'a abaissée à trois ans",
+   "Elle l'a prolongée jusqu'à vingt ans pour les élèves en situation de handicap",
+   "Elle l'a rendue facultative en maternelle",
+   "Elle l'a fixée à cinq ans"
+  ],
+  "exp": "L'instruction est obligatoire dès trois ans depuis la loi pour une école de la confiance."
+ },
+ {
+  "id": "cad-13",
+  "theme": "cadre",
+  "fiche": "lois-2013-2019",
+  "q": "De quoi un pôle d'appui à la scolarité (PAS) est-il constitué ?",
+  "choix": [
+   "D'un enseignant coordonnateur et d'un éducateur du secteur médico-social",
+   "D'un médecin scolaire et d'une infirmière",
+   "De deux AESH référents",
+   "D'un inspecteur et d'un psychologue"
+  ],
+  "exp": "Le binôme apporte une réponse de premier niveau, sans attendre une reconnaissance de handicap. Les PAS se déploient par circulaires, avec une généralisation visée pour la rentrée 2027."
+ },
+ {
+  "id": "cad-14",
+  "theme": "cadre",
+  "fiche": "reperes-internationaux",
+  "q": "En quelle année la France a-t-elle ratifié la Convention de l'ONU relative aux droits des personnes handicapées ?",
+  "choix": [
+   "2010",
+   "2006",
+   "2005",
+   "2013"
+  ],
+  "exp": "La Convention a été adoptée par l'ONU en 2006 et ratifiée par la France en 2010."
+ },
+ {
+  "id": "cad-15",
+  "theme": "cadre",
+  "fiche": "reperes-internationaux",
+  "q": "Quel article de la Convention de l'ONU porte sur l'éducation ?",
+  "choix": [
+   "L'article 24",
+   "L'article 1er",
+   "L'article 12",
+   "L'article 30"
+  ],
+  "exp": "L'article 24 engage les États à ne pas exclure les personnes handicapées du système d'enseignement général et à procéder à des aménagements raisonnables."
+ },
+ {
+  "id": "cad-16",
+  "theme": "cadre",
+  "fiche": "reperes-internationaux",
+  "q": "Quel texte international de 1994 a diffusé la notion de besoins éducatifs particuliers ?",
+  "choix": [
+   "La Déclaration de Salamanque",
+   "La Convention internationale des droits de l'enfant",
+   "La Charte d'Ottawa",
+   "La Déclaration de Bologne"
+  ],
+  "exp": "Adoptée sous l'égide de l'UNESCO, la Déclaration de Salamanque promeut une école pour tous."
+ },
+ {
+  "id": "cad-17",
+  "theme": "cadre",
+  "fiche": "reperes-internationaux",
+  "q": "Qu'a posé la loi du 30 juin 1975 ?",
+  "choix": [
+   "Une obligation éducative pour les enfants et adolescents handicapés",
+   "Le droit à l'inscription dans l'école de référence",
+   "Le principe d'inclusion scolaire",
+   "La création des PIAL"
+  ],
+  "exp": "La loi d'orientation de 1975 pose l'obligation éducative. Le droit à l'école de référence date de 2005, l'inclusion scolaire de 2013."
+ },
+ {
+  "id": "cad-18",
+  "theme": "cadre",
+  "fiche": "reperes-internationaux",
+  "q": "Quelle évolution résume le mieux le passage de 1975 à aujourd'hui ?",
+  "choix": [
+   "D'une logique de places et de catégories à une logique de parcours et de besoins",
+   "D'une logique de besoins à une logique de diagnostics",
+   "De l'école ordinaire vers les établissements spécialisés",
+   "De la compensation vers la rééducation"
+  ],
+  "exp": "On ne cherche plus d'abord où placer l'élève selon sa catégorie, mais de quoi il a besoin pour apprendre dans son école."
+ },
+ {
+  "id": "cad-19",
+  "theme": "cadre",
+  "fiche": "qui-decide-quoi",
+  "q": "Qui décide de l'orientation d'un élève en situation de handicap vers une ULIS ?",
+  "choix": [
+   "La CDAPH",
+   "Le DASEN",
+   "L'équipe de suivi de la scolarisation",
+   "Le coordonnateur de l'ULIS"
+  ],
+  "exp": "La CDAPH oriente, avec l'accord de la famille ; le DASEN affecte ensuite l'élève dans une ULIS précise."
+ },
+ {
+  "id": "cad-20",
+  "theme": "cadre",
+  "fiche": "qui-decide-quoi",
+  "q": "Qui prononce l'affectation d'un élève en ULIS ou en SEGPA ?",
+  "choix": [
+   "Le DASEN",
+   "La CDAPH",
+   "L'enseignant référent",
+   "Le chef d'établissement d'accueil"
+  ],
+  "exp": "Orientation et affectation sont deux actes distincts : l'affectation relève du DASEN."
+ },
+ {
+  "id": "cad-21",
+  "theme": "cadre",
+  "fiche": "qui-decide-quoi",
+  "q": "Lequel de ces projets ne nécessite pas de saisir la MDPH ?",
+  "choix": [
+   "Le PAP",
+   "Le PPS",
+   "L'attribution d'une aide humaine",
+   "L'orientation vers un IME"
+  ],
+  "exp": "Le PAP se met en place dans l'école ou l'établissement, après constat des troubles par le médecin de l'Éducation nationale."
+ },
+ {
+  "id": "cad-22",
+  "theme": "cadre",
+  "fiche": "qui-decide-quoi",
+  "q": "Quel est le rôle de l'équipe de suivi de la scolarisation à l'égard du PPS ?",
+  "choix": [
+   "Elle suit sa mise en œuvre et propose des évolutions",
+   "Elle décide des orientations",
+   "Elle attribue les heures d'AESH",
+   "Elle rédige le certificat médical"
+  ],
+  "exp": "L'ESS évalue et propose ; les décisions d'orientation et de compensation appartiennent à la CDAPH."
+ },
+ {
+  "id": "cad-23",
+  "theme": "cadre",
+  "fiche": "qui-decide-quoi",
+  "q": "Quelle commission rend un avis sur l'orientation en SEGPA d'un élève qui n'est pas en situation de handicap ?",
+  "choix": [
+   "La CDOEA",
+   "La CDAPH",
+   "Le conseil d'école",
+   "Le RASED"
+  ],
+  "exp": "La CDOEA rend un avis ; le DASEN décide, avec l'accord des parents. Pour un élève en situation de handicap, c'est la CDAPH qui oriente."
+ },
+ {
+  "id": "cad-24",
+  "theme": "cadre",
+  "fiche": "qui-decide-quoi",
+  "q": "Qui prononce l'admission d'un élève dans un établissement médico-social ?",
+  "choix": [
+   "Le directeur de l'établissement, après orientation par la CDAPH",
+   "Le DASEN",
+   "L'enseignant référent",
+   "Le maire de la commune"
+  ],
+  "exp": "La CDAPH oriente ; le directeur de l'établissement prononce l'admission dans la limite des places."
+ },
+ {
+  "id": "cad-25",
+  "theme": "cadre",
+  "fiche": "amenagements-examens",
+  "q": "Quelle est la majoration maximale du temps d'une épreuve d'examen, hors situation exceptionnelle ?",
+  "choix": [
+   "Le tiers du temps prévu",
+   "La moitié du temps prévu",
+   "Le quart du temps prévu",
+   "Le double du temps prévu"
+  ],
+  "exp": "La majoration ne peut dépasser le tiers du temps normalement prévu, sauf demande motivée du médecin pour une situation exceptionnelle."
+ },
+ {
+  "id": "cad-26",
+  "theme": "cadre",
+  "fiche": "amenagements-examens",
+  "q": "Un candidat n'a ni PAI, ni PAP, ni PPS. À qui adresse-t-il sa demande d'aménagement d'examen ?",
+  "choix": [
+   "À un médecin désigné par la CDAPH",
+   "Au président du jury",
+   "À l'enseignant référent, qui décide",
+   "Au médecin traitant, dont le certificat suffit"
+  ],
+  "exp": "C'est la procédure complète : le médecin désigné rend un avis, l'autorité administrative décide. Avec un PAI, un PAP ou un PPS, une procédure simplifiée passe par l'établissement."
+ },
+ {
+  "id": "cad-27",
+  "theme": "cadre",
+  "fiche": "amenagements-examens",
+  "q": "Faut-il avoir un dossier à la MDPH pour demander un aménagement d'examen ?",
+  "choix": [
+   "Non, ce n'est pas obligatoire",
+   "Oui, toujours",
+   "Oui, avec un PPS de plus de deux ans",
+   "Oui, sauf pour le diplôme national du brevet"
+  ],
+  "exp": "La demande peut être faite sans dossier MDPH : elle passe par un médecin désigné par la CDAPH."
+ },
+ {
+  "id": "cad-28",
+  "theme": "cadre",
+  "fiche": "amenagements-examens",
+  "q": "Qui accorde une dispense d'enseignement à un élève en situation de handicap ?",
+  "choix": [
+   "Le recteur d'académie",
+   "Le chef d'établissement",
+   "La CDAPH",
+   "Le professeur de la discipline"
+  ],
+  "exp": "Le recteur l'accorde après accord écrit de l'élève ou de ses représentants légaux. Elle ne vaut pas dispense d'épreuve."
+ },
+ {
+  "id": "cad-29",
+  "theme": "cadre",
+  "fiche": "amenagements-examens",
+  "q": "Qui peut prononcer un maintien en grande section de maternelle ?",
+  "choix": [
+   "La CDAPH, dans le cadre du PPS",
+   "Le conseil des maîtres",
+   "L'IEN de circonscription",
+   "Les parents, sur simple demande"
+  ],
+  "exp": "Aucun redoublement n'est possible en maternelle ; le maintien est une mesure dérogatoire décidée par la CDAPH, après concertation de l'ESS."
+ },
+ {
+  "id": "cad-30",
+  "theme": "cadre",
+  "fiche": "amenagements-examens",
+  "q": "Un élève est dispensé de l'enseignement d'une langue vivante. Qu'en est-il de l'épreuve d'examen correspondante ?",
+  "choix": [
+   "La dispense d'épreuve doit être demandée dans le cadre des aménagements d'examen",
+   "Il en est automatiquement dispensé",
+   "Il obtient automatiquement la moyenne",
+   "Il passe l'épreuve sans qu'elle soit notée"
+  ],
+  "exp": "Dispense d'enseignement ne signifie pas dispense d'épreuve."
+ },
+ {
+  "id": "cad-31",
+  "theme": "cadre",
+  "fiche": "amenagements-examens",
+  "q": "Pendant combien de temps un candidat en situation de handicap peut-il conserver ses notes d'examen au titre des aménagements ?",
+  "choix": [
+   "Cinq ans",
+   "Un an",
+   "Trois ans",
+   "Dix ans"
+  ],
+  "exp": "La conservation des notes pendant cinq ans fait partie des aménagements possibles, avec l'étalement des épreuves sur plusieurs sessions."
+ },
+ {
+  "id": "cad-32",
+  "theme": "cadre",
+  "fiche": "lois-2013-2019",
+  "q": "Quelle est la rédaction en vigueur de l'article L. 111-1 du code de l'éducation ?",
+  "choix": [
+   "Le service public de l'éducation « veille à la scolarisation inclusive de tous les enfants, sans aucune distinction »",
+   "Il « veille à l'inclusion scolaire de tous les enfants, sans aucune distinction »",
+   "Il « favorise l'intégration scolaire des enfants handicapés »",
+   "Il « garantit l'accueil des élèves handicapés dans la limite des moyens disponibles »"
+  ],
+  "exp": "« Inclusion scolaire » est la formule de 2013. Depuis le 2 septembre 2019, l'article parle de « scolarisation inclusive »."
+ },
+ {
+  "id": "cad-33",
+  "theme": "cadre",
+  "fiche": "lois-2013-2019",
+  "q": "Début décembre 2026, sur quel type de texte les pôles d'appui à la scolarité (PAS) reposent-ils ?",
+  "choix": [
+   "Sur des circulaires : la loi ne mentionne que les PIAL",
+   "Sur la loi du 11 février 2005",
+   "Sur l'article L. 351-3 du code de l'éducation",
+   "Sur un décret en Conseil d'État de 2019"
+  ],
+  "exp": "L'article L. 351-3 crée les PIAL. Les PAS se déploient par circulaires interministérielles (2024, 2025), en vue d'une généralisation à la rentrée 2027."
+ },
+ {
+  "id": "cad-34",
+  "theme": "cadre",
+  "fiche": "lois-2013-2019",
+  "q": "Que prévoit l'article L. 351-4 du code de l'éducation, créé par la loi de 2019 ?",
+  "choix": [
+   "Un entretien des parents avec le ou les enseignants et l'AESH, avant la rentrée ou à la prise de fonction de l'accompagnant",
+   "La réunion annuelle de l'équipe de suivi de la scolarisation",
+   "L'attribution automatique d'une aide humaine",
+   "L'inscription de l'élève dans l'établissement médico-social le plus proche"
+  ],
+  "exp": "Cet entretien de rentrée associe la famille, le ou les enseignants et la personne chargée de l'aide individuelle ou mutualisée."
+ },
+ {
+  "id": "cad-35",
+  "theme": "cadre",
+  "fiche": "amenagements-examens",
+  "q": "Pour quels candidats existe-t-il une procédure simplifiée de demande d'aménagement d'examen ?",
+  "choix": [
+   "Ceux qui bénéficient déjà d'un PAI, d'un PAP ou d'un PPS",
+   "Ceux qui ont plus de 16 ans",
+   "Ceux qui sont scolarisés en ULIS uniquement",
+   "Ceux qui passent un examen professionnel uniquement"
+  ],
+  "exp": "La demande passe alors par l'établissement, avec l'appréciation de l'équipe pédagogique. Dans les autres cas, elle passe par un médecin désigné par la CDAPH."
+ },
+ {
+  "id": "cad-36",
+  "theme": "cadre",
+  "fiche": "qui-decide-quoi",
+  "q": "Qui décide de l'admission en SEGPA d'un élève qui n'est pas en situation de handicap ?",
+  "choix": [
+   "Le DASEN, après avis de la CDOEA et accord des parents",
+   "La CDOEA seule",
+   "Le principal du collège",
+   "Le conseil des maîtres de l'école d'origine"
+  ],
+  "exp": "Article D. 332-7 du code de l'éducation : admission sur décision du DASEN, après accord des parents et avis de la commission départementale."
+ }
+]

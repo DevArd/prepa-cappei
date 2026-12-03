@@ -1,0 +1,324 @@
+[
+ {
+  "id": "modalites-scolarisation",
+  "theme": "dispositifs",
+  "titre": "Les modalités de scolarisation",
+  "resume": "De la classe ordinaire à l'unité d'enseignement d'un établissement médico-social : une palette de réponses, que l'on peut combiner.",
+  "sections": [
+   {
+    "h": "Le point de départ : l'établissement de référence",
+    "t": "Tout enfant est inscrit dans l'école ou l'établissement le plus proche de son domicile : c'est son établissement de référence. Cette inscription est conservée même lorsque l'élève est orienté vers un autre lieu de scolarisation."
+   },
+   {
+    "h": "La palette",
+    "t": "- **En classe ordinaire**, sans aide particulière en dehors des adaptations pédagogiques, ou avec des aménagements, du matériel pédagogique adapté, une aide humaine.\n- **Avec l'appui d'une ULIS** : l'élève est inscrit dans sa classe de référence et bénéficie de temps de regroupement avec un enseignant spécialisé.\n- **Avec l'appui d'un dispositif en coopération avec le médico-social**, implanté dans l'école ou l'établissement : UEMA, UEEA, dispositif d'autorégulation, unité d'enseignement externalisée, dispositif intégré, accompagnement par un SESSAD.\n- **Dans les enseignements adaptés** du second degré : SEGPA, EREA.\n- **Dans l'unité d'enseignement d'un établissement médico-social ou de santé** : IME, ITEP, IEM, hôpital de jour…\n- **En temps partagé** entre plusieurs de ces lieux : les solutions mixtes sont de plus en plus privilégiées.\n- **À distance ou à domicile** : CNED, accompagnement pédagogique à domicile, à l'hôpital ou à l'école (APADHE)."
+   },
+   {
+    "h": "Qui décide",
+    "t": "Les adaptations pédagogiques, le PPRE, le PAP et le PAI se décident dans l'école ou l'établissement. L'orientation vers une ULIS, une UEMA, une UEEA, un dispositif d'autorégulation, un SESSAD ou un établissement médico-social relève de la **CDAPH**, après évaluation par l'équipe pluridisciplinaire et avec l'accord de la famille. L'**affectation** dans une ULIS ou une SEGPA relève ensuite du **DASEN**, selon les besoins de l'élève et les places disponibles.\nL'admission dans un établissement médico-social est prononcée par son directeur, dans la limite des places."
+   },
+   {
+    "h": "Élèves sourds",
+    "t": "La famille choisit le mode de communication : communication bilingue (langue des signes française et français écrit) ou communication en langue française, avec ou sans langue française parlée complétée (LfPC). Ce choix est inscrit dans le PPS. Les pôles d'enseignement des jeunes sourds (PEJS) regroupent les ressources nécessaires dans des écoles et établissements."
+   }
+  ],
+  "oral": [
+   "Quels sont les modes de scolarisation possibles pour un élève en situation de handicap ?",
+   "Qu'appelle-t-on l'établissement de référence ?",
+   "Quelle différence faites-vous entre orientation et affectation ?"
+  ],
+  "sources": [
+   {
+    "l": "Mon parcours handicap : Les modalités de scolarisation de l'école maternelle au lycée",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quelles-sont-les-differentes-modalites-de-scolarisation-de-lecole-maternelle-au-lycee"
+   },
+   {
+    "l": "Mon parcours handicap : La scolarisation dans un établissement scolaire",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/comment-seffectue-la-scolarisation-dans-un-etablissement-scolaire"
+   }
+  ]
+ },
+ {
+  "id": "ulis",
+  "theme": "dispositifs",
+  "titre": "L'ULIS",
+  "resume": "Un dispositif, pas une classe : l'élève est inscrit dans sa classe de référence et vient en regroupement autant que de besoin.",
+  "sections": [
+   {
+    "h": "Ce que c'est",
+    "t": "Les unités localisées pour l'inclusion scolaire sont des dispositifs collectifs implantés dans une école, un collège ou un lycée (général, technologique, professionnel ou agricole). Les élèves sont des élèves à part entière de l'établissement. Leur classe de référence est la classe correspondant approximativement à leur classe d'âge, conformément à leur PPS. Ils bénéficient de temps de regroupement dans l'ULIS, autant que de besoin, avec un enseignant spécialisé."
+   },
+   {
+    "h": "Pour qui",
+    "t": "Pour les élèves en situation de handicap qui, en plus des aménagements, adaptations et mesures de compensation mis en œuvre, ont besoin d'un enseignement adapté dans le cadre de regroupements, et dont la situation ne permet pas d'envisager une scolarisation individuelle continue en classe ordinaire.\nSelon les départements, les ULIS sont organisées par types de troubles : fonctions cognitives ou mentales (TFC), fonctions motrices (TFM), fonctions visuelles (TFV), fonctions auditives (TFA), troubles spécifiques du langage et des apprentissages (TSLA), troubles du spectre de l'autisme (TSA), troubles multiples associés (TMA). Une ULIS peut regrouper des élèves dont les handicaps diffèrent mais dont les besoins d'apprentissage sont proches."
+   },
+   {
+    "h": "Orientation, affectation, effectifs",
+    "t": "- L'**orientation** est décidée par la CDAPH, avec l'accord des parents. La famille peut la refuser : l'élève reste alors dans son école de référence.\n- L'**affectation** relève du DASEN.\n- **Effectifs** : 12 élèves au maximum en ULIS école ; 10 au maximum en ULIS collège et en lycée général et technologique ; une dizaine en lycée professionnel, effectif modulable selon les PPS."
+   },
+   {
+    "h": "Le coordonnateur et l'AESH",
+    "t": "L'enseignant spécialisé coordonnateur de l'ULIS organise le travail des élèves en fonction des indications de leur PPS. Il enseigne lors des regroupements, coordonne le parcours de chaque élève entre sa classe de référence et l'ULIS, et il est une personne ressource pour l'établissement. En lycée professionnel, il suit aussi le projet d'orientation, les périodes de formation en milieu professionnel et l'accompagnement vers l'insertion.\nUn AESH est affecté au dispositif : c'est l'aide humaine collective (AESH-co). Sauf besoin particulier, un élève orienté en ULIS n'a donc pas besoin d'un AESH individuel."
+   }
+  ],
+  "oral": [
+   "Pourquoi dit-on que l'ULIS est un dispositif et non une classe ?",
+   "Comment décidez-vous des temps de regroupement et des temps en classe de référence ?",
+   "Comment les enseignants des classes de référence savent-ils ce que les élèves travaillent avec vous ?",
+   "Quel texte encadre le fonctionnement des ULIS ?"
+  ],
+  "sources": [
+   {
+    "l": "Circulaire n° 2015-129 du 21 août 2015 relative aux unités localisées pour l'inclusion scolaire"
+   },
+   {
+    "l": "Mon parcours handicap : Qu'est-ce qu'une ULIS ?",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quest-ce-quune-ulis-unite-localisee-pour-linclusion-scolaire"
+   }
+  ]
+ },
+ {
+  "id": "segpa-erea",
+  "theme": "dispositifs",
+  "titre": "SEGPA et EREA : les enseignements adaptés",
+  "resume": "Pour les élèves en difficulté scolaire grave et persistante. L'orientation ne passe par la CDAPH que pour les élèves en situation de handicap.",
+  "sections": [
+   {
+    "h": "La SEGPA",
+    "t": "La section d'enseignement général et professionnel adapté fait partie du collège. Elle accueille, de la 6e à la 3e, des élèves qui présentent des difficultés scolaires graves et persistantes auxquelles n'ont pu remédier les actions de prévention, d'aide et de soutien. La 6e y est une classe de pré-orientation ; l'orientation se décide en fin de cycle 3.\nEn SEGPA, l'élève est scolarisé dans une classe à effectif réduit, avec des enseignants spécialisés, des professeurs de collège et de lycée professionnel. Il suit les mêmes programmes que les autres collégiens, avec les adaptations nécessaires, ainsi que des enseignements professionnels. Il partage des séquences d'apprentissage et des projets avec les autres classes et participe à la vie du collège."
+   },
+   {
+    "h": "Ce que vise la SEGPA",
+    "t": "L'acquisition des compétences du socle commun, le certificat de formation générale (CFG), le diplôme national du brevet, plutôt dans sa série professionnelle, et l'accès à une formation conduisant au minimum à une qualification de niveau 3 (CAP). Des stages jalonnent le parcours : stages d'initiation en 4e, stages d'application en 3e."
+   },
+   {
+    "h": "L'EREA",
+    "t": "Les établissements régionaux d'enseignement adapté, ou lycées d'enseignement adapté (LEA), scolarisent de la 6e à la terminale des adolescents en grande difficulté scolaire ou sociale, ou dont les difficultés sont liées à une situation de handicap. Ils dispensent un enseignement général, technologique ou professionnel adapté et proposent, si nécessaire, un internat éducatif."
+   },
+   {
+    "h": "Qui oriente",
+    "t": "- Pour les élèves qui **ne sont pas** en situation de handicap : la commission départementale d'orientation vers les enseignements adaptés du second degré (**CDOEA**) examine le dossier et rend un **avis** ; le **DASEN décide** de l'admission.\n- Pour les élèves **en situation de handicap** : la **CDAPH** oriente.\n- Dans les deux cas, l'**affectation** est prononcée par le DASEN.\nL'accord des parents est requis."
+   },
+   {
+    "h": "À retenir pour l'oral",
+    "t": "SEGPA et EREA forment les enseignements généraux et professionnels adaptés (EGPA). La SEGPA relève de la grande difficulté scolaire et non du handicap : c'est ce qui la distingue de l'ULIS. Un élève de SEGPA peut par ailleurs avoir un PPS."
+   }
+  ],
+  "oral": [
+   "Quelle différence faites-vous entre une SEGPA et une ULIS collège ?",
+   "Qui décide de l'orientation en SEGPA ?",
+   "Comment la SEGPA prépare-t-elle le projet professionnel des élèves ?"
+  ],
+  "sources": [
+   {
+    "l": "Circulaire n° 2015-176 du 28 octobre 2015 relative aux sections d'enseignement général et professionnel adapté"
+   },
+   {
+    "l": "Circulaire n° 2017-076 du 24 avril 2017 relative aux établissements régionaux d'enseignement adapté"
+   },
+   {
+    "l": "Mon parcours handicap : La scolarisation dans un établissement scolaire",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/comment-seffectue-la-scolarisation-dans-un-etablissement-scolaire"
+   },
+   {
+    "l": "Code de l'éducation, article D. 332-7 ; arrêté du 7 décembre 2005 relatif à la CDOEA",
+    "u": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038348668"
+   }
+  ]
+ },
+ {
+  "id": "rased",
+  "theme": "dispositifs",
+  "titre": "Le RASED",
+  "resume": "Des enseignants spécialisés et des psychologues au service des élèves de l'école primaire en difficulté, et de leurs enseignants.",
+  "sections": [
+   {
+    "h": "Ce que c'est",
+    "t": "Les réseaux d'aides spécialisées aux élèves en difficulté réunissent des psychologues de l'Éducation nationale et des professeurs des écoles spécialisés. Ils interviennent à l'école primaire, de la maternelle au CM2, au sein du pôle ressource de la circonscription. Le RASED ne s'adresse pas spécifiquement aux élèves en situation de handicap : il répond aux difficultés d'apprentissage et d'adaptation aux exigences scolaires."
+   },
+   {
+    "h": "Trois formes d'aide",
+    "t": "- **L'aide à dominante pédagogique** : pour les élèves qui ont des difficultés à comprendre et à apprendre. L'enseignant spécialisé aide l'élève à prendre conscience de ses démarches et à maîtriser des méthodes de travail.\n- **L'aide à dominante relationnelle** (dite aussi rééducative) : pour les élèves dont les difficultés tiennent au comportement et au rapport aux exigences de l'école. Elle vise à faire évoluer ce rapport pour que l'élève s'engage dans les apprentissages.\n- **L'intervention du psychologue de l'Éducation nationale** : observations, bilans, entretiens avec l'enfant, sa famille et les enseignants, recherche de solutions dans l'école ou à l'extérieur."
+   },
+   {
+    "h": "Comment il intervient",
+    "t": "- **À la demande des enseignants**, lorsque les difficultés résistent aux aides apportées en classe, ou pour des actions de prévention.\n- **Dans la classe ou en dehors**, pendant le temps scolaire, en co-intervention, en co-enseignement ou en petit groupe, en concertation avec l'enseignant de la classe.\n- **Pour un temps limité**, avec des objectifs précis.\n- **Avec un projet écrit** : tout projet d'aide spécialisée précise les objectifs, la démarche, la durée estimée et les modalités d'évaluation. Il s'articule au PPRE ou au PPS.\n- **Avec les parents** : ils sont informés, associés au projet d'aide, et leur accord est requis."
+   },
+   {
+    "h": "Personne ressource",
+    "t": "Les personnels du RASED apportent l'appui de leurs compétences aux équipes : ils aident à analyser les situations, à reconnaître les besoins des élèves et à construire des réponses adaptées. Ils contribuent à l'élaboration et à la mise en œuvre des PPRE et des PAP, et au suivi des PPS. Ils assurent aussi un travail de liaison pour les élèves de 6e qui ont rencontré des difficultés à l'école élémentaire."
+   }
+  ],
+  "oral": [
+   "À quel moment un enseignant fait-il appel au RASED ?",
+   "Quelle différence faites-vous entre l'aide à dominante pédagogique et l'aide à dominante relationnelle ?",
+   "Comment l'aide spécialisée s'articule-t-elle avec le travail de la classe ?"
+  ],
+  "sources": [
+   {
+    "l": "Circulaire n° 2014-107 du 18 août 2014 relative au fonctionnement des RASED et aux missions des personnels qui y exercent"
+   },
+   {
+    "l": "Mon parcours handicap : Les professionnels qui accompagnent tous les élèves",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quels-professionnels-de-lenseignement-accompagnent-tous-les-eleves"
+   }
+  ]
+ },
+ {
+  "id": "ue-esms",
+  "theme": "dispositifs",
+  "titre": "Unités d'enseignement et établissements médico-sociaux",
+  "resume": "Quand l'école ordinaire ne suffit pas à répondre aux besoins : scolarité, éducation et soins réunis, dans l'établissement ou dans une école.",
+  "sections": [
+   {
+    "h": "Les établissements",
+    "t": "Les établissements médico-sociaux (EMS) offrent une prise en charge scolaire, éducative et thérapeutique par une équipe pluridisciplinaire. Ils sont financés par l'Assurance maladie. Les principaux :\n- **IME**, institut médico-éducatif : enfants et adolescents de 3 à 20 ans, déficience à prédominance intellectuelle ;\n- **ITEP**, institut thérapeutique, éducatif et pédagogique : jeunes dont les troubles du comportement perturbent gravement la socialisation et l'accès aux apprentissages ;\n- **IEM**, institut d'éducation motrice : déficience motrice ;\n- **IES**, institut d'éducation sensorielle : déficience visuelle ou auditive ;\n- **EEAP**, établissement pour enfants ou adolescents polyhandicapés."
+   },
+   {
+    "h": "L'unité d'enseignement",
+    "t": "L'unité d'enseignement (UE) est le dispositif qui permet la scolarisation et la mise en œuvre du PPS des élèves accueillis dans un établissement médico-social ou de santé. Des enseignants, le plus souvent spécialisés, y exercent. La scolarisation peut se faire :\n- dans l'établissement, en unité d'enseignement interne ;\n- dans une école ou un établissement scolaire, en **unité d'enseignement externalisée** (UEE) ;\n- en temps partagé avec une classe ordinaire.\nElle peut être à temps plein ou à temps partiel : tout est précisé dans le PPS."
+   },
+   {
+    "h": "Admission",
+    "t": "L'orientation vers un établissement médico-social est décidée par la CDAPH. La famille recherche ensuite un établissement ; le directeur prononce l'admission, dans la limite des places. Les délais d'attente peuvent être longs."
+   },
+   {
+    "h": "Le fonctionnement en dispositif intégré",
+    "t": "Les établissements et services peuvent fonctionner en « dispositif intégré » (DITEP, DIME…). Les modalités d'accompagnement — à domicile, en milieu ordinaire, en accueil de jour, en internat — peuvent alors évoluer selon les besoins du jeune sans nouvelle décision de la CDAPH, dès lors que la famille et l'équipe sont d'accord."
+   },
+   {
+    "h": "Le suivi",
+    "t": "L'élève scolarisé en établissement médico-social a un PPS, une équipe de suivi de la scolarisation et un enseignant référent, comme tout élève en situation de handicap. Il reste inscrit dans son établissement scolaire de référence."
+   }
+  ],
+  "oral": [
+   "Quelle est la place de l'enseignant dans l'équipe pluridisciplinaire d'un établissement médico-social ?",
+   "Quel est l'intérêt d'une unité d'enseignement externalisée ?",
+   "Comment travaillez-vous avec les éducateurs et les soignants autour du projet de l'élève ?"
+  ],
+  "sources": [
+   {
+    "l": "Arrêté du 2 avril 2009 relatif à la création et à l'organisation d'unités d'enseignement dans les établissements et services médico-sociaux ou de santé"
+   },
+   {
+    "l": "Mon parcours handicap : La scolarisation en établissement médico-social",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/comment-seffectue-la-scolarisation-en-etablissement-medico-social-ems"
+   }
+  ]
+ },
+ {
+  "id": "autisme-tnd-dispositifs",
+  "theme": "dispositifs",
+  "titre": "UEMA, UEEA et autorégulation",
+  "resume": "Trois dispositifs implantés dans l'école ordinaire, avec une équipe médico-sociale, pour les élèves avec autisme ou autres troubles du neurodéveloppement.",
+  "sections": [
+   {
+    "h": "L'UEMA",
+    "t": "L'unité d'enseignement en maternelle autisme est implantée dans une école maternelle et portée par un établissement ou service médico-social. Elle accueille des enfants avec un trouble du spectre de l'autisme à partir de 3 ans, sept au maximum, sur le même temps scolaire que les autres élèves, pour une durée de trois ans au plus. L'enseignant spécialisé y travaille avec une équipe éducative et thérapeutique, selon des interventions conformes aux recommandations de bonnes pratiques."
+   },
+   {
+    "h": "L'UEEA",
+    "t": "L'unité d'enseignement en élémentaire autisme est implantée dans une école élémentaire. Elle accueille de sept à dix élèves avec un trouble du spectre de l'autisme, âgés de 6 à 11 ans. Les élèves partagent des temps avec les autres classes de l'école selon leur projet."
+   },
+   {
+    "h": "Les dispositifs d'autorégulation",
+    "t": "Implantés à l'école, au collège ou au lycée, ils s'adressent à des élèves avec des troubles du neurodéveloppement. Les élèves sont scolarisés dans leur classe de référence. Une équipe médico-sociale installée dans l'établissement travaille avec eux, et avec les enseignants, le développement de l'autorégulation : gérer son attention, ses émotions, son comportement pour apprendre en classe. Le dispositif repose sur la formation et l'implication de toute l'équipe de l'établissement."
+   },
+   {
+    "h": "Points communs",
+    "t": "L'orientation est décidée par la CDAPH, après évaluation par l'équipe pluridisciplinaire. Ces dispositifs associent l'Éducation nationale et le secteur médico-social dans les murs de l'école : les professionnels interviennent auprès des élèves là où ils apprennent, avec pour but davantage de temps d'apprentissage dans les classes."
+   }
+  ],
+  "oral": [
+   "Comment se répartissent les rôles entre l'enseignant et l'équipe médico-sociale dans une unité d'enseignement autisme ?",
+   "En quoi un dispositif d'autorégulation diffère-t-il d'une ULIS ?",
+   "Comment préparez-vous les temps partagés avec les autres classes de l'école ?"
+  ],
+  "sources": [
+   {
+    "l": "Mon parcours handicap : Les modalités de scolarisation de l'école maternelle au lycée",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quelles-sont-les-differentes-modalites-de-scolarisation-de-lecole-maternelle-au-lycee"
+   }
+  ]
+ },
+ {
+  "id": "pial-pas",
+  "theme": "dispositifs",
+  "titre": "PIAL et PAS",
+  "resume": "Le PIAL organise l'aide humaine. Le PAS, qui se généralise, apporte une réponse de premier niveau sans attendre la MDPH.",
+  "sections": [
+   {
+    "h": "Le PIAL",
+    "t": "Les pôles inclusifs d'accompagnement localisés ont été déployés à la suite de la loi du 26 juillet 2019 pour une école de la confiance. Un PIAL regroupe des écoles et des établissements d'un même secteur et coordonne les moyens d'aide humaine : il organise l'emploi du temps des AESH en fonction des besoins des élèves notifiés par la CDAPH."
+   },
+   {
+    "h": "Le PAS",
+    "t": "Le pôle d'appui à la scolarité est généralement installé dans une école ou un établissement. Il repose sur un binôme : un **enseignant coordonnateur** de l'Éducation nationale et un **éducateur** du secteur médico-social, qui travaillent sur un secteur regroupant plusieurs écoles, collèges, voire lycées.\nDe la maternelle au lycée, ils répondent aux familles et viennent en appui des équipes pour les élèves à besoins éducatifs particuliers, dont les élèves en situation de handicap. Ils apportent, dans des délais courts, une **réponse de premier niveau** — pédagogique, éducative ou médico-sociale — en mobilisant les ressources disponibles, **sans attendre une reconnaissance de handicap**. Si cette réponse est insuffisante, le PAS peut accompagner la famille dans ses démarches auprès de la MDPH."
+   },
+   {
+    "h": "Qui peut solliciter le PAS",
+    "t": "Les parents ou responsables légaux, l'élève, un professeur, un directeur d'école ou un chef d'établissement.\nLes PAS sont en cours de généralisation, jusqu'à la rentrée scolaire 2027. Vérifiez l'organisation en place dans votre département : le jury attend que vous connaissiez celle de votre secteur."
+   },
+   {
+    "h": "Les autres appuis",
+    "t": "- Les **équipes mobiles d'appui à la scolarisation** : des professionnels du médico-social qui conseillent les équipes des écoles et établissements.\n- Les **professeurs ressources** du service départemental de l'école inclusive.\n- La **cellule Aide handicap école** : numéro vert national 0 805 805 110, et cellules d'écoute départementales."
+   }
+  ],
+  "oral": [
+   "Comment l'aide humaine est-elle organisée dans votre secteur ?",
+   "Un collègue est en difficulté avec un élève qui n'a pas de dossier à la MDPH : vers quelles ressources l'orientez-vous ?",
+   "Quelle différence faites-vous entre un PIAL et un PAS ?"
+  ],
+  "sources": [
+   {
+    "l": "Loi n° 2019-791 du 26 juillet 2019 pour une école de la confiance"
+   },
+   {
+    "l": "Mon parcours handicap : Que signifie l'école pour tous ?",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/que-signifie-lecole-pour-tous"
+   },
+   {
+    "l": "Mon parcours handicap : Les professionnels qui accompagnent tous les élèves",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quels-professionnels-de-lenseignement-accompagnent-tous-les-eleves"
+   }
+  ]
+ },
+ {
+  "id": "apadhe",
+  "theme": "dispositifs",
+  "titre": "Scolarité et santé : APADHE, hôpital, CNED",
+  "resume": "Quand la santé empêche l'élève d'aller en classe, la scolarité se poursuit à domicile, à l'hôpital ou à distance.",
+  "sections": [
+   {
+    "h": "L'APADHE",
+    "t": "L'accompagnement pédagogique à domicile, à l'hôpital ou à l'école s'adresse à l'enfant ou à l'adolescent empêché pour raison de santé. Ses objectifs :\n- garantir la poursuite de la scolarité sur son lieu de vie ;\n- limiter les ruptures de parcours ;\n- maintenir le lien avec la classe, élèves et adultes ;\n- relier la famille, l'école et les acteurs du soin ;\n- préparer le retour en classe, avec un accompagnement renforcé si nécessaire.\nLe directeur d'école ou le chef d'établissement renseigne la famille sur le dispositif."
+   },
+   {
+    "h": "À l'hôpital et en établissement de santé",
+    "t": "Des enseignants spécialisés exercent dans les unités d'enseignement des établissements de santé : services hospitaliers, hôpitaux de jour. En hôpital de jour, l'enfant bénéficie en un même lieu d'actions thérapeutiques, éducatives et pédagogiques ; selon sa situation, il poursuit sa scolarité dans son école ou sur place."
+   },
+   {
+    "h": "Le CNED",
+    "t": "Lorsque l'état de santé ou la situation de handicap le justifie, l'élève peut être inscrit au CNED, pour tout ou partie des enseignements. Une scolarité partagée est possible : temps partiel dans l'établissement, enseignements par correspondance pour le reste. Dans certaines conditions, un enseignant rémunéré par le CNED peut intervenir à domicile."
+   },
+   {
+    "h": "Le lien avec le PAI",
+    "t": "En cas d'hospitalisation ou de maintien à domicile, le PAI précise comment les enseignants assurent le suivi de la scolarité."
+   }
+  ],
+  "oral": [
+   "Comment maintenez-vous le lien entre un élève hospitalisé et sa classe ?",
+   "Comment préparez-vous le retour en classe après une longue absence ?",
+   "Comment tenez-vous compte de la fatigabilité et des soins dans vos séances ?"
+  ],
+  "sources": [
+   {
+    "l": "Circulaire du 3 août 2020 relative à l'accompagnement pédagogique à domicile, à l'hôpital ou à l'école"
+   },
+   {
+    "l": "Mon parcours handicap : En quoi consiste l'APADHE ?",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/en-quoi-consiste-laccompagnement-pedagogique-domicile-lhopital-ou-lecole-apadhe"
+   }
+  ]
+ }
+]

@@ -1,0 +1,372 @@
+[
+ {
+  "s": "2CA-SH",
+  "d": "Certificat complémentaire pour les enseignements adaptés et la scolarisation des élèves en situation de handicap",
+  "x": "Ancienne certification du second degré ; ses titulaires sont réputés titulaires du CAPPEI."
+ },
+ {
+  "s": "AEEH",
+  "d": "Allocation d'éducation de l'enfant handicapé",
+  "x": "Prestation versée à la famille, attribuée par la CDAPH."
+ },
+ {
+  "s": "AESH",
+  "d": "Accompagnant des élèves en situation de handicap",
+  "x": "Personnel chargé de l'aide humaine. L'aide est individuelle, mutualisée ou, en ULIS, collective."
+ },
+ {
+  "s": "APADHE",
+  "d": "Accompagnement pédagogique à domicile, à l'hôpital ou à l'école",
+  "x": "Pour les élèves dont la scolarité est interrompue ou perturbée pour raison de santé."
+ },
+ {
+  "s": "ASH",
+  "d": "Adaptation scolaire et scolarisation des élèves handicapés",
+  "x": "Nom historique du champ de l'enseignement spécialisé, encore présent dans le titre de l'IEN-ASH."
+ },
+ {
+  "s": "BEP",
+  "d": "Besoins éducatifs particuliers",
+  "x": "Notion issue du rapport Warnock (1978), plus large que le handicap."
+ },
+ {
+  "s": "CAMSP",
+  "d": "Centre d'action médico-sociale précoce",
+  "x": "Dépistage, diagnostic et soins pour les enfants de 0 à 6 ans."
+ },
+ {
+  "s": "CAPA-SH",
+  "d": "Certificat d'aptitude professionnelle pour les aides spécialisées, les enseignements adaptés et la scolarisation des élèves en situation de handicap",
+  "x": "Ancienne certification du premier degré ; ses titulaires sont réputés titulaires du CAPPEI."
+ },
+ {
+  "s": "CAPPEI",
+  "d": "Certificat d'aptitude professionnelle aux pratiques de l'éducation inclusive",
+  "x": "Certification des enseignants spécialisés du premier et du second degré, créée en 2017."
+ },
+ {
+  "s": "CASNAV",
+  "d": "Centre académique pour la scolarisation des élèves allophones nouvellement arrivés et des enfants issus de familles itinérantes et de voyageurs",
+  "x": "Centre de ressources et d'expertise de l'académie pour ces deux publics."
+ },
+ {
+  "s": "CDAPH",
+  "d": "Commission des droits et de l'autonomie des personnes handicapées",
+  "x": "Instance de la MDPH qui décide des droits : orientation, aide humaine, matériel adapté, allocations."
+ },
+ {
+  "s": "CDOEA",
+  "d": "Commission départementale d'orientation vers les enseignements adaptés du second degré",
+  "x": "Examine les dossiers d'orientation vers la SEGPA et l'EREA et rend un avis ; le DASEN décide."
+ },
+ {
+  "s": "CFG",
+  "d": "Certificat de formation générale",
+  "x": "Diplôme préparé notamment en SEGPA et en EREA."
+ },
+ {
+  "s": "CIDPH",
+  "d": "Convention internationale relative aux droits des personnes handicapées",
+  "x": "Adoptée par l'ONU en 2006, ratifiée par la France en 2010 ; son article 24 porte sur l'éducation."
+ },
+ {
+  "s": "CIF",
+  "d": "Classification internationale du fonctionnement, du handicap et de la santé",
+  "x": "Classification de l'OMS (2001) : le handicap résulte de l'interaction entre la personne et son environnement."
+ },
+ {
+  "s": "CMP",
+  "d": "Centre médico-psychologique",
+  "x": "Structure de soins du secteur de psychiatrie, qui relève du sanitaire."
+ },
+ {
+  "s": "CMPP",
+  "d": "Centre médico-psycho-pédagogique",
+  "x": "Structure médico-sociale de consultation et de soins ambulatoires pour enfants et adolescents."
+ },
+ {
+  "s": "CNSA",
+  "d": "Caisse nationale de solidarité pour l'autonomie",
+  "x": "Finance et anime le réseau des MDPH ; conçoit des outils comme le GEVA-Sco."
+ },
+ {
+  "s": "CUA",
+  "d": "Conception universelle de l'apprentissage",
+  "x": "Prévoir dès la préparation plusieurs moyens d'engagement, de représentation, d'action et d'expression."
+ },
+ {
+  "s": "DASEN",
+  "d": "Directeur académique des services de l'Éducation nationale",
+  "x": "Représente le recteur dans le département ; affecte les élèves dans les dispositifs."
+ },
+ {
+  "s": "DSDEN",
+  "d": "Direction des services départementaux de l'éducation nationale",
+  "x": "Services du DASEN ; lieu d'inscription au CAPPEI pour le premier degré."
+ },
+ {
+  "s": "EANA",
+  "d": "Élève allophone nouvellement arrivé",
+  "x": "Élève arrivé récemment en France et dont la langue première n'est pas le français."
+ },
+ {
+  "s": "EFIV",
+  "d": "Enfants issus de familles itinérantes et de voyageurs",
+  "x": "Public dont la scolarité peut être discontinue du fait de la mobilité de la famille."
+ },
+ {
+  "s": "EGPA",
+  "d": "Enseignements généraux et professionnels adaptés",
+  "x": "Ensemble formé par les SEGPA et les EREA."
+ },
+ {
+  "s": "EPE",
+  "d": "Équipe pluridisciplinaire d'évaluation",
+  "x": "Équipe de la MDPH qui évalue les besoins de l'élève et prépare les décisions de la CDAPH."
+ },
+ {
+  "s": "EREA",
+  "d": "Établissement régional d'enseignement adapté",
+  "x": "Établissement du second degré, souvent avec internat éducatif, pour des élèves en grande difficulté scolaire ou en situation de handicap."
+ },
+ {
+  "s": "ERSEH",
+  "d": "Enseignant référent pour la scolarisation des élèves en situation de handicap",
+  "x": "Réunit et anime l'équipe de suivi de la scolarisation ; interlocuteur des familles et lien avec la MDPH."
+ },
+ {
+  "s": "ESMS",
+  "d": "Établissements et services médico-sociaux",
+  "x": "IME, ITEP, IEM, SESSAD, CMPP, CAMSP… Ils relèvent du code de l'action sociale et des familles."
+ },
+ {
+  "s": "ESS",
+  "d": "Équipe de suivi de la scolarisation",
+  "x": "Réunie au moins une fois par an par l'enseignant référent pour suivre la mise en œuvre du PPS."
+ },
+ {
+  "s": "GEVA-Sco",
+  "d": "Guide d'évaluation des besoins de compensation en matière de scolarisation",
+  "x": "Document qui recueille les observations sur l'élève en situation scolaire et les transmet à la MDPH."
+ },
+ {
+  "s": "HAS",
+  "d": "Haute Autorité de santé",
+  "x": "Publie les recommandations de bonnes pratiques, notamment sur l'autisme et le TDAH."
+ },
+ {
+  "s": "IEM",
+  "d": "Institut d'éducation motrice",
+  "x": "Établissement médico-social pour enfants et adolescents présentant une déficience motrice."
+ },
+ {
+  "s": "IEN-ASH",
+  "d": "Inspecteur de l'Éducation nationale chargé de l'adaptation scolaire et de la scolarisation des élèves handicapés",
+  "x": "Inspecteur chargé, dans le département, de la mise en œuvre de l'école inclusive."
+ },
+ {
+  "s": "IME",
+  "d": "Institut médico-éducatif",
+  "x": "Établissement médico-social pour enfants et adolescents présentant une déficience intellectuelle."
+ },
+ {
+  "s": "INSEI",
+  "d": "Institut national supérieur de formation et de recherche pour l'éducation inclusive",
+  "x": "Institut national de formation spécialisée ; nouveau nom de l'INSHEA depuis 2023."
+ },
+ {
+  "s": "INSPE",
+  "d": "Institut national supérieur du professorat et de l'éducation",
+  "x": "Composante universitaire chargée de la formation des enseignants."
+ },
+ {
+  "s": "ITEP",
+  "d": "Institut thérapeutique, éducatif et pédagogique",
+  "x": "Accueille des jeunes dont les difficultés psychologiques perturbent gravement la socialisation et l'accès aux apprentissages."
+ },
+ {
+  "s": "LfPC",
+  "d": "Langue française parlée complétée",
+  "x": "Code manuel qui accompagne la parole pour rendre lisibles tous les sons du français ; mode de communication possible pour les élèves sourds."
+ },
+ {
+  "s": "LPI",
+  "d": "Livret de parcours inclusif",
+  "x": "Application dans laquelle le PPRE, le PAP et le PPS peuvent être rédigés ; repose sur un décret de 2021."
+ },
+ {
+  "s": "LSF",
+  "d": "Langue des signes française",
+  "x": "Reconnue comme langue à part entière par la loi du 11 février 2005."
+ },
+ {
+  "s": "MDPH",
+  "d": "Maison départementale des personnes handicapées",
+  "x": "Guichet unique créé par la loi de 2005 : accueil, évaluation des besoins, décisions de la CDAPH."
+ },
+ {
+  "s": "MIN",
+  "d": "Module de formation d'initiative nationale",
+  "x": "Formation complémentaire de 25 ou 50 heures ; 100 heures de droit dans les cinq ans qui suivent le CAPPEI."
+ },
+ {
+  "s": "MPA",
+  "d": "Matériel pédagogique adapté",
+  "x": "Matériel, souvent informatique, prêté à l'élève sur notification de la CDAPH."
+ },
+ {
+  "s": "PAI",
+  "d": "Projet d'accueil individualisé",
+  "x": "Pour les élèves atteints de troubles de la santé évoluant sur une longue période : traitement, régime, protocole d'urgence."
+ },
+ {
+  "s": "PAP",
+  "d": "Plan d'accompagnement personnalisé",
+  "x": "Aménagements pédagogiques pour les élèves dont les difficultés durables résultent d'un trouble des apprentissages. Sans passage par la MDPH."
+ },
+ {
+  "s": "PAS",
+  "d": "Pôle d'appui à la scolarité",
+  "x": "Binôme enseignant coordonnateur et éducateur du médico-social ; réponse de premier niveau sans attendre une reconnaissance de handicap. Déployé par circulaires, généralisation visée pour la rentrée 2027."
+ },
+ {
+  "s": "PCH",
+  "d": "Prestation de compensation du handicap",
+  "x": "Aide financière attribuée par la CDAPH pour couvrir des besoins liés au handicap."
+ },
+ {
+  "s": "PCO",
+  "d": "Plateforme de coordination et d'orientation",
+  "x": "Repérage et interventions précoces pour les enfants présentant des signes de trouble du neuro-développement."
+ },
+ {
+  "s": "PIAL",
+  "d": "Pôle inclusif d'accompagnement localisé",
+  "x": "Organisation locale qui coordonne les moyens d'aide humaine, créée par la loi du 26 juillet 2019."
+ },
+ {
+  "s": "PMI",
+  "d": "Protection maternelle et infantile",
+  "x": "Service départemental ; son médecin intervient pour le PAI des plus jeunes."
+ },
+ {
+  "s": "PPC",
+  "d": "Plan personnalisé de compensation",
+  "x": "Élaboré par l'équipe pluridisciplinaire de la MDPH ; le PPS en est le volet scolaire."
+ },
+ {
+  "s": "PPRE",
+  "d": "Programme personnalisé de réussite éducative",
+  "x": "Actions coordonnées pour un élève qui risque de ne pas maîtriser certaines compétences du socle commun."
+ },
+ {
+  "s": "PPS",
+  "d": "Projet personnalisé de scolarisation",
+  "x": "Définit le déroulement de la scolarité de l'élève en situation de handicap et les mesures qui l'accompagnent."
+ },
+ {
+  "s": "PsyEN",
+  "d": "Psychologue de l'Éducation nationale",
+  "x": "Membre du RASED dans le premier degré ; conseiller en orientation dans le second degré."
+ },
+ {
+  "s": "RASED",
+  "d": "Réseau d'aides spécialisées aux élèves en difficulté",
+  "x": "Enseignants spécialisés et psychologues qui interviennent à l'école primaire, sous l'autorité de l'IEN."
+ },
+ {
+  "s": "SEGPA",
+  "d": "Section d'enseignement général et professionnel adapté",
+  "x": "Structure du collège pour les élèves présentant des difficultés scolaires graves et persistantes."
+ },
+ {
+  "s": "SESSAD",
+  "d": "Service d'éducation spéciale et de soins à domicile",
+  "x": "Service médico-social qui intervient sur les lieux de vie de l'enfant, dont l'école."
+ },
+ {
+  "s": "SSEFS",
+  "d": "Service de soutien à l'éducation familiale et à la scolarisation",
+  "x": "Service médico-social pour les enfants sourds ou malentendants de plus de 3 ans."
+ },
+ {
+  "s": "TDAH",
+  "d": "Trouble déficit de l'attention avec ou sans hyperactivité",
+  "x": "Trouble du neurodéveloppement : inattention, hyperactivité, impulsivité."
+ },
+ {
+  "s": "TDC",
+  "d": "Trouble développemental de la coordination",
+  "x": "Autre nom de la dyspraxie."
+ },
+ {
+  "s": "TDI",
+  "d": "Trouble du développement intellectuel",
+  "x": "Limitations du fonctionnement intellectuel et du comportement adaptatif."
+ },
+ {
+  "s": "TDL",
+  "d": "Trouble développemental du langage",
+  "x": "Autre nom de la dysphasie : trouble du langage oral."
+ },
+ {
+  "s": "TFC",
+  "d": "Troubles des fonctions cognitives ou mentales",
+  "x": "Terme employé par l'Éducation nationale, notamment pour les ULIS."
+ },
+ {
+  "s": "TND",
+  "d": "Troubles du neurodéveloppement",
+  "x": "Ensemble qui regroupe notamment le TSA, le TDAH, le TDI et les troubles dys."
+ },
+ {
+  "s": "TSA",
+  "d": "Trouble du spectre de l'autisme",
+  "x": "Difficultés de communication et d'interactions sociales ; comportements et intérêts restreints et répétitifs."
+ },
+ {
+  "s": "TSLA",
+  "d": "Troubles spécifiques du langage et des apprentissages",
+  "x": "Les troubles « dys » : dyslexie, dysorthographie, dyscalculie, dysphasie, dyspraxie."
+ },
+ {
+  "s": "UE",
+  "d": "Unité d'enseignement",
+  "x": "Dispositif de scolarisation d'un établissement médico-social ou de santé, où exercent des enseignants de l'Éducation nationale."
+ },
+ {
+  "s": "UEE",
+  "d": "Unité d'enseignement externalisée",
+  "x": "Unité d'enseignement d'un établissement médico-social implantée dans une école ou un établissement scolaire."
+ },
+ {
+  "s": "UEEA",
+  "d": "Unité d'enseignement en élémentaire autisme",
+  "x": "Classe implantée dans une école élémentaire, adossée au médico-social, pour des élèves avec TSA."
+ },
+ {
+  "s": "UEMA",
+  "d": "Unité d'enseignement en maternelle autisme",
+  "x": "Classe implantée dans une école maternelle, adossée au médico-social, pour de jeunes enfants avec TSA."
+ },
+ {
+  "s": "ULIS",
+  "d": "Unité localisée pour l'inclusion scolaire",
+  "x": "Dispositif d'appui à la scolarisation en classe ordinaire, à l'école, au collège et au lycée."
+ },
+ {
+  "s": "UPE2A",
+  "d": "Unité pédagogique pour élèves allophones arrivants",
+  "x": "Dispositif d'apprentissage intensif du français pour les élèves allophones, inscrits par ailleurs en classe ordinaire."
+ },
+ {
+  "s": "VAEP",
+  "d": "Validation des acquis de l'expérience professionnelle",
+  "x": "Voie d'accès au CAPPEI ouverte aux enseignants qui exercent déjà sur un poste spécialisé."
+ },
+ {
+  "s": "ZPD",
+  "d": "Zone proximale de développement",
+  "x": "Chez Vygotski, l'écart entre ce que l'enfant réussit seul et ce qu'il réussit avec de l'aide."
+ }
+]

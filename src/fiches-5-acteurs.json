@@ -1,0 +1,235 @@
+[
+ {
+  "id": "enseignant-referent",
+  "theme": "acteurs",
+  "titre": "L'enseignant référent",
+  "resume": "L'interlocuteur des familles et le lien entre l'école et la MDPH : il suit le PPS de chaque élève tout au long de son parcours.",
+  "sections": [
+   {
+    "h": "Qui est-il",
+    "t": "L'enseignant référent pour la scolarisation des élèves en situation de handicap (ERSEH) est un enseignant spécialisé. Il suit chaque élève en situation de handicap de son secteur, de la maternelle à la terminale, voire en BTS ou en classe préparatoire, quel que soit le lieu de scolarisation : école, établissement public ou privé, unité d'enseignement d'un établissement médico-social, hôpital, domicile."
+   },
+   {
+    "h": "Ses missions",
+    "t": "- veiller à la mise en œuvre du PPS, à sa continuité et à sa cohérence ;\n- réunir et animer l'équipe de suivi de la scolarisation (ESS), au moins une fois par an et autant que de besoin, et en rédiger le compte rendu ;\n- transmettre le GEVA-Sco réexamen à la MDPH ;\n- veiller au bon déroulement des transitions entre les établissements ;\n- assurer un lien constant entre l'école, l'équipe pluridisciplinaire de la MDPH et la famille ;\n- informer et conseiller les familles et les équipes."
+   },
+   {
+    "h": "Avant la notification",
+    "t": "Il intervient le plus souvent après la décision de la CDAPH. Il peut intervenir avant, notamment pour une première scolarisation : il contribue alors, aux côtés du directeur ou du chef d'établissement, à informer la famille. Il peut être associé à l'équipe éducative qui renseigne le GEVA-Sco première demande.\nEn cas de divergence d'appréciation entre une équipe et une famille sur la nécessité de saisir la MDPH, il aide à rechercher la solution la plus appropriée, avec l'appui de l'IEN-ASH."
+   },
+   {
+    "h": "Ce qu'il n'est pas",
+    "t": "Il n'enseigne pas à l'élève, ne décide ni de l'orientation ni des aides (c'est la CDAPH) et n'est pas le supérieur des enseignants. L'école, les services de soins et la famille ont en revanche à l'informer de tout changement susceptible de modifier la mise en œuvre du PPS et de toute demande faite à la MDPH."
+   }
+  ],
+  "oral": [
+   "Quel est le rôle de l'enseignant référent, et comment travaillez-vous avec lui ?",
+   "Dans quels cas le sollicitez-vous en dehors de l'ESS annuelle ?",
+   "Qui informe la famille de ses droits lors d'une première demande ?"
+  ],
+  "sources": [
+   {
+    "l": "Mon parcours handicap : Les professionnels qui accompagnent les élèves en situation de handicap",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quels-professionnels-de-lenseignement-accompagnent-les-eleves-en-situation-de-handicap"
+   },
+   {
+    "l": "Circulaire n° 2006-126 du 17 août 2006 relative à la mise en œuvre et au suivi du PPS"
+   }
+  ]
+ },
+ {
+  "id": "ess-equipe-educative",
+  "theme": "acteurs",
+  "titre": "Équipe éducative et équipe de suivi de la scolarisation",
+  "resume": "Deux réunions que l'on confond souvent. L'équipe éducative concerne tout élève ; l'ESS, seulement l'élève qui a un PPS.",
+  "sections": [
+   {
+    "h": "L'équipe éducative",
+    "t": "Elle est réunie par le directeur d'école ou le chef d'établissement, chaque fois que la situation d'un élève l'exige, quel que soit l'élève. Elle rassemble les personnes qui ont la responsabilité éducative de l'élève : les parents, qui en sont membres de droit, le ou les enseignants, et selon les cas le psychologue et le médecin de l'Éducation nationale, les membres du RASED, les personnels qui suivent l'élève.\nC'est elle qui renseigne le **GEVA-Sco première demande**. C'est aussi en équipe éducative que se construisent un PPRE, un PAP ou un PAI."
+   },
+   {
+    "h": "L'équipe de suivi de la scolarisation",
+    "t": "L'ESS n'existe que pour l'élève qui a un PPS. Elle est réunie par l'**enseignant référent**, au moins une fois par an. Elle comprend nécessairement **l'élève, ses parents ou son représentant légal, et l'enseignant référent**, ainsi que l'ensemble des personnes qui concourent à la mise en œuvre du PPS : enseignants, personnes chargées de l'aide humaine, et s'il y a lieu professionnels des établissements et services médico-sociaux ou de santé."
+   },
+   {
+    "h": "Ce que fait l'ESS",
+    "t": "- elle assure le suivi des décisions de la CDAPH et facilite la mise en œuvre du PPS ;\n- elle vérifie que l'élève bénéficie des accompagnements prévus ;\n- elle organise l'emploi du temps : temps de classe, soins, rééducations, temps partagés ;\n- elle procède, au moins une fois par an, à l'évaluation du PPS et de sa mise en œuvre : c'est le **GEVA-Sco réexamen** ;\n- elle informe la MDPH de toute difficulté qui met en cause la poursuite du PPS ;\n- elle peut proposer une révision de l'orientation, avec l'accord de la famille."
+   },
+   {
+    "h": "Ce que l'ESS ne fait pas",
+    "t": "L'ESS ne décide ni de l'orientation ni des aides : elle observe, évalue et propose. L'équipe pluridisciplinaire de la MDPH évalue, la CDAPH décide. Une ESS peut être réunie en cours d'année à la demande de la famille, de l'équipe de l'école ou du directeur de l'établissement médico-social ou de santé."
+   }
+  ],
+  "oral": [
+   "Quelle différence faites-vous entre une équipe éducative et une équipe de suivi de la scolarisation ?",
+   "Comment préparez-vous une ESS avec la famille et avec l'élève ?",
+   "Que faites-vous des conclusions de l'ESS dans votre pratique de classe ?"
+  ],
+  "sources": [
+   {
+    "l": "Mon parcours handicap : Les professionnels qui accompagnent les élèves en situation de handicap",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quels-professionnels-de-lenseignement-accompagnent-les-eleves-en-situation-de-handicap"
+   },
+   {
+    "l": "Mon parcours handicap : Qu'est-ce que le GEVA-Sco ?",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quest-ce-que-le-geva-sco"
+   }
+  ]
+ },
+ {
+  "id": "aesh",
+  "theme": "acteurs",
+  "titre": "L'AESH et l'aide humaine",
+  "resume": "Une mesure de compensation décidée par la CDAPH, dont le but est l'autonomie de l'élève. L'enseignant reste responsable des apprentissages.",
+  "sections": [
+   {
+    "h": "Le cadre",
+    "t": "L'accompagnant des élèves en situation de handicap apporte une aide humaine lorsque les moyens de droit commun ne suffisent pas. C'est une réponse à un besoin de compensation, évalué par l'équipe pluridisciplinaire et décidé par la CDAPH. Son objectif est de favoriser l'autonomie de l'élève dans les apprentissages. Les AESH sont affectés par l'Éducation nationale, dans le public et dans le privé sous contrat ; leur service est organisé au sein du PIAL.\nLes AESH sont des agents contractuels de l'État : contrat de trois ans, qui peut être renouvelé en contrat à durée indéterminée depuis 2023. Depuis la rentrée 2024, l'État prend aussi en charge l'accompagnement pendant la pause méridienne.\nLa circulaire de 2017 sur leurs missions le rappelle : la présence d'un accompagnant n'est ni un préalable ni une condition à la scolarisation de l'élève."
+   },
+   {
+    "h": "Trois formes d'aide",
+    "t": "- **L'aide individuelle** : l'élève requiert une attention soutenue et continue. L'AESH est à proximité immédiate et ne peut pas s'occuper d'un autre élève en même temps. La CDAPH en fixe la quotité horaire.\n- **L'aide mutualisée** : l'AESH accompagne plusieurs élèves, simultanément ou successivement, qui ne nécessitent pas une attention soutenue et continue.\n- **L'aide collective** : l'AESH est affecté à un dispositif, l'ULIS. Il assiste le coordonnateur et accompagne les élèves, y compris dans leurs classes de référence."
+   },
+   {
+    "h": "Trois domaines d'intervention",
+    "t": "La CDAPH définit les activités principales de l'accompagnant, dans trois domaines :\n- les actes de la vie quotidienne ;\n- l'accès aux activités d'apprentissage ;\n- les activités de la vie sociale et relationnelle."
+   },
+   {
+    "h": "Travailler avec un AESH",
+    "t": "L'AESH est membre de l'équipe éducative : il participe aux réunions et aux ESS. Il agit sous la responsabilité pédagogique de l'enseignant, qui conçoit les situations d'apprentissage et les adaptations. Concrètement :\n- dire à l'AESH, avant la séance, ce que l'élève doit apprendre et ce qu'il doit faire seul ;\n- convenir des aides : reformuler, relancer, guider, mais pas faire à la place ;\n- prévoir des moments où l'AESH s'éloigne ;\n- recueillir ses observations, précieuses pour le GEVA-Sco et l'ESS.\nLe risque à surveiller : une aide si proche qu'elle isole l'élève de ses camarades et de l'enseignant, et entretient sa dépendance."
+   }
+  ],
+  "oral": [
+   "Quel était le rôle de l'AESH pendant la séance, et comment l'aviez-vous préparé ensemble ?",
+   "Comment évitez-vous que l'aide humaine fasse écran entre l'élève et la classe ?",
+   "Un collègue vous dit qu'il ne peut pas accueillir un élève sans AESH : que lui répondez-vous ?"
+  ],
+  "sources": [
+   {
+    "l": "Mon parcours handicap : Les accompagnements notifiés par la MDPH dans le PPS",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quels-sont-les-accompagnements-notifies-par-la-mdph-dans-le-pps"
+   },
+   {
+    "l": "Code de l'éducation, article L. 917-1 ; circulaire n° 2017-084 du 3 mai 2017 sur les missions des accompagnants",
+    "u": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049603726"
+   }
+  ]
+ },
+ {
+  "id": "medico-social-soin",
+  "theme": "acteurs",
+  "titre": "Les partenaires du médico-social et du soin",
+  "resume": "SESSAD, CAMSP, CMPP, CMP, professionnels libéraux : qui fait quoi, et lesquels supposent une décision de la CDAPH.",
+  "sections": [
+   {
+    "h": "Le SESSAD",
+    "t": "Le service d'éducation spéciale et de soins à domicile est un service médico-social, souvent rattaché à un établissement (IME, ITEP…). Son équipe pluridisciplinaire — éducateurs, enseignants spécialisés, psychologues, orthophonistes, psychomotriciens, médecins — intervient sur les lieux de vie de l'enfant : domicile, crèche, école. À l'école, il intervient dans la classe, dans un dispositif ou en dehors, selon les préconisations du PPS, en coordination avec l'enseignant. Il accompagne les jeunes jusqu'à 20 ans.\n**L'orientation vers un SESSAD est décidée par la CDAPH.**\nCertains services gardent une appellation liée à leur public : SSEFS (déficience auditive), SAAAS (déficience visuelle), SSAD (polyhandicap)."
+   },
+   {
+    "h": "Les structures en accès direct",
+    "t": "Les familles peuvent les consulter sans décision de la MDPH ; leurs interventions sont prises en charge par l'Assurance maladie.\n- **CAMSP**, centre d'action médico-sociale précoce : dépistage, diagnostic, soins et rééducation pour les enfants de **0 à 6 ans** ; accompagnement des familles ; aide à l'entrée en crèche et à l'école maternelle.\n- **CMPP**, centre médico-psycho-pédagogique : service médico-social de consultation et de soins ambulatoires pour les enfants et adolescents de **0 à 20 ans** qui présentent des difficultés d'apprentissage, des troubles psychomoteurs, du langage ou du comportement.\n- **CMP**, centre médico-psychologique : structure publique de soins, sectorisée et rattachée à un hôpital. Elle relève du **sanitaire** (psychiatrie), pas du médico-social."
+   },
+   {
+    "h": "Les plateformes de coordination et d'orientation",
+    "t": "Les PCO organisent un parcours de bilans et d'interventions précoces en cas de suspicion de trouble du neurodéveloppement. L'enfant y est adressé par un médecin. Elles permettent d'engager des interventions sans attendre un diagnostic stabilisé ni une décision de la MDPH."
+   },
+   {
+    "h": "Les professionnels libéraux",
+    "t": "Orthophonistes, psychomotriciens, ergothérapeutes, psychologues : leurs soins se déroulent d'abord à leur cabinet ou au domicile. Ils peuvent intervenir dans l'école lorsque le besoin est reconnu et figure dans le PPS, avec l'autorisation du directeur ou du chef d'établissement ou dans le cadre d'une convention. Un PAP peut aussi prévoir un emploi du temps aménagé pour des soins sur le temps scolaire."
+   },
+   {
+    "h": "Travailler ensemble",
+    "t": "Chacun garde son métier : l'enseignant enseigne, le soignant soigne, l'éducateur accompagne. Le travail commun porte sur des objectifs partagés pour l'élève, formalisés dans son projet, et sur l'organisation de son emploi du temps. L'ESS en est le lieu institutionnel ; les réunions de synthèse en sont le lieu quotidien dans les établissements et services."
+   }
+  ],
+  "oral": [
+   "Comment travaillez-vous avec les professionnels du soin ou du médico-social qui suivent vos élèves ?",
+   "Quelle différence faites-vous entre un CMP et un CMPP ?",
+   "Vers quelle structure orientez-vous la famille d'un enfant de 4 ans dont le développement inquiète ?"
+  ],
+  "sources": [
+   {
+    "l": "Mon parcours handicap : Les accompagnements médico-sociaux et sanitaires",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/de-quels-accompagnements-medico-sociaux-et-sanitaires-votre-enfant-peut-il-beneficier"
+   },
+   {
+    "l": "Mon parcours handicap : Les accompagnements notifiés par la MDPH dans le PPS",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quels-sont-les-accompagnements-notifies-par-la-mdph-dans-le-pps"
+   }
+  ]
+ },
+ {
+  "id": "ecole-inclusive-departement",
+  "theme": "acteurs",
+  "titre": "Les acteurs de l'Éducation nationale",
+  "resume": "De la classe au département : qui porte l'école inclusive, et à qui s'adresser.",
+  "sections": [
+   {
+    "h": "Dans l'école ou l'établissement",
+    "t": "- **L'enseignant de la classe**, ou le professeur principal : premier responsable de la scolarité de l'élève. Il participe à l'ESS, contribue à l'évaluation du PPS, coordonne la mise en œuvre du PAP au collège et au lycée.\n- **Le directeur d'école ou le chef d'établissement** : il réunit l'équipe éducative, établit le PAI et le PAP, est garant de la mise en œuvre du PPS.\n- **Le conseiller principal d'éducation**, au collège et au lycée : il veille à la qualité de la vie scolaire de l'élève, à son inclusion sociale et aux aménagements de sa vie dans l'établissement.\n- **L'enseignant spécialisé** : coordonnateur d'ULIS, enseignant de SEGPA, du RASED, d'unité d'enseignement. Il enseigne et il est personne ressource."
+   },
+   {
+    "h": "Les personnels de santé et le psychologue",
+    "t": "- **Le médecin de l'Éducation nationale** : il rend un avis sur le PAP, participe à l'élaboration du PAI, apporte son expertise à l'ESS.\n- **L'infirmier** : il participe au PAI et veille au respect du secret médical.\n- **Le psychologue de l'Éducation nationale** : dans le premier degré, il est membre du RASED ; il réalise observations, bilans et entretiens. Son avis ou son bilan est demandé pour plusieurs demandes à la MDPH (orientation en ULIS, aide humaine, enseignements adaptés)."
+   },
+   {
+    "h": "Dans la circonscription et le département",
+    "t": "- **L'IEN de circonscription** : il pilote le pôle ressource de circonscription, dont fait partie le RASED.\n- **L'IEN-ASH** : inspecteur chargé de l'adaptation scolaire et de la scolarisation des élèves handicapés, conseiller technique du DASEN pour l'école inclusive. Il encadre notamment les enseignants référents et les professeurs ressources.\n- **Le service départemental de l'école inclusive**, créé à la suite de la loi de 2019, qui organise et pilote la politique départementale.\n- **Les professeurs ressources** : enseignants spécialisés qui interviennent à la demande des enseignants ou des inspecteurs. Ils apportent des conseils pédagogiques, participent à l'analyse des besoins après observation de l'élève et à la mise en œuvre des adaptations. Chaque département compte au moins un professeur ressource pour les troubles du spectre de l'autisme ou du neurodéveloppement.\n- **Le DASEN** : il affecte les élèves dans les ULIS et les SEGPA."
+   }
+  ],
+  "oral": [
+   "À qui vous adressez-vous lorsque vous avez besoin d'un conseil sur la scolarisation d'un élève avec autisme ?",
+   "Quel est le rôle de l'IEN-ASH dans votre département ?",
+   "Comment associez-vous la direction de l'école ou de l'établissement à votre action ?"
+  ],
+  "sources": [
+   {
+    "l": "Mon parcours handicap : Les professionnels qui accompagnent les élèves en situation de handicap",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quels-professionnels-de-lenseignement-accompagnent-les-eleves-en-situation-de-handicap"
+   },
+   {
+    "l": "Mon parcours handicap : Les professionnels qui accompagnent tous les élèves",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quels-professionnels-de-lenseignement-accompagnent-tous-les-eleves"
+   }
+  ]
+ },
+ {
+  "id": "familles",
+  "theme": "acteurs",
+  "titre": "Travailler avec les familles",
+  "resume": "Les parents décident pour leur enfant et connaissent ce que l'école ne voit pas. Le référentiel en fait des partenaires du parcours.",
+  "sections": [
+   {
+    "h": "Ce que disent les textes",
+    "t": "- Seule la famille, ou l'élève majeur, peut saisir la MDPH.\n- Les parents sont membres de droit de l'équipe éducative et de l'ESS ; ils peuvent s'y faire accompagner ou représenter par la personne de leur choix.\n- Leur accord est requis pour l'orientation, pour un PAP, pour une aide du RASED.\n- Ils choisissent le mode de communication de leur enfant sourd.\n- Ils peuvent exprimer un désaccord en réunion ou directement auprès de la MDPH, et refuser une orientation.\nLe référentiel de l'enseignant spécialisé demande de construire des relations professionnelles avec les familles en les associant au parcours de formation."
+   },
+   {
+    "h": "Ce que la famille apporte",
+    "t": "La connaissance de l'enfant hors de l'école : son histoire, ses centres d'intérêt, ce qui l'apaise, ce qu'il réussit à la maison, ses soins, sa fatigue. Et le projet de vie, qui oriente le projet de scolarisation. Ces éléments peuvent figurer dans le GEVA-Sco."
+   },
+   {
+    "h": "En pratique",
+    "t": "- **Informer tôt et régulièrement**, sans attendre la réunion annuelle ni la difficulté.\n- **Parler des progrès** autant que des obstacles, avec des faits : ce que l'élève fait, dans quelles conditions.\n- **Employer des mots simples** et expliquer les sigles.\n- **Préparer les réunions** : dire à l'avance qui sera présent et ce qui sera décidé ; laisser la parole aux parents en premier.\n- **Respecter le rythme** de la famille : la reconnaissance d'un handicap est un cheminement. Proposer une démarche vers la MDPH demande du temps et de la confiance.\n- **Associer l'élève** à son projet, à la mesure de ses moyens."
+   },
+   {
+    "h": "Le partage d'informations",
+    "t": "Ne partager que ce qui est utile à la scolarité de l'élève, avec les personnes qui en ont besoin, et en informer la famille. Les informations médicales appartiennent à la famille et aux soignants : l'enseignant n'a pas à connaître un diagnostic pour adapter, il a besoin de connaître les besoins et les précautions. Les enseignants sont tenus à la discrétion professionnelle."
+   }
+  ],
+  "oral": [
+   "Comment associez-vous les familles au suivi des apprentissages ?",
+   "Comment réagissez-vous face à une famille qui refuse de saisir la MDPH ?",
+   "Quelles informations partagez-vous avec vos partenaires, et lesquelles ne partagez-vous pas ?",
+   "Comment les élèves sont-ils associés à leur propre projet ?"
+  ],
+  "sources": [
+   {
+    "l": "Mon parcours handicap : Qu'est-ce que le GEVA-Sco ?",
+    "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quest-ce-que-le-geva-sco"
+   },
+   {
+    "l": "Référentiel des compétences caractéristiques d'un enseignant spécialisé (annexe de la circulaire relative au CAPPEI)"
+   }
+  ]
+ }
+]
