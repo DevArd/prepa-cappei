@@ -1,0 +1,9 @@
+// Réglages de publication sur Cloudflare (Workers, fichiers statiques).
+// Seul le dossier site/ est mis en ligne : ni artifact/, ni src/, ni data/.
+{
+  "name": "prepa-cappei",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./site"
+  }
+}
