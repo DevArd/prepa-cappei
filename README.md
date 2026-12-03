@@ -77,8 +77,22 @@ Dans le tableau de bord Supabase du projet `prepa-cappei` :
 6. **Courriel en français** (facultatif) — Authentication → Email Templates →
    « Magic Link » : traduire le message ; pour un code à saisir, y placer `{{ .Token }}`.
 
-Le site lui-même est le dossier `site/`, servi tel quel par n'importe quel
-hébergeur de fichiers statiques, sans étape de construction.
+## Hébergement : Cloudflare Pages
+
+Le site est le dossier `site/`, servi tel quel, sans étape de construction.
+Dans Cloudflare : Workers & Pages → Create → Pages → Connect to Git, choisir ce
+dépôt, puis :
+
+- Framework preset : `None`
+- Build command : laisser vide
+- Build output directory : `site`
+
+Chaque envoi sur la branche principale met le site à jour. Le fichier
+`site/_headers` ajoute les en-têtes de sécurité (pas d'affichage dans un cadre,
+pas d'indexation par les moteurs de recherche).
+
+L'adresse obtenue (`https://….pages.dev` ou votre propre domaine) est celle à
+indiquer dans Supabase, Authentication → URL Configuration → « Site URL ».
 
 ## Essayer le site sur son ordinateur
 
