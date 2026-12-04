@@ -6,13 +6,23 @@ const CLE = "prepa-cappei:v2";
 const INTERVALLES = [0, 1, 3, 7, 16, 35];   // jours avant la prochaine révision, selon le niveau 0 à 5
 const TAILLE_SESSION = 10;
 const TAILLES = [["100%", "normal"], ["112.5%", "grand"], ["125%", "très grand"]];
-const FICHIERS = ["meta", "themes", "fiches", "quiz", "sigles", "jury", "referentiel"];
+const FICHIERS = ["meta", "themes", "fiches", "quiz", "sigles", "jury", "referentiel", "dossier", "positionnement"];
+const NIVEAUX = [   // échelle d'auto-positionnement : libellé court, phrase complète
+  ["À découvrir", "Je ne saurais pas en parler."],
+  ["Connu", "Je connais, sans exemple précis."],
+  ["Avec exemple", "J'ai un exemple tiré de ma pratique."],
+  ["Solide", "Je sais l'expliquer et le justifier devant un jury."]
+];
+const MIN_DOSSIER = 400;   // caractères, au total, avant de pouvoir demander une relecture
+const SEUIL_ETAPE = 200;   // caractères à partir desquels une étape du dossier compte comme rédigée
 const vue = document.getElementById("vue");
 let D = null;           // contenu chargé
 let session = null;     // session de quiz en cours
-let prepa = null;       // écran de préparation d'entretien : { epreuve }
+let prepa = null;       // écran de préparation d'entretien : { epreuve, texte }
 let banque = null;      // identifiant de l'épreuve dont on affiche les questions types
-let appel = null;       // appel à Claude en cours : { ctl, type, texte, erreur }
+let appel = null;       // appel à Claude en cours pour l'entretien : { ctl, type, texte, erreur }
+let appelD = null;      // appel à Claude en cours pour le dossier, même forme
+let aMontrer = null;    // résultat du dossier à faire défiler à l'écran : "relecture" ou "anticipation"
 
 /* ---------- Outils ---------- */
 function h(tag, attrs, ...enfants) {
@@ -38,6 +48,13 @@ function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
 function isoLocal(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function jour() { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
 function dateFr(iso) { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+function nombre(n) { return n.toLocaleString("fr-FR"); }
+function surVue(nom) { return (location.hash || "#accueil").slice(1) === nom; }
+/* Les jours sont comptés en nombre de jours depuis 1970, à l'heure locale ; le jour 0 était un jeudi. */
+function lundi(j) { return j - ((j + 3) % 7); }
+function jourIso(iso) { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ""); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000) : null; }
+function jourDe(horodatage) { const d = new Date(horodatage); return isNaN(d) ? null : Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+function dateJour(j) { return new Date(j * 86400000).toLocaleDateString("fr-FR", { timeZone: "UTC", day: "numeric", month: "long" }); }
 function gras(s) { return String(s).split(/\*\*(.+?)\*\*/g).map((p, i) => (i % 2 ? h("strong", { text: p }) : p)); }
 /* Texte simple -> paragraphes, listes à puces et intertitres. Tout passe par textContent. */
 function texteRiche(txt) {
@@ -62,13 +79,20 @@ let restantJury = null;   // échanges avec le jury encore possibles aujourd'hui
 let admin = { invitations: null, contenus: null, usage: null, erreur: "", message: "" };
 
 /* ---------- Progression (appareil et compte) ---------- */
-const etatVide = () => ({ v: 1, maj: 0, quiz: {}, lues: {}, examen: null, taille: 0, jury: { session: null, bilans: [], contexte: "" } });
+const etatVide = () => ({ v: 1, maj: 0, quiz: {}, lues: {}, examen: null, taille: 0, jury: { session: null, bilans: [], contexte: "" },
+  dossier: { parties: {}, relecture: null, anticipation: null, j: 0 },   // texte du dossier par étape, derniers retours, jour de la dernière modification
+  pos: {},        // auto-positionnement : { "a1-1": { n: 1 à 4, t: situation à citer } }
+  hebdo: null }); // semaine en cours : { s: jour du lundi, q: réponses au quiz, cq et cf: objectifs fixés pour la semaine, ex: date d'épreuve prise en compte }
 function normaliser(o) {
   const e = Object.assign(etatVide(), o || {});
   e.jury = Object.assign(etatVide().jury, e.jury || {});
   if (!Array.isArray(e.jury.bilans)) e.jury.bilans = [];
   if (!e.quiz || typeof e.quiz !== "object") e.quiz = {};
   if (!e.lues || typeof e.lues !== "object") e.lues = {};
+  e.dossier = Object.assign(etatVide().dossier, e.dossier && typeof e.dossier === "object" ? e.dossier : {});
+  if (!e.dossier.parties || typeof e.dossier.parties !== "object") e.dossier.parties = {};
+  if (!e.pos || typeof e.pos !== "object") e.pos = {};
+  if (!e.hebdo || typeof e.hebdo !== "object") e.hebdo = null;
   return e;
 }
 /* Chaque personne a sa propre copie sur l'appareil : deux comptes sur le même ordinateur ne se mélangent pas. */
@@ -84,6 +108,10 @@ function enregistrer() {
   try { localStorage.setItem(k, JSON.stringify(etat)); } catch (e) {}
   if (syncOk) planifier(2500);
 }
+/* Pendant la frappe d'un long texte, l'enregistrement attend une courte pause. */
+let differe = null;
+function enregistrerBientot() { clearTimeout(differe); differe = setTimeout(() => { differe = null; enregistrer(); }, 800); }
+function enregistrerDiffere() { if (differe) { clearTimeout(differe); differe = null; enregistrer(); } }
 async function pousser() {
   clearTimeout(minuterie); enAttente = false;
   if (!sb || !utilisateur || !syncOk) return;
@@ -122,12 +150,13 @@ function piedSync() {
     : (syncOk && syncConfirmee) ? "Votre progression est enregistrée sur cet appareil et dans votre compte : vous la retrouvez sur vos autres appareils."
     : "Votre progression est enregistrée sur cet appareil.";
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && enAttente) pousser(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "hidden") return; enregistrerDiffere(); if (enAttente) pousser(); });
 
 /* ---------- Taille du texte ---------- */
 function appliquerTaille() {
   const t = TAILLES[etat.taille] || TAILLES[0];
   document.documentElement.style.fontSize = t[0];
+  document.documentElement.dataset.taille = String(TAILLES.indexOf(t));
   document.getElementById("taille-etat").textContent = t[1];
 }
 document.getElementById("taille").addEventListener("click", () => {
@@ -161,7 +190,14 @@ function noter(q, juste) {
   if (juste) { e.ok++; e.b = Math.min(5, e.b + 1); } else e.b = 0;
   e.d = jour() + INTERVALLES[e.b];
   etat.quiz[q.id] = e;
+  semaine().q++;
   enregistrer();
+}
+/* Suivi de la semaine en cours, du lundi au dimanche ; il repart de zéro chaque lundi. */
+function semaine() {
+  const s = lundi(jour());
+  if (!etat.hebdo || etat.hebdo.s !== s) etat.hebdo = { s, q: 0, cq: null, cf: null, ex: null };
+  return etat.hebdo;
 }
 function jauge(b) {
   const pct = n => (b.total ? (100 * n / b.total) : 0) + "%";
@@ -188,7 +224,7 @@ async function charger() {
 }
 
 /* ---------- Accueil ---------- */
-function compteARebours() {
+function compteARebours(apres) {
   const boite = h("div", { class: "rebours" });
   const dessiner = () => {
     boite.replaceChildren();
@@ -197,14 +233,14 @@ function compteARebours() {
       boite.append(
         h("span", { class: "jours" }, n > 0 ? "J-" + n : n === 0 ? "Jour J" : "Épreuve passée"),
         h("span", { class: "doux" }, n >= 0 ? "avant votre épreuve du " + dateFr(etat.examen + "T00:00:00") : ""),
-        h("button", { class: "lien", type: "button", onclick: () => { etat.examen = null; enregistrer(); dessiner(); } }, "Modifier")
+        h("button", { class: "lien", type: "button", onclick: () => { etat.examen = null; enregistrer(); if (apres) apres(); else dessiner(); } }, "Modifier")
       );
     } else {
       const champ = h("input", { type: "date", id: "date-examen", min: isoLocal(new Date()) });
       boite.append(
         h("label", { for: "date-examen", class: "doux petit" }, "Date de votre première épreuve"),
         champ,
-        h("button", { class: "btn sec mini", type: "button", onclick: () => { if (champ.value) { etat.examen = champ.value; enregistrer(); dessiner(); } } }, "Enregistrer")
+        h("button", { class: "btn sec mini", type: "button", onclick: () => { if (champ.value) { etat.examen = champ.value; enregistrer(); if (apres) apres(); else dessiner(); } } }, "Enregistrer")
       );
     }
   };
@@ -236,11 +272,13 @@ function vueAccueil() {
 
   const dernier = etat.jury.bilans[0];
   const nonLues = D.fiches.filter(f => !etat.lues[f.id]);
+  const bd = bilanDossier();
   afficher(
-    h("div", { class: "entete" }, h("h1", null, "Votre préparation"), compteARebours()),
+    h("div", { class: "entete" }, h("h1", null, "Votre préparation"), compteARebours(redessinerDate)),
     h("section", { class: "carte phare" },
       h("div", null, h("h2", null, "Session du jour"), h("p", { class: "doux" }, phrase)),
       h("button", { class: "btn", type: "button", onclick: () => lancerSession("Session du jour", toutes) }, "Lancer " + TAILLE_SESSION + " questions")),
+    cartePlan(),
     h("section", { class: "pile" },
       h("div", { class: "entete" }, h("h2", null, "Progression par thème"),
         h("div", { class: "legende" }, h("span", { class: "m" }, "maîtrisé"), h("span", { class: "c" }, "en cours"), h("span", null, "jamais vu"))),
@@ -251,6 +289,11 @@ function vueAccueil() {
         h("p", { class: "doux" }, etat.jury.session && !etat.jury.session.termine ? "Un entretien est en cours."
           : dernier ? "Dernier bilan : " + dateFr(dernier.date) + "." : "Un jury simulé vous interroge sur votre séance, votre dossier ou votre action de personne ressource, puis vous remet un bilan."),
         h("a", { class: "btn sec", href: "#jury" }, etat.jury.session && !etat.jury.session.termine ? "Reprendre l'entretien" : "S'entraîner à l'oral")),
+      h("div", { class: "carte" },
+        h("h2", null, "Dossier de l'épreuve 2"),
+        h("p", { class: "doux" }, bd.total ? bd.faites + " étapes sur " + bd.etapes.length + " rédigées. Faites-le relire, puis préparez les questions que la commission posera probablement."
+          : "Un plan en six étapes pour construire votre dossier de pratique professionnelle, une relecture critique et les questions probables de la commission."),
+        h("a", { class: "btn sec", href: bd.total && bd.prochaine ? "#d-" + bd.prochaine.e.id : "#dossier" }, bd.total ? (bd.prochaine ? "Continuer : " + bd.prochaine.e.court.toLowerCase() : "Ouvrir l'atelier") : "Commencer mon dossier")),
       h("div", { class: "carte" },
         h("h2", null, "Fiches à lire"),
         h("p", { class: "doux" }, nonLues.length ? pluriel(nonLues.length, "fiche") + " sur " + D.fiches.length + " restent à lire." : "Vous avez lu toutes les fiches."),
@@ -293,6 +336,7 @@ function vueFiche(id) {
     h("div", { class: "rang" },
       btnLue,
       qs.length ? h("button", { class: "btn sec", type: "button", onclick: () => lancerSession(f.titre, qs, qs.length) }, "Me tester sur cette fiche (" + qs.length + ")") : null,
+      f.id === "epreuve-2" ? h("a", { class: "btn sec", href: "#dossier" }, "Travailler mon dossier") : null,
       suivante ? h("a", { class: "btn discret", href: "#f-" + suivante.id }, "Fiche suivante →") : null)));
 }
 
@@ -423,63 +467,69 @@ function messageErreur(e) {
   if (c === "non_configure") return "Le jury simulé n'est pas encore activé sur ce site. Les questions types restent accessibles pour vous entraîner.";
   return "La réponse a été interrompue. Réessayez.";
 }
+/* Envoie une demande à la fonction jury et lit sa réponse, qui arrive ligne par ligne : des fragments
+   de texte, puis une ligne de fin ou d'erreur. Rend la ligne de fin, ou lève { code }. */
+async function fluxJury(corps, moi) {
+  const ses = await sb.auth.getSession();
+  const jeton = ses.data && ses.data.session && ses.data.session.access_token;
+  if (!jeton) throw { code: "non_connecte" };
+  const rep = await fetch(CFG.url + "/functions/v1/jury", {
+    method: "POST", signal: moi.ctl.signal,
+    headers: { "Content-Type": "application/json", apikey: CFG.cle, Authorization: "Bearer " + jeton },
+    body: JSON.stringify(corps)
+  });
+  if (!rep.ok) {
+    let code = rep.status === 401 ? "non_connecte" : "upstream_error";
+    try { const j = await rep.json(); if (rep.status !== 401 && j && j.code) code = j.code; } catch (e) {}
+    throw { code };
+  }
+  let fin = null, erreur = null, tampon = "";
+  const traiter = (ligne) => {
+    if (!ligne.trim()) return;
+    let o; try { o = JSON.parse(ligne); } catch (e) { return; }
+    if (o.t === "delta") moi.texte += o.v;
+    else if (o.t === "reprise") moi.texte = "";
+    else if (o.t === "fin") fin = o;
+    else if (o.t === "erreur") erreur = o.code || "upstream_error";
+    const z = document.getElementById(moi.zone);
+    if (z && moi.texte && (appel === moi || appelD === moi)) { if (moi.riche) z.replaceChildren(texteRiche(moi.texte)); else z.textContent = moi.texte; }
+  };
+  const lecteur = rep.body.getReader(), decodeur = new TextDecoder();
+  for (;;) {
+    const { done, value } = await lecteur.read();
+    if (value) tampon += decodeur.decode(value, { stream: true });
+    let i;
+    while ((i = tampon.indexOf("\n")) >= 0) { traiter(tampon.slice(0, i)); tampon = tampon.slice(i + 1); }
+    if (done) break;
+  }
+  traiter(tampon);
+  if (erreur) throw { code: erreur };
+  if (!fin || !fin.texte) throw { code: "upstream_error" };
+  if (typeof fin.restant === "number") restantJury = fin.restant;
+  return fin;
+}
+function codeErreur(e) { return { code: e && typeof e.code === "string" ? e.code : "upstream_error" }; }
 async function appelJury(type) {
   const s = etat.jury.session;
   if (!s || !sb) return;
-  const moi = appel = { ctl: new AbortController(), type, texte: "", erreur: null };
-  rendre();
-  const echec = (code) => { if (appel !== moi) return; moi.erreur = { code }; rendre(); };
+  const moi = appel = { ctl: new AbortController(), type, texte: "", erreur: null, zone: "flux", riche: false };
+  if (surVue("jury")) rendre();
   try {
-    const ses = await sb.auth.getSession();
-    const jeton = ses.data && ses.data.session && ses.data.session.access_token;
-    if (!jeton) return echec("non_connecte");
-    const rep = await fetch(CFG.url + "/functions/v1/jury", {
-      method: "POST", signal: moi.ctl.signal,
-      headers: { "Content-Type": "application/json", apikey: CFG.cle, Authorization: "Bearer " + jeton },
-      body: JSON.stringify({ epreuve: s.epreuve, type, contexte: s.contexte || "", nb: s.nb, tours: s.tours.map(t => ({ role: t.role, content: t.content })) })
-    });
-    if (!rep.ok) {
-      let code = rep.status === 401 ? "non_connecte" : "upstream_error";
-      try { const j = await rep.json(); if (rep.status !== 401 && j && j.code) code = j.code; } catch (e) {}
-      return echec(code);
-    }
-    /* La réponse arrive ligne par ligne : des fragments de texte, puis une ligne de fin ou d'erreur. */
-    let fin = null, erreur = null, tampon = "";
-    const traiter = (ligne) => {
-      if (!ligne.trim()) return;
-      let o; try { o = JSON.parse(ligne); } catch (e) { return; }
-      if (o.t === "delta") moi.texte += o.v;
-      else if (o.t === "reprise") moi.texte = "";
-      else if (o.t === "fin") fin = o;
-      else if (o.t === "erreur") erreur = o.code || "upstream_error";
-      const z = document.getElementById("flux");
-      if (z && appel === moi && moi.texte) z.textContent = moi.texte;
-    };
-    const lecteur = rep.body.getReader(), decodeur = new TextDecoder();
-    for (;;) {
-      const { done, value } = await lecteur.read();
-      if (value) tampon += decodeur.decode(value, { stream: true });
-      let i;
-      while ((i = tampon.indexOf("\n")) >= 0) { traiter(tampon.slice(0, i)); tampon = tampon.slice(i + 1); }
-      if (done) break;
-    }
-    traiter(tampon);
+    const fin = await fluxJury({ epreuve: s.epreuve, type, contexte: s.contexte || "", nb: s.nb, tours: s.tours.map(t => ({ role: t.role, content: t.content })) }, moi);
     if (appel !== moi || etat.jury.session !== s) return;
-    if (erreur) return echec(erreur);
-    if (!fin || !fin.texte) return echec("upstream_error");
-    if (typeof fin.restant === "number") restantJury = fin.restant;
     if (type === "question") s.tours.push({ role: "assistant", content: fin.texte });
     else {
       s.bilan = fin.texte; s.termine = true;
       etat.jury.bilans.unshift({ date: new Date().toISOString(), epreuve: s.epreuve, texte: fin.texte });
       etat.jury.bilans = etat.jury.bilans.slice(0, 5);
     }
-    appel = null; enregistrer(); rendre();
+    appel = null; enregistrer();
   } catch (e) {
     if (appel !== moi) return;
-    if (e && e.name === "AbortError") { appel = null; rendre(); return; }
-    echec("upstream_error");
+    if (e && e.name === "AbortError") appel = null; else moi.erreur = codeErreur(e);
   }
+  /* On ne redessine que la page du jury : ailleurs, la personne est peut-être en train d'écrire. */
+  if (surVue("jury")) rendre();
 }
 function vueJury() {
   const s = etat.jury.session;
@@ -517,7 +567,7 @@ function vuePreparation() {
   const ep = epreuve(prepa.epreuve);
   const ctx = h("textarea", { id: "jury-contexte", maxlength: "1500", value: etat.jury.contexte || "", placeholder: "Par exemple : coordonnatrice d'ULIS école depuis deux ans, 12 élèves de 7 à 11 ans, école de 9 classes." });
   ctx.style.minHeight = "4.5rem";
-  const pres = h("textarea", { id: "jury-presentation", maxlength: "8000", placeholder: ep.exemple || "" });
+  const pres = h("textarea", { id: "jury-presentation", maxlength: "8000", value: prepa.texte || "", placeholder: ep.exemple || "" });
   pres.style.minHeight = "12rem";
   const nb = h("select", { id: "jury-nb" }, [5, 8, 12].map(n => h("option", { value: String(n) }, n + " questions")));
   nb.value = "8"; nb.style.width = "auto";
@@ -538,6 +588,7 @@ function vuePreparation() {
         h("span", { class: "aide" }, "Poste, dispositif ou structure, élèves accompagnés. Il est conservé pour vos prochains entretiens."), ctx),
       h("div", { class: "champ" }, h("label", { for: "jury-presentation" }, ep.champ),
         h("span", { class: "aide" }, ep.aide), pres),
+      prepa.texte ? h("p", { class: "note" }, "Ce texte reprend votre dossier, raccourci si nécessaire pour tenir dans la limite. Modifiez-le librement avant de commencer.") : null,
       alerte,
       h("p", { class: "note alerte" }, "N'écrivez aucun nom d'élève, de famille, de collègue ou d'établissement : désignez les élèves par une initiale ou un prénom d'emprunt."),
       h("div", { class: "rang" }, h("div", { class: "champ" }, h("label", { for: "jury-nb" }, "Durée de l'entretien"), nb)),
@@ -613,6 +664,351 @@ function vueBilan(s) {
       h("a", { class: "btn discret", href: "#accueil" }, "Retour à l'accueil")));
 }
 
+/* ---------- Atelier dossier (épreuve 2) ---------- */
+function texteEtape(id) { const t = etat.dossier.parties[id]; return typeof t === "string" ? t : ""; }
+function bilanDossier() {
+  const etapes = D.dossier.map(e => ({ e, n: texteEtape(e.id).trim().length }));
+  return { etapes, total: etapes.reduce((s, x) => s + x.n, 0), faites: etapes.filter(x => x.n >= SEUIL_ETAPE).length,
+    prochaine: etapes.find(x => x.n < SEUIL_ETAPE) || null };
+}
+/* Le dossier, raccourci à parts égales, pour servir de présentation à l'entretien simulé. */
+function extraitDossier(max) {
+  const parts = D.dossier.map(e => ({ e, t: texteEtape(e.id).trim() })).filter(x => x.t);
+  if (!parts.length) return "";
+  const part = Math.max(200, Math.floor(max / parts.length) - 80);
+  return parts.map(x => x.e.titre.toUpperCase() + "\n" + (x.t.length > part ? x.t.slice(0, part).replace(/\s+\S*$/, "") + " […]" : x.t)).join("\n\n").slice(0, max);
+}
+const TRAVAUX = {
+  relecture: { titre: "Relecture critique", attente: "Lecture de votre dossier…",
+    desc: "Un regard de formateur sur votre question professionnelle, le lien entre théorie et pratique, la distance réflexive et l'écriture, puis trois priorités." },
+  anticipation: { titre: "Questions probables de la commission", attente: "Préparation des questions…",
+    desc: "Les questions que votre texte appelle, chacune avec ce qui la motive, et ce que la commission voudra vérifier." }
+};
+function messageErreurDossier(e) {
+  const c = e && e.code;
+  if (c === "plafond_personnel") return "Vous avez atteint le nombre d'échanges prévu pour une journée (un travail sur le dossier en compte cinq). Votre texte est conservé : réessayez demain.";
+  if (c === "plafond_general") return "L'outil a beaucoup servi aujourd'hui et fait une pause. Votre texte est conservé : réessayez plus tard.";
+  if (c === "rate_limited") return "Trop de demandes en peu de temps. Patientez un instant avant de réessayer.";
+  if (c === "non_connecte") return "Votre connexion a expiré. Rechargez la page et reconnectez-vous : votre texte est conservé.";
+  if (c === "non_autorise") return "Votre adresse n'est plus sur la liste des personnes autorisées.";
+  if (c === "refused") return "Ce texte n'a pas pu être traité. Vérifiez qu'il ne contient que votre dossier, puis réessayez.";
+  if (c === "demande_invalide" || c === "demande_refusee") return "Votre texte ne peut pas être envoyé tel quel : il faut au moins " + MIN_DOSSIER + " caractères au total, et chaque étape doit rester dans sa limite.";
+  if (c === "non_configure") return "Le travail sur le dossier n'est pas encore activé sur ce site. Le plan guidé reste utilisable.";
+  return "La réponse a été interrompue. Réessayez.";
+}
+async function appelDossier(type) {
+  if (!sb || (appelD && !appelD.erreur)) return;
+  enregistrerDiffere();
+  const parties = D.dossier.map(e => ({ id: e.id, texte: texteEtape(e.id).trim() })).filter(p => p.texte);
+  const moi = appelD = { ctl: new AbortController(), type, texte: "", erreur: null, zone: "flux-dossier", riche: true };
+  aMontrer = "encours";
+  if (surVue("dossier")) rendre();
+  try {
+    const fin = await fluxJury({ type, contexte: etat.jury.contexte || "", parties }, moi);
+    if (appelD !== moi) return;
+    etat.dossier[type] = { date: new Date().toISOString(), texte: fin.texte, tronque: !!fin.tronque };
+    appelD = null; aMontrer = type; enregistrer();
+  } catch (e) {
+    if (appelD !== moi) return;
+    if (e && e.name === "AbortError") appelD = null; else moi.erreur = codeErreur(e);
+  }
+  if (surVue("dossier")) rendre();
+}
+function vueDossier() {
+  const b = bilanDossier(), d = etat.dossier;
+  const enCours = appelD && !appelD.erreur;
+  const pret = b.total >= MIN_DOSSIER;
+  const ctx = h("textarea", { id: "dossier-contexte", maxlength: "1500", value: etat.jury.contexte || "", placeholder: "Par exemple : coordonnatrice d'ULIS école depuis deux ans, 12 élèves de 7 à 11 ans, école de 9 classes." });
+  ctx.style.minHeight = "4.5rem";
+  ctx.addEventListener("input", () => { etat.jury.contexte = ctx.value.trim(); enregistrerBientot(); });
+  const etapes = h("ol", { class: "etapes" }, b.etapes.map((x, i) => h("li", null, h("a", { href: "#d-" + x.e.id },
+    h("span", { class: "num", "aria-hidden": "true" }, String(i + 1)),
+    h("span", null, h("span", { class: "titre" }, x.e.titre), h("span", { class: "res" }, x.e.questions[0])),
+    x.n >= SEUIL_ETAPE ? h("span", { class: "pastille ok" }, nombre(x.n) + " caractères")
+      : x.n ? h("span", { class: "pastille attention" }, "commencée") : h("span", { class: "pastille" }, "à commencer")))));
+  const carte = (type) => {
+    const t = TRAVAUX[type], r = d[type];
+    return h("div", { class: "carte" }, h("h3", null, t.titre), h("p", { class: "doux" }, t.desc),
+      h("button", { class: r ? "btn sec" : "btn", type: "button", "data-travail": type, disabled: !pret || enCours, onclick: () => appelDossier(type) }, r ? "Refaire" : "Demander"));
+  };
+  const resultat = (type) => {
+    const r = d[type];
+    if (!r) return null;
+    const perime = d.j && jourDe(r.date) != null && d.j > jourDe(r.date);
+    return h("details", { id: "resultat-" + type, open: aMontrer === type || (!aMontrer && !d[type === "relecture" ? "anticipation" : "relecture"]) },
+      h("summary", null, TRAVAUX[type].titre + " du " + dateFr(r.date)),
+      h("div", { class: "pile", style: "padding-top:.7rem" },
+        perime ? h("p", { class: "petit doux" }, "Votre texte a été modifié depuis.") : null,
+        texteRiche(r.texte),
+        r.tronque ? h("p", { class: "note alerte" }, "La réponse a été coupée avant la fin : refaites la demande pour l'obtenir en entier.") : null));
+  };
+  const entretien = etat.jury.session && !etat.jury.session.termine
+    ? h("a", { class: "btn sec", href: "#jury" }, "Reprendre l'entretien en cours")
+    : h("button", { class: "btn sec", type: "button", disabled: !pret, onclick: () => { enregistrerDiffere(); prepa = { epreuve: "e2", texte: extraitDossier(7800) }; location.hash = "#jury"; } }, "M'entraîner à l'entretien sur ce dossier");
+  afficher(
+    h("div", null, h("span", { class: "etiquette" }, "Épreuve 2"), h("h1", null, "Atelier dossier"),
+      h("p", { class: "doux" }, "Le dossier de pratique professionnelle réunit des documents choisis dans votre pratique et un texte qui justifie et commente ce choix. Cet atelier vous aide à construire ce texte, étape par étape, puis à le faire relire.")),
+    h("p", { class: "note" }, "L'outil ne rédige pas à votre place : il pose des questions, relit et signale ce qui manque. La longueur du dossier et sa date de remise sont fixées par la note de cadrage de votre académie. ",
+      h("a", { href: "#f-epreuve-2" }, "Relire la fiche sur l'épreuve 2")),
+    h("section", { class: "pile" },
+      h("div", { class: "entete" }, h("h2", null, "Votre plan de travail"),
+        h("span", { class: "pastille" + (b.faites === b.etapes.length ? " ok" : "") }, b.faites + " sur " + b.etapes.length + " étapes rédigées")),
+      etapes),
+    h("section", { class: "pile" },
+      h("h2", null, "Faire relire votre texte"),
+      h("p", { class: "note alerte" }, "N'écrivez aucun nom d'élève, de famille, de collègue ou d'établissement : désignez les élèves par une initiale ou un prénom d'emprunt."),
+      h("div", { class: "champ", style: "max-width:42rem" }, h("label", { for: "dossier-contexte" }, "Votre contexte d'exercice"),
+        h("span", { class: "aide" }, "Poste, dispositif ou structure, élèves accompagnés. C'est le même que pour les entretiens avec le jury."), ctx),
+      !pret ? h("p", { class: "doux" }, "Écrivez au moins " + MIN_DOSSIER + " caractères dans votre plan de travail pour demander une relecture (" + nombre(b.total) + " pour l'instant).") : null,
+      h("div", { class: "duo" }, carte("relecture"), carte("anticipation")),
+      h("p", { class: "petit doux" }, "Votre texte est transmis à Claude, un modèle d'intelligence artificielle d'Anthropic, qui ne voit pas vos documents. Chaque demande compte pour cinq échanges sur votre quota du jour"
+        + (restantJury != null ? " (il vous en reste " + restantJury + ")." : ".")),
+      enCours ? h("section", { class: "carte pile", id: "travail-encours" },
+        h("div", { class: "entete" }, h("span", { class: "etiquette", role: "status" }, TRAVAUX[appelD.type].titre + " en cours"),
+          h("button", { class: "btn discret mini", type: "button", onclick: () => appelD && appelD.ctl.abort() }, "Arrêter")),
+        h("div", { id: "flux-dossier" }, appelD.texte ? texteRiche(appelD.texte) : h("p", { class: "attente" }, TRAVAUX[appelD.type].attente)),
+        h("p", { class: "petit doux" }, "Cela prend une à deux minutes. Vous pouvez continuer à travailler ailleurs : le résultat sera conservé ici.")) : null,
+      appelD && appelD.erreur ? h("div", { class: "pile" }, h("p", { class: "note erreur", role: "alert" }, messageErreurDossier(appelD.erreur)),
+        h("div", { class: "rang" }, h("button", { class: "btn", type: "button", onclick: () => appelDossier(appelD.type) }, "Réessayer"))) : null,
+      d.relecture || d.anticipation ? h("div", null, resultat("relecture"), resultat("anticipation")) : null,
+      d.relecture || d.anticipation ? h("p", { class: "note" }, "Ces retours sont produits par une IA à partir de votre seul texte. Ils ne remplacent ni l'avis de vos formateurs ni la note de cadrage de votre académie, et ne préjugent pas de l'appréciation de la commission.") : null),
+    h("section", { class: "pile" },
+      h("h2", null, "Passer à l'oral"),
+      h("p", { class: "doux" }, "La présentation du dossier dure quinze minutes au plus, suivies de quarante-cinq minutes d'entretien. Le jury simulé peut vous interroger à partir de votre texte."),
+      h("div", { class: "rang" }, entretien)));
+  const cible = aMontrer === "encours" ? document.getElementById("travail-encours") : aMontrer ? document.getElementById("resultat-" + aMontrer) : null;
+  if (cible) cible.scrollIntoView({ block: "start" });
+  aMontrer = null;
+}
+function vueEtape(id) {
+  const i = D.dossier.findIndex(e => e.id === id);
+  if (i < 0) { location.hash = "#dossier"; return; }
+  const e = D.dossier[i], avant = D.dossier[i - 1], apres = D.dossier[i + 1];
+  const zone = h("textarea", { id: "dossier-texte", maxlength: String(e.max), value: texteEtape(e.id) });
+  zone.style.minHeight = "18rem";
+  const compteur = h("span", { class: "petit doux" });
+  const compter = () => { compteur.textContent = nombre(zone.value.length) + " sur " + nombre(e.max) + " caractères · enregistré automatiquement"; };
+  zone.addEventListener("input", () => {
+    if (zone.value.trim()) etat.dossier.parties[e.id] = zone.value; else delete etat.dossier.parties[e.id];
+    etat.dossier.j = jour();
+    compter(); enregistrerBientot();
+  });
+  compter();
+  afficher(h("article", { class: "fiche pile" },
+    h("p", null, h("a", { href: "#dossier" }, "← Atelier dossier")),
+    h("div", null, h("span", { class: "etiquette" }, "Étape " + (i + 1) + " sur " + D.dossier.length), h("h1", null, e.titre)),
+    h("p", null, e.but),
+    h("section", { class: "note" }, h("h3", null, "Questions pour vous guider"), h("ul", null, e.questions.map(q => h("li", null, q)))),
+    h("section", null, h("h3", null, "Pièges à éviter"), h("ul", null, e.pieges.map(q => h("li", null, q)))),
+    h("div", { class: "champ" }, h("label", { for: "dossier-texte" }, e.champ),
+      h("span", { class: "aide" }, "Sans nom d'élève, de famille, de collègue ni d'établissement."), zone, compteur),
+    h("div", { class: "rang" },
+      apres ? h("a", { class: "btn", href: "#d-" + apres.id }, "Étape suivante : " + apres.court.toLowerCase() + " →") : h("a", { class: "btn", href: "#dossier" }, "Terminer et revenir à l'atelier"),
+      avant ? h("a", { class: "btn discret", href: "#d-" + avant.id }, "← Étape précédente") : null)));
+}
+
+/* ---------- Auto-positionnement sur le référentiel ---------- */
+/* Les compétences du référentiel, à plat, avec les fiches qui s'y rapportent. */
+function competences() {
+  if (D.comp) return D.comp;
+  const liste = []; let k = 0;
+  D.referentiel.forEach((axe, a) => axe.items.forEach((texte) => {
+    const p = D.positionnement[k++] || {};
+    liste.push({ id: p.id || ("c" + k), axe: a, texte, fiches: (p.fiches || []).map(id => D.fiches.find(f => f.id === id)).filter(Boolean) });
+  }));
+  return (D.comp = liste);
+}
+function niveau(id) { const p = etat.pos[id], n = p && Number(p.n); return n >= 1 && n <= 4 ? n : 0; }
+function vuePosition() {
+  const comp = competences();
+  const resume = h("span", { class: "pastille", role: "status" });
+  const majResume = () => {
+    const n = comp.filter(c => niveau(c.id)).length;
+    resume.textContent = n + " sur " + comp.length + " compétences situées";
+    resume.className = "pastille" + (n === comp.length ? " ok" : "");
+  };
+  majResume();
+  const bloc = (c) => {
+    const p = etat.pos[c.id] || {};
+    const champNote = h("input", { type: "text", id: "pos-note-" + c.id, maxlength: "300", value: typeof p.t === "string" ? p.t : "", placeholder: "Par exemple : la co-intervention en CE2 sur la résolution de problèmes" });
+    const note = h("div", { class: "champ", hidden: !niveau(c.id) }, h("label", { for: "pos-note-" + c.id, class: "petit" }, "Situation que vous pourriez citer (facultatif)"), champNote);
+    champNote.addEventListener("input", () => { if (etat.pos[c.id]) { etat.pos[c.id].t = champNote.value; enregistrerBientot(); } });
+    const choix = NIVEAUX.map((nv, i) => {
+      const radio = h("input", { type: "radio", name: "pos-" + c.id, value: String(i + 1), "aria-label": (i + 1) + " : " + nv[1] });
+      radio.checked = niveau(c.id) === i + 1;
+      radio.addEventListener("change", () => { etat.pos[c.id] = { n: i + 1, t: champNote.value }; enregistrer(); note.hidden = false; majResume(); });
+      return h("label", { class: "niveau", title: nv[1] }, radio, h("span", { "aria-hidden": "true" }, h("b", null, String(i + 1)), " " + nv[0]));
+    });
+    return h("div", { class: "comp", role: "group", "aria-labelledby": "pos-titre-" + c.id },
+      h("div", { class: "intitule", id: "pos-titre-" + c.id }, c.texte),
+      h("div", { class: "niveaux" }, choix),
+      note,
+      c.fiches.length ? h("p", { class: "petit doux" }, "Fiches liées : ", c.fiches.map((f, i) => [i ? " · " : null, h("a", { href: "#f-" + f.id }, f.titre)])) : null);
+  };
+  afficher(
+    h("div", { class: "entete" },
+      h("div", null, h("p", null, h("a", { href: "#plan" }, "← Plan de révision")), h("h1", null, "Vous situer sur le référentiel")),
+      resume),
+    h("p", { class: "doux" }, "Pour chacune des " + comp.length + " compétences de l'enseignant spécialisé, dites où vous en êtes. Le plan de révision met alors en avant les fiches des compétences que vous jugez les moins sûres."),
+    h("section", { class: "note pile", style: "gap:.5rem" }, h("h3", null, "L'échelle"),
+      h("ol", { class: "echelle" }, NIVEAUX.map((nv, i) => h("li", null, h("strong", null, (i + 1) + " · " + nv[0]), " : " + nv[1])))),
+    D.referentiel.map((axe, a) => h("section", { class: "pile", style: "gap:.2rem" }, h("h2", null, axe.titre), comp.filter(c => c.axe === a).map(bloc))),
+    h("p", { class: "petit doux" }, "Vos réponses sont enregistrées au fur et à mesure, sans nom d'élève, de famille, de collègue ni d'établissement dans les situations citées."),
+    h("div", { class: "rang" }, h("a", { class: "btn", href: "#plan" }, "Voir mon plan de révision")));
+}
+
+/* ---------- Plan de révision ---------- */
+function prioriteFiche(f) {
+  if (f.theme === "examen") return 5;   // connaître l'examen passe avant tout
+  let p = -1;
+  for (const c of competences()) if (c.fiches.includes(f)) p = Math.max(p, 4 - (niveau(c.id) || 2));
+  return p < 0 ? 1.5 : p;
+}
+function fichesParPriorite() {
+  return D.fiches.map((f, i) => ({ f, i, p: prioriteFiche(f) })).filter(x => !etat.lues[x.f.id]).sort((a, b) => b.p - a.p || a.i - b.i).map(x => x.f);
+}
+/* Les épreuves, celle qui a été travaillée le moins récemment d'abord. */
+function epreuvesParAnciennete() {
+  const vus = etat.jury.bilans.map(b => b.epreuve);
+  const rang = id => { const i = vus.indexOf(id); return i < 0 ? 99 : i; };
+  return D.jury.slice().sort((a, b) => rang(b.id) - rang(a.id));
+}
+/* Fiches à relire quand tout a été lu : celles des compétences jugées les moins sûres, en tournant d'une semaine à l'autre. */
+function fichesARevoir(n, tour) {
+  const liste = [];
+  for (const c of competences().filter(c => niveau(c.id) && niveau(c.id) <= 2).sort((a, b) => niveau(a.id) - niveau(b.id)))
+    for (const f of c.fiches) if (!liste.includes(f)) liste.push(f);
+  if (!liste.length) return [];
+  const debut = (tour * n) % liste.length;
+  return liste.slice(debut).concat(liste.slice(0, debut)).slice(0, n);
+}
+function calculerPlan() {
+  const auj = jour(), s0 = lundi(auj), ex = jourIso(etat.examen), hb = semaine();
+  const nonLues = fichesParPriorite(), luesSemaine = D.fiches.filter(f => etat.lues[f.id] >= s0);
+  const p = { auj, s0, ex, hb, nonLues, luesSemaine, semaines: 0, aLire: [], suite: [],
+    situees: competences().filter(c => niveau(c.id)).length,
+    entretienFait: etat.jury.bilans.some(b => jourDe(b.date) >= s0), epreuves: epreuvesParAnciennete(), dossier: bilanDossier() };
+  if (ex == null || ex <= auj) return p;
+  p.semaines = Math.ceil((ex - s0) / 7);
+  const lecture = Math.max(1, p.semaines - 1);   // la dernière semaine est gardée pour réviser
+  if (hb.cq == null || hb.ex !== etat.examen) {
+    /* Les objectifs sont fixés une fois pour la semaine : ils ne bougent pas à mesure qu'on avance. */
+    hb.cf = Math.ceil((nonLues.length + luesSemaine.length) / lecture);
+    hb.cq = Math.min(140, Math.max(30, Math.ceil(bilanListe(toutesQuestions()).nouvelle / lecture / 10) * 10 + 20));
+    hb.ex = etat.examen;
+    enregistrer();
+  }
+  p.aLire = nonLues.slice(0, Math.max(0, hb.cf - luesSemaine.length));
+  const reste = nonLues.slice(p.aLire.length), par = lecture > 1 ? Math.ceil(reste.length / (lecture - 1)) : 0;
+  const decale = p.entretienFait ? 1 : 0;
+  for (let i = 1; i < p.semaines; i++) {
+    const derniere = i === p.semaines - 1;
+    p.suite.push({ debut: s0 + 7 * i, derniere, fiches: derniere ? [] : reste.slice((i - 1) * par, i * par), epreuve: p.epreuves[(i - decale) % p.epreuves.length] });
+  }
+  return p;
+}
+function allerEntretien(id) { prepa = { epreuve: id }; if (surVue("jury")) rendre(); else location.hash = "#jury"; }
+function redessinerDate() { rendre(); const c = document.getElementById("date-examen"); if (c) c.focus(); }
+function cartePlan() {
+  const p = calculerPlan(), nb = competences().length;
+  let phrase;
+  if (p.ex == null) phrase = "Indiquez la date de votre première épreuve, en haut de cette page : l'outil en tire un programme semaine par semaine, ajusté à la manière dont vous vous situez sur le référentiel.";
+  else if (p.ex <= p.auj) phrase = "La date de votre épreuve est atteinte. Modifiez-la, en haut de cette page, pour préparer une autre échéance.";
+  else {
+    const morceaux = [];
+    if (p.hb.cf) morceaux.push("lire " + pluriel(p.hb.cf, "fiche") + " (" + pluriel(p.luesSemaine.length, "lue") + ")");
+    morceaux.push("répondre à " + p.hb.cq + " questions (" + pluriel(p.hb.q, "faite") + ")");
+    morceaux.push(p.entretienFait ? "un entretien simulé (fait)" : "un entretien simulé sur l'épreuve " + p.epreuves[0].num);
+    phrase = "Cette semaine : " + morceaux.join(", ") + ". " + (p.semaines > 1 ? "Il reste " + p.semaines + " semaines avant l'épreuve." : "C'est la dernière semaine avant l'épreuve.");
+  }
+  return h("section", { class: "carte phare", id: "carte-plan" },
+    h("div", null, h("h2", null, "Votre semaine"), h("p", { class: "doux" }, phrase)),
+    h("div", { class: "rang" },
+      h("a", { class: "btn sec", href: "#plan" }, "Voir mon plan"),
+      p.situees < nb ? h("a", { class: "btn discret", href: "#position" }, p.situees ? "Finir de me situer (" + p.situees + "/" + nb + ")" : "Me situer sur le référentiel") : null));
+}
+function tache(fait, nom, detail, agir) {
+  return h("li", { class: fait ? "fait" : fait === null ? "libre" : null },
+    h("span", { class: "coche", "aria-hidden": "true" }, fait ? "✓" : ""),
+    h("div", { class: "pile", style: "gap:.3rem" },
+      h("span", { class: "nom" }, fait ? h("span", { class: "sr" }, "Fait : ") : null, nom), detail),
+    agir ? h("div", { class: "agir" }, agir) : null);
+}
+function listeFiches(lues, aLire, max) {
+  return h("ul", { class: "mini" },
+    lues.map(f => h("li", null, h("a", { href: "#f-" + f.id }, f.titre), " ", h("span", { class: "pastille ok" }, "lue"))),
+    aLire.slice(0, max).map(f => h("li", null, h("a", { href: "#f-" + f.id }, f.titre))),
+    aLire.length > max ? h("li", { class: "doux" }, "… et " + pluriel(aLire.length - max, "autre") + ", dans cet ordre de priorité.") : null);
+}
+function vuePlan() {
+  const p = calculerPlan(), comp = competences(), toutes = toutesQuestions();
+  const entete = h("div", { class: "entete" }, h("h1", null, "Votre plan de révision"), compteARebours(redessinerDate));
+  const fragiles = comp.filter(c => niveau(c.id) && niveau(c.id) <= 2);
+  const blocCompetences = h("section", { class: "pile" },
+    h("h2", null, "Vos compétences à consolider"),
+    p.situees === 0 ? h("p", { class: "doux" }, "Vous ne vous êtes pas encore situé sur le référentiel : le plan suit pour l'instant l'ordre des fiches.")
+      : fragiles.length ? h("ul", null, fragiles.map(c => h("li", null, c.texte, " ", h("span", { class: "pastille attention" }, niveau(c.id) + " · " + NIVEAUX[niveau(c.id) - 1][0]))))
+      : h("p", { class: "doux" }, "Aucune des compétences que vous avez situées n'est en dessous du niveau 3."),
+    h("div", { class: "rang" }, h("a", { class: "btn sec", href: "#position" },
+      p.situees === 0 ? "Me situer sur le référentiel" : p.situees < comp.length ? "Finir de me situer (" + p.situees + "/" + comp.length + ")" : "Revoir mon positionnement")));
+  if (p.ex == null || p.ex <= p.auj) {
+    const debut = p.nonLues.slice(0, 5);
+    afficher(entete,
+      h("p", { class: "note" }, p.ex == null ? "Indiquez la date de votre première épreuve, ci-dessus : le plan répartit alors les fiches, les quiz et les entretiens semaine par semaine."
+        : "La date enregistrée est atteinte ou passée. Modifiez-la, ci-dessus, pour préparer une autre échéance."),
+      debut.length ? h("section", { class: "pile" }, h("h2", null, "Par où commencer"),
+        h("p", { class: "doux" }, "Les fiches non lues les plus utiles, d'après votre positionnement."), listeFiches([], debut, 5)) : null,
+      blocCompetences);
+    return;
+  }
+  const hb = p.hb, taches = [];
+  if (p.situees < comp.length) taches.push(tache(false, "Vous situer sur le référentiel (" + p.situees + " sur " + comp.length + ")",
+    h("span", { class: "detail" }, "Dix minutes : le plan classe ensuite les fiches selon vos besoins."),
+    h("a", { class: "btn sec mini", href: "#position" }, "Me situer")));
+  if (hb.cf > 0) taches.push(tache(p.luesSemaine.length >= hb.cf, "Lire " + pluriel(hb.cf, "fiche") + " (" + pluriel(Math.min(p.luesSemaine.length, hb.cf), "lue") + ")",
+    [hb.cf > 12 ? h("span", { class: "detail" }, "Le délai est court : commencez par les premières, classées par priorité.") : null, listeFiches(p.luesSemaine, p.aLire, 10)],
+    p.aLire.length ? h("a", { class: "btn sec mini", href: "#f-" + p.aLire[0].id }, "Lire") : null));
+  else {
+    const revoir = fichesARevoir(3, Math.floor(p.s0 / 7));
+    taches.push(tache(null, "Toutes les fiches sont lues",
+      revoir.length ? [h("span", { class: "detail" }, "À relire cette semaine, d'après vos compétences les moins sûres :"), listeFiches([], revoir, 3)]
+        : h("span", { class: "detail" }, "Relisez celles qui touchent à votre dossier et à votre poste."),
+      h("a", { class: "btn sec mini", href: "#fiches" }, "Fiches")));
+  }
+  taches.push(tache(hb.q >= hb.cq, "Répondre à " + hb.cq + " questions de quiz (" + pluriel(Math.min(hb.q, hb.cq), "faite") + ")",
+    h("span", { class: "detail" }, "Soit " + pluriel(Math.ceil(hb.cq / TAILLE_SESSION), "session") + " de " + TAILLE_SESSION + " questions, à répartir sur la semaine."),
+    h("button", { class: "btn sec mini", type: "button", onclick: () => lancerSession("Session du jour", toutes) }, "Quiz")));
+  const enCours = etat.jury.session && !etat.jury.session.termine;
+  taches.push(tache(p.entretienFait, p.entretienFait ? "Un entretien simulé" : "Un entretien simulé : épreuve " + p.epreuves[0].num + ", " + p.epreuves[0].court.toLowerCase(),
+    h("span", { class: "detail" }, p.entretienFait ? "Relisez le bilan : il indique ce qu'il faut travailler." : "Les épreuves tournent d'une semaine à l'autre, en commençant par celle que vous avez le moins travaillée."),
+    enCours ? h("a", { class: "btn sec mini", href: "#jury" }, "Reprendre") : p.entretienFait ? h("a", { class: "btn sec mini", href: "#jury" }, "Bilans")
+      : h("button", { class: "btn sec mini", type: "button", onclick: () => allerEntretien(p.epreuves[0].id) }, "Préparer")));
+  const d = etat.dossier, b = p.dossier, travaille = d.j >= p.s0;
+  if (b.prochaine) taches.push(tache(travaille, "Avancer votre dossier : étape " + (b.etapes.indexOf(b.prochaine) + 1) + ", " + b.prochaine.e.titre.toLowerCase(),
+    h("span", { class: "detail" }, b.faites + " étapes sur " + b.etapes.length + " rédigées."),
+    h("a", { class: "btn sec mini", href: "#d-" + b.prochaine.e.id }, "Écrire")));
+  else taches.push(tache(null, !d.relecture ? "Faire relire votre dossier" : !d.anticipation ? "Préparer les questions probables de la commission" : "Vous entraîner sur les questions probables de la commission",
+    h("span", { class: "detail" }, "Les six étapes sont rédigées."),
+    h("a", { class: "btn sec mini", href: "#dossier" }, "Atelier")));
+  const suite = p.suite.slice(0, 12).map(s => h("details", null,
+    h("summary", null, "Semaine du " + dateJour(s.debut) + (s.derniere ? " · dernière semaine" : s.fiches.length ? " · " + pluriel(s.fiches.length, "fiche") : "")),
+    h("ul", { class: "mini", style: "padding-top:.6rem" },
+      s.derniere ? h("li", null, "Révision générale, sans nouvelle fiche : relire celles de vos compétences les moins sûres, refaire les questions à revoir, reprendre les bilans de vos entretiens et les retours sur votre dossier.")
+        : s.fiches.length ? h("li", null, "Fiches : ", s.fiches.map((f, i) => [i ? " · " : null, h("a", { href: "#f-" + f.id }, f.titre)])) : h("li", null, "Fiches : relire celles de vos compétences les moins sûres."),
+      h("li", null, "Quiz : la session du jour, plusieurs fois dans la semaine."),
+      h("li", null, s.derniere ? "Entretiens simulés : un par épreuve si vous le pouvez." : "Entretien simulé : épreuve " + s.epreuve.num + ", " + s.epreuve.court.toLowerCase() + "."))));
+  afficher(entete,
+    h("p", { class: "doux" }, (p.semaines > 1 ? "Il vous reste " + p.semaines + " semaines. " : "C'est la dernière semaine avant l'épreuve. ")
+      + "Le plan est recalculé chaque lundi d'après ce que vous avez fait et la manière dont vous vous situez sur le référentiel."),
+    h("section", { class: "pile" },
+      h("div", { class: "entete" }, h("h2", null, "Cette semaine"), h("span", { class: "petit doux" }, "du lundi " + dateJour(p.s0) + " au dimanche " + dateJour(p.s0 + 6))),
+      p.semaines === 1 ? h("p", { class: "note" }, "Dernière ligne droite : privilégiez la révision de ce que vous avez déjà vu, vos bilans d'entretien et la présentation de votre dossier.") : null,
+      h("ul", { class: "taches" }, taches)),
+    p.suite.length ? h("section", { class: "pile" }, h("h2", null, "Semaines suivantes"), h("div", null, suite),
+      p.suite.length > 12 ? h("p", { class: "petit doux" }, "Le programme des semaines plus lointaines s'affichera au fur et à mesure.") : null) : null,
+    blocCompetences);
+}
+
 /* ---------- Navigation ---------- */
 function rendre() {
   if (!D) return;
@@ -623,6 +1019,10 @@ function rendre() {
   else if (nom === "quiz") vueQuiz();
   else if (nom === "jury") vueJury();
   else if (nom === "sigles") vueSigles();
+  else if (nom === "dossier") vueDossier();
+  else if (nom.slice(0, 2) === "d-") { rubrique = "dossier"; vueEtape(nom.slice(2)); }
+  else if (nom === "plan") { rubrique = "accueil"; vuePlan(); }
+  else if (nom === "position") { rubrique = "accueil"; vuePosition(); }
   else if (nom === "admin" && acces && acces.admin) { rubrique = ""; vueAdmin(); }
   else { rubrique = "accueil"; vueAccueil(); }
   document.querySelectorAll(".nav a").forEach(a => {
@@ -630,6 +1030,7 @@ function rendre() {
   });
 }
 window.addEventListener("hashchange", () => {
+  enregistrerDiffere();
   if ((location.hash || "").slice(1) !== "jury") { prepa = null; banque = null; }
   if ((location.hash || "").slice(1) !== "admin") admin.invitations = null;
   rendre();
@@ -648,9 +1049,8 @@ function piedCompte() {
   const p = document.getElementById("pied-compte");
   if (!utilisateur) { p.replaceChildren(); return; }
   p.replaceChildren("Connecté : " + utilisateur.email + " · ",
-    h("button", { class: "lien", type: "button", onclick: deconnecter }, "Se déconnecter"),
-    acces && acces.admin ? " · " : null,
-    acces && acces.admin ? h("a", { href: "#admin" }, "Administration") : null);
+    h("button", { class: "lien", type: "button", onclick: deconnecter }, "Se déconnecter"));
+  if (acces && acces.admin) p.append(" · ", h("a", { href: "#admin" }, "Administration"));
 }
 function erreurConnexion(e) {
   const c = e && (e.code || ""), m = e && (e.message || "");
@@ -720,6 +1120,7 @@ function vueNonAutorise() {
       h("button", { class: "btn discret", type: "button", onclick: deconnecter }, "Se déconnecter")));
 }
 async function deconnecter() {
+  enregistrerDiffere();
   if (syncOk && (enAttente || ecriture)) { try { await pousser(); } catch (e) {} }
   /* La copie de l'appareil n'est retirée que si le compte en ligne est à jour. */
   const k = cleLocale();
@@ -730,8 +1131,9 @@ function surSession(s) {
   const u = s && s.user ? { id: s.user.id, email: s.user.email || "" } : null;
   if (u && utilisateur && u.id === utilisateur.id) return;   // simple renouvellement de la connexion
   if (appel && appel.ctl) appel.ctl.abort();
-  clearTimeout(minuterie);
-  utilisateur = u; acces = null; D = null; session = null; prepa = null; banque = null; appel = null;
+  if (appelD && appelD.ctl) appelD.ctl.abort();
+  clearTimeout(minuterie); clearTimeout(differe); differe = null;
+  utilisateur = u; acces = null; D = null; session = null; prepa = null; banque = null; appel = null; appelD = null; aMontrer = null;
   syncOk = false; syncConfirmee = false; enAttente = false; restantJury = null;
   admin = { invitations: null, contenus: null, usage: null, erreur: "", message: "" };
   etat = lire(); appliquerTaille(); piedCompte(); piedSync();
@@ -761,7 +1163,7 @@ async function chargerAdmin() {
   const [a, b, c] = await Promise.all([
     sb.from("invitations").select("email,admin,note,cree_le").order("email"),
     sb.from("contenus").select("cle,maj").order("cle"),
-    sb.from("jury_appels").select("user_id,tokens_entree,tokens_sortie").gte("cree_le", depuis).limit(2000)
+    sb.from("jury_appels").select("user_id,poids,tokens_entree,tokens_sortie").gte("cree_le", depuis).limit(2000)
   ]);
   admin.invitations = a.data || []; admin.contenus = b.data || []; admin.usage = c.data || [];
   admin.erreur = (a.error || b.error || c.error) ? "Une partie des informations n'a pas pu être chargée. Rechargez la page pour réessayer." : "";
@@ -819,6 +1221,7 @@ function vueAdmin() {
   /* Jury */
   const u = admin.usage, personnes = new Set(u.map(x => x.user_id)).size;
   const entree = u.reduce((n, x) => n + (x.tokens_entree || 0), 0), sortie = u.reduce((n, x) => n + (x.tokens_sortie || 0), 0);
+  const echanges = u.reduce((n, x) => n + (x.poids || 1), 0);
   afficher(
     h("div", null, h("h1", null, "Administration"), h("p", { class: "doux" }, "Cette page n'est visible que des personnes qui administrent l'outil.")),
     admin.message ? h("p", { class: "note", role: "status" }, admin.message) : null,
@@ -846,9 +1249,9 @@ function vueAdmin() {
         h("span", { class: "aide" }, "Choisissez un ou plusieurs fichiers du dossier data produit par build.py. Ils remplacent aussitôt les contenus du même nom pour tout le monde."), fichiers),
       etatImport, h("div", { class: "rang" }, publier)),
     h("section", { class: "pile" }, h("h2", null, "Jury simulé"),
-      h("p", null, u.length ? "Sur les dernières 24 heures : " + pluriel(u.length, "échange") + " avec le jury, par " + pluriel(personnes, "personne") + " ; environ " + entree.toLocaleString("fr-FR") + " jetons lus et " + sortie.toLocaleString("fr-FR") + " jetons écrits par Claude."
+      h("p", null, u.length ? "Sur les dernières 24 heures : " + pluriel(echanges, "échange") + " avec Claude, par " + pluriel(personnes, "personne") + " ; environ " + entree.toLocaleString("fr-FR") + " jetons lus et " + sortie.toLocaleString("fr-FR") + " jetons écrits par Claude."
         : "Aucun échange avec le jury sur les dernières 24 heures."),
-      h("p", { class: "petit doux" }, "Chaque question et chaque bilan compte pour un échange. Les plafonds par personne et pour l'ensemble du site se règlent dans la base (table private.reglages).")));
+      h("p", { class: "petit doux" }, "Chaque question et chaque bilan d'entretien compte pour un échange ; une relecture de dossier ou une liste de questions probables en compte cinq. Les plafonds par personne et pour l'ensemble du site se règlent dans la base (table private.reglages).")));
   admin.message = "";
 }
 

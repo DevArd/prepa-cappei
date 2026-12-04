@@ -1,0 +1,119 @@
+[
+ {
+  "id": "contexte",
+  "titre": "Situer votre action",
+  "court": "Contexte",
+  "but": "Donner à la commission ce qu'il lui faut pour comprendre votre action : où vous exercez, auprès de qui, dans quel cadre. La circulaire de 2017 range parmi les documents possibles les « éléments de connaissance de l'environnement permettant de situer son action dans le contexte d'exercice ».",
+  "questions": [
+   "Quel est votre poste, et dans quel dispositif ou quelle structure exercez-vous ?",
+   "Quels élèves accompagnez-vous : âges, besoins, modalités de scolarisation ?",
+   "Avec qui travaillez-vous au quotidien : enseignants des classes, AESH, partenaires du soin, familles ?",
+   "Qu'est-ce qui, dans ce contexte, rend votre question professionnelle nécessaire ?"
+  ],
+  "pieges": [
+   "Décrire tout l'établissement : ne gardez que ce qui éclaire la suite.",
+   "Laisser un nom d'élève, de famille, de collègue ou d'école : tout doit être anonymisé."
+  ],
+  "champ": "Votre texte : le contexte",
+  "max": 12000
+ },
+ {
+  "id": "question",
+  "titre": "La question professionnelle",
+  "court": "Question",
+  "but": "Formuler la question ou la difficulté rencontrée dans votre pratique, celle que tout le dossier va traiter. La grille indicative de l'académie de Lyon, reproduite dans le vademecum ministériel, retient l'« identification d'une question référée à une activité professionnelle ».",
+  "questions": [
+   "Quelle situation précise, vécue avec vos élèves ou vos collègues, vous a posé problème ?",
+   "Pouvez-vous l'écrire sous la forme d'une question, en une ou deux phrases ?",
+   "En quoi est-ce une question d'enseignant spécialisé, et pas seulement d'enseignant ?",
+   "Quel lien avec les apprentissages des élèves ou avec leur parcours de formation ?",
+   "Quelles hypothèses aviez-vous au départ ?"
+  ],
+  "pieges": [
+   "Un thème général (« l'autonomie », « la motivation ») à la place d'une question.",
+   "Une question dont vous connaissiez déjà la réponse : le dossier n'aurait rien à chercher.",
+   "Une question sans lien avec les apprentissages des élèves."
+  ],
+  "champ": "Votre texte : la question et ses raisons",
+  "max": 12000
+ },
+ {
+  "id": "corpus",
+  "titre": "Les documents retenus",
+  "court": "Documents",
+  "but": "Choisir les documents qui étayent votre pratique et dire pourquoi ceux-là. Le vademecum ministériel prévient : « Plus que le nombre de documents, c'est la pertinence du choix et l'intérêt du document au regard de l'expérience d'enseignement analysée qui seront évalués. » La circulaire de 2017 cite des extraits de textes législatifs et réglementaires, des références théoriques et des documents de travail personnels, qui doivent être « ordonnés, structurés et témoigner d'une analyse ».",
+  "questions": [
+   "Quels documents retenez-vous ? Pour chacun, que montre-t-il, en une phrase ?",
+   "Lesquels viennent de votre pratique (préparations, productions d'élèves, outils, projets), lesquels du cadre (textes officiels, références théoriques) ?",
+   "Qu'avez-vous écarté, et pourquoi ?",
+   "Dans quel ordre les présenter pour que le lecteur suive votre raisonnement ?"
+  ],
+  "pieges": [
+   "Empiler des annexes : ne joignez que celles qui apportent quelque chose à l'analyse.",
+   "Des documents qui ne sont jamais commentés dans le texte.",
+   "Des productions d'élèves ou des écrits professionnels non anonymisés."
+  ],
+  "champ": "Votre texte : la liste des documents et la raison de chaque choix",
+  "max": 12000
+ },
+ {
+  "id": "analyse",
+  "titre": "L'analyse : relier pratique, théorie et textes",
+  "court": "Analyse",
+  "but": "Expliquer ce que vous avez mis en place, ce qui s'est passé et pourquoi, en vous appuyant sur vos documents. C'est ici que se joue l'« articulation théorie/pratique » de la grille indicative. Les recommandations aux candidats reproduites dans le vademecum demandent de ne pas traiter « les deux versants indépendamment ».",
+  "questions": [
+   "Qu'avez-vous mis en œuvre, et sur quels choix pédagogiques ou didactiques ?",
+   "Que montrent les productions des élèves ou les échanges recueillis ? Des faits, pas des impressions.",
+   "Comment la situation a-t-elle évolué dans le temps : progrès, stagnations, régressions ?",
+   "Quelle référence théorique ou quel texte officiel éclaire ce constat, et qu'a-t-il changé à votre manière de faire ?",
+   "Quels effets sur les apprentissages pouvez-vous établir, et sur quels indices ?"
+  ],
+  "pieges": [
+   "Une partie théorique puis une partie pratique, sans lien entre elles.",
+   "Un récit chronologique sans explication.",
+   "Des auteurs cités sans dire ce qu'ils changent dans la classe.",
+   "Des progrès affirmés sans indice observable."
+  ],
+  "champ": "Votre texte : l'analyse",
+  "max": 12000
+ },
+ {
+  "id": "recul",
+  "titre": "Le regard réflexif et les perspectives",
+  "court": "Recul",
+  "but": "Revenir sur votre démarche avec distance : ce qui a fonctionné, ce qui a résisté, ce que vous feriez autrement. Le vademecum ministériel attend « une analyse a posteriori des effets du dispositif d'apprentissage mis en œuvre » et ajoute : « Cette démarche réflexive est indispensable. »",
+  "questions": [
+   "Quel écart entre ce que vous aviez prévu et ce qui s'est produit ?",
+   "Quelles limites reconnaissez-vous à votre action ou à votre analyse ?",
+   "Si c'était à refaire, que changeriez-vous, et pourquoi ?",
+   "Qu'est-ce que ce travail a changé dans votre conception du métier et dans votre futur rôle d'enseignant spécialisé ?",
+   "Quelles suites envisagez-vous : pour ces élèves, avec vos collègues, comme personne ressource ?"
+  ],
+  "pieges": [
+   "Défendre tous ses choix, ou tout remettre en cause : deux façons de ne pas analyser.",
+   "Conclure par un résumé au lieu d'ouvrir des perspectives.",
+   "Oublier de se situer comme enseignant spécialisé."
+  ],
+  "champ": "Votre texte : le regard réflexif",
+  "max": 12000
+ },
+ {
+  "id": "oral",
+  "titre": "La présentation orale",
+  "court": "Oral",
+  "but": "Préparer ce que vous direz en quinze minutes au plus à une commission qui a lu le dossier. Le vademecum ministériel est net : « La présentation du dossier ne doit pas se limiter à une paraphrase du contenu : elle doit permettre d'en affiner l'analyse et de présenter des perspectives. »",
+  "questions": [
+   "Pourquoi cette question : qu'est-ce qui l'a rendue nécessaire ?",
+   "Qu'avez-vous compris en chemin que le dossier ne dit pas, ou pas assez ?",
+   "Quel élément nouveau ou quel prolongement depuis la rédaction ?",
+   "Quel plan en trois ou quatre temps tient en quinze minutes ?"
+  ],
+  "pieges": [
+   "Lire ou résumer le dossier.",
+   "Dépasser le temps : la présentation n'excède pas quinze minutes.",
+   "Ne garder aucune perspective pour l'entretien."
+  ],
+  "champ": "Vos notes pour la présentation",
+  "max": 8000
+ }
+]

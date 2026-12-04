@@ -49,6 +49,8 @@ quiz = lire_serie("quiz")
 sigles = lire("sigles.json")
 jury = lire("jury.json")
 referentiel = lire("referentiel.json")
+dossier = lire("dossier.json")
+positionnement = lire("positionnement.json")
 
 ids_themes = uniques(themes, "id", "thème")
 ids_fiches = uniques(fiches, "id", "fiche")
@@ -83,10 +85,29 @@ for e in jury:
     for champ in ("id", "num", "court", "titre", "format", "evalue", "champ", "aide", "questions"):
         if not e.get(champ):
             erreurs.append(f"épreuve {e.get('id')} : champ {champ} vide")
+uniques(dossier, "id", "étape du dossier")
+for d in dossier:
+    for champ in ("id", "titre", "court", "but", "questions", "pieges", "champ", "max"):
+        if not d.get(champ):
+            erreurs.append(f"dossier {d.get('id')} : champ {champ} vide")
+    if not str(d.get("id", "")).isalnum() or len(str(d.get("id", ""))) > 20:
+        erreurs.append(f"dossier {d.get('id')} : identifiant en lettres et chiffres, 20 caractères au plus")
+    if not isinstance(d.get("max"), int) or not 500 <= d["max"] <= 12000:
+        erreurs.append(f"dossier {d.get('id')} : max entre 500 et 12000 caractères")
+# L'auto-positionnement suit le référentiel : un repère par compétence, dans l'ordre (a1-1 = axe 1, 1re compétence).
+attendus = [f"a{i + 1}-{j + 1}" for i, axe in enumerate(referentiel) for j in range(len(axe["items"]))]
+if [p.get("id") for p in positionnement] != attendus:
+    erreurs.append("positionnement : il faut exactement un repère par compétence du référentiel, dans l'ordre")
+for p in positionnement:
+    if not p.get("fiches"):
+        erreurs.append(f"positionnement {p.get('id')} : aucune fiche associée")
+    for f in p.get("fiches", []):
+        if f not in ids_fiches:
+            erreurs.append(f"positionnement {p.get('id')} : fiche inconnue {f}")
 for t in themes:
     if not any(f["theme"] == t["id"] for f in fiches) and not os.environ.get("PARTIEL"):
         erreurs.append(f"thème {t['id']} : aucune fiche")
-if "À COMPLÉTER" in json.dumps([meta, themes, fiches, quiz, sigles, jury, referentiel], ensure_ascii=False) and not os.environ.get("PARTIEL"):
+if "À COMPLÉTER" in json.dumps([meta, themes, fiches, quiz, sigles, jury, referentiel, dossier, positionnement], ensure_ascii=False) and not os.environ.get("PARTIEL"):
     erreurs.append("il reste des mentions « À COMPLÉTER » dans le contenu")
 
 if erreurs:
@@ -100,6 +121,8 @@ ecrire("quiz.json", quiz)
 ecrire("sigles.json", sigles)
 ecrire("jury.json", jury)
 ecrire("referentiel.json", referentiel)
+ecrire("dossier.json", dossier)
+ecrire("positionnement.json", positionnement)
 par_theme = {t["id"]: (sum(f["theme"] == t["id"] for f in fiches), sum(q["theme"] == t["id"] for q in quiz)) for t in themes}
 print(f"{len(fiches)} fiches, {len(quiz)} questions, {len(sigles)} sigles, {sum(len(e['questions']) for e in jury)} questions de jury")
 for t, (nf, nq) in par_theme.items():
