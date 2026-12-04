@@ -53,6 +53,9 @@ des contenus » : choisissez les fichiers de `data/` à publier.
   à Claude sont possibles : une relecture critique et la liste des questions
   que la commission posera probablement. L'outil ne rédige pas à la place du
   candidat, et seul le texte est transmis, pas les documents.
+- **Texte complet** : depuis l'atelier, une page réunit les étapes rédigées,
+  dans l'ordre, pour les copier, les télécharger en fichier texte ou les
+  imprimer.
 - **Auto-positionnement** (`src/positionnement.json`) : pour chacune des vingt
   compétences du référentiel, le candidat se situe sur quatre niveaux. Le
   fichier relie chaque compétence aux fiches qui la travaillent.
@@ -62,6 +65,26 @@ des contenus » : choisissez les fichiers de `data/` à publier.
   dernière semaine est gardée pour réviser. Les objectifs de la semaine (fiches,
   questions de quiz, un entretien simulé, une étape du dossier) sont fixés le
   lundi et ne bougent plus de la semaine.
+
+## Travailler sur plusieurs appareils
+
+La progression est enregistrée sur l'appareil et dans le compte. Quand deux
+appareils sont ouverts sur le même compte, aucun n'écrase l'autre :
+
+- chaque appareil retient la version du compte qu'il a lue en dernier et
+  n'écrit que si le compte n'a pas changé depuis. Sinon, il relit le compte,
+  réunit les deux versions, puis écrit le résultat ;
+- la réunion se fait élément par élément : chaque question de quiz, chaque
+  compétence du positionnement, chaque étape du dossier. Deux étapes
+  différentes modifiées sur deux appareils sont donc gardées toutes les deux ;
+- si la même étape du dossier a été modifiée des deux côtés, le texte le plus
+  récent est gardé et l'autre est mis de côté dans la page de l'étape, où l'on
+  peut le relire, le reprendre ou le supprimer ;
+- le site regarde si le compte a changé au retour sur l'onglet, à l'ouverture
+  de l'atelier dossier et une fois par minute.
+
+Un onglet resté ouvert avec une ancienne version du site écrit encore sans ce
+contrôle tant qu'il n'a pas été rechargé.
 
 ## Le jury simulé
 
@@ -138,14 +161,21 @@ python3 essais/sessions.py && node essais/site.js
 ```
 
 ```bash
+python3 essais/sessions.py && node essais/appareils.js
+```
+
+```bash
 python3 essais/dossier.py
 ```
 
 Le premier contrôle les règles d'accès sur l'API réelle ; le deuxième parcourt le
 site dans un navigateur (le site doit être servi sur le port 8770), en simulant
-les réponses de Claude ; le troisième appelle réellement Claude (une question
-d'entretien, une relecture et une liste de questions probables sur un dossier
-fictif, soit onze échanges facturés). Supprimez les comptes d'essai ensuite.
+les réponses de Claude ; le troisième ouvre le même compte sur deux appareils
+et vérifie qu'aucun texte du dossier ne se perd ; le quatrième appelle
+réellement Claude (une question d'entretien, une relecture et une liste de
+questions probables sur un dossier fictif, soit onze échanges facturés).
+`sessions.py` ouvre les sessions des comptes d'essai et remet leur progression
+à zéro. Supprimez les comptes d'essai ensuite.
 
 ## Bibliothèques et polices embarquées
 
