@@ -236,6 +236,13 @@ details > .prose{padding-top:.6rem}
 .taches .detail{font-size:.93rem;color:var(--ink-2)}
 .mini{font-size:.95rem;display:flex;flex-direction:column;gap:.25rem}
 #flux-dossier{min-height:3rem}
+.texte-dossier{white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{
+  .haut,.pied,.nav,.sans-impression{display:none !important}
+  body{background:#fff;color:#000}
+  .page{padding:0;max-width:none}
+  .fiche{max-width:none}
+}
 @media (max-width:560px){
   .etapes a{grid-template-columns:auto minmax(0,1fr)}
   .etapes .pastille{grid-column:2;justify-self:start}

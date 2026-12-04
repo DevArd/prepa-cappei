@@ -160,6 +160,31 @@ const deborde = (page) => page.evaluate(() => document.documentElement.scrollWid
     await page.screenshot({ path: path.join(VUES, "dossier.png"), fullPage: true });
     await page.goto(BASE + "#d-question"); await page.waitForSelector("#dossier-texte");
     verifier("dossier : le texte d'une étape est retrouvé", (await page.inputValue("#dossier-texte")) === T2);
+
+    // texte complet : lecture, copie, fichier, impression
+    await page.goto(BASE + "#dossier"); await page.waitForSelector(".etapes");
+    await page.locator("#vue a", { hasText: "Voir et exporter le texte complet" }).click();
+    await page.waitForSelector(".texte-dossier");
+    const complet = (await texte(page));
+    const nbMots = (T1.match(/\S+/g) || []).length + (T2.match(/\S+/g) || []).length;
+    verifier("texte complet : les deux étapes rédigées, dans l'ordre, avec le décompte", (await page.locator(".texte-dossier").count()) === 2 && complet.indexOf(T1.trim()) > 0 && complet.indexOf(T2.trim()) > complet.indexOf(T1.trim())
+      && complet.replace(/\s/g, " ").includes(nbMots + " mots") && new RegExp((T1.trim().length + T2.trim().length).toLocaleString("fr-FR").replace(/\s/g, "\\s") + " caractères").test(complet), complet.slice(0, 400));
+    await ctx.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.locator("#vue button", { hasText: "Copier le texte" }).click();
+    await page.waitForSelector("text=Texte copié");
+    const copie = await page.evaluate(() => navigator.clipboard.readText());
+    verifier("texte complet : la copie contient les titres et les deux textes", copie.includes("\n\n" + T1.trim()) && copie.includes(T2.trim()) && /^[^a-zà-ÿ\n]+\n\n/.test(copie), copie.slice(0, 200));
+    const [fichier] = await Promise.all([page.waitForEvent("download"), page.locator("#vue button", { hasText: "Télécharger (.txt)" }).click()]);
+    const octets = fs.readFileSync(await fichier.path());
+    const contenu = octets.toString("utf8");
+    verifier("texte complet : fichier .txt lisible partout (nom, encodage, fins de ligne)", fichier.suggestedFilename() === "dossier-cappei.txt" && octets[0] === 0xef && octets[1] === 0xbb && octets[2] === 0xbf
+      && contenu.slice(1).replace(/\r\n/g, "\n") === copie && !/[^\r]\n/.test(contenu) && contenu.includes("\r\n"), [fichier.suggestedFilename(), contenu.slice(0, 120)]);
+    await page.emulateMedia({ media: "print" });
+    verifier("texte complet : à l'impression, il ne reste que les titres et le texte", await page.locator(".haut").isHidden() && await page.locator("#vue button").first().isHidden() && await page.locator(".texte-dossier").first().isVisible() && await page.locator("#vue h2").first().isVisible());
+    await page.emulateMedia({ media: null });
+    await page.screenshot({ path: path.join(VUES, "dossier-texte.png"), fullPage: true });
+    await page.locator("#vue a", { hasText: "Modifier" }).nth(1).click(); await page.waitForSelector('#dossier-texte[data-etape="question"]');
+    verifier("texte complet : « Modifier » ramène à l'étape", (await page.inputValue("#dossier-texte")) === T2);
     await page.screenshot({ path: path.join(VUES, "etape.png"), fullPage: true });
 
     // du dossier à l'entretien simulé de l'épreuve 2
@@ -212,14 +237,14 @@ const deborde = (page) => page.evaluate(() => document.documentElement.scrollWid
     verifier("autre appareil : le positionnement est retrouvé", (await page.locator('input[name="pos-a1-1"][value="1"]').isChecked()) && (await page.inputValue("#pos-note-a1-1")).includes("Conseil des maîtres"));
     for (const largeur of [390, 320]) {
       await page.setViewportSize({ width: largeur, height: 800 });
-      for (const vue of ["accueil", "dossier", "d-question", "position", "plan", "jury", "fiches"]) {
+      for (const vue of ["accueil", "dossier", "dossier-texte", "d-question", "position", "plan", "jury", "fiches"]) {
         await page.goto(BASE + "#" + vue); await page.waitForTimeout(350);
         verifier("téléphone " + largeur + " px, " + vue + " : pas de défilement horizontal", !(await deborde(page)));
         if (largeur === 390) await page.screenshot({ path: path.join(VUES, "tel-" + vue + ".png"), fullPage: vue !== "accueil" });
       }
     }
     await page.locator("#taille").click(); await page.locator("#taille").click();
-    for (const vue of ["accueil", "position", "plan", "dossier"]) {
+    for (const vue of ["accueil", "position", "plan", "dossier", "dossier-texte"]) {
       await page.goto(BASE + "#" + vue); await page.waitForTimeout(350);
       verifier("téléphone 320 px, très grand texte, " + vue + " : pas de défilement horizontal", !(await deborde(page)));
     }

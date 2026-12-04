@@ -54,6 +54,7 @@ function surVue(nom) { return (location.hash || "#accueil").slice(1) === nom; }
 function lundi(j) { return j - ((j + 3) % 7); }
 function jourIso(iso) { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ""); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000) : null; }
 function jourDe(horodatage) { const d = new Date(horodatage); return isNaN(d) ? null : Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
+function dateHeure(ms) { const d = new Date(ms); return isNaN(d) ? "date inconnue" : d.toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); }
 function dateJour(j) { return new Date(j * 86400000).toLocaleDateString("fr-FR", { timeZone: "UTC", day: "numeric", month: "long" }); }
 function gras(s) { return String(s).split(/\*\*(.+?)\*\*/g).map((p, i) => (i % 2 ? h("strong", { text: p }) : p)); }
 /* Texte simple -> paragraphes, listes à puces et intertitres. Tout passe par textContent. */
@@ -80,8 +81,10 @@ let admin = { invitations: null, contenus: null, usage: null, erreur: "", messag
 
 /* ---------- Progression (appareil et compte) ---------- */
 const etatVide = () => ({ v: 1, maj: 0, quiz: {}, lues: {}, examen: null, taille: 0, jury: { session: null, bilans: [], contexte: "" },
-  dossier: { parties: {}, relecture: null, anticipation: null, j: 0 },   // texte du dossier par étape, derniers retours, jour de la dernière modification
-  pos: {},        // auto-positionnement : { "a1-1": { n: 1 à 4, t: situation à citer } }
+  /* Dossier : texte par étape (parties), heure de la dernière modification de chaque étape (m), versions mises de côté
+     quand deux appareils ont modifié la même étape (autres), derniers retours, jour de la dernière modification (j). */
+  dossier: { parties: {}, m: {}, autres: {}, relecture: null, anticipation: null, j: 0 },
+  pos: {},        // auto-positionnement : { "a1-1": { n: 1 à 4, t: situation à citer, m: heure de modification } }
   hebdo: null }); // semaine en cours : { s: jour du lundi, q: réponses au quiz, cq et cf: objectifs fixés pour la semaine, ex: date d'épreuve prise en compte }
 function normaliser(o) {
   const e = Object.assign(etatVide(), o || {});
@@ -90,7 +93,7 @@ function normaliser(o) {
   if (!e.quiz || typeof e.quiz !== "object") e.quiz = {};
   if (!e.lues || typeof e.lues !== "object") e.lues = {};
   e.dossier = Object.assign(etatVide().dossier, e.dossier && typeof e.dossier === "object" ? e.dossier : {});
-  if (!e.dossier.parties || typeof e.dossier.parties !== "object") e.dossier.parties = {};
+  for (const k of ["parties", "m", "autres"]) if (!e.dossier[k] || typeof e.dossier[k] !== "object" || Array.isArray(e.dossier[k])) e.dossier[k] = {};
   if (!e.pos || typeof e.pos !== "object") e.pos = {};
   if (!e.hebdo || typeof e.hebdo !== "object") e.hebdo = null;
   return e;
@@ -100,6 +103,17 @@ function cleLocale() { return utilisateur ? CLE + ":" + utilisateur.id : null; }
 function lire() { const k = cleLocale(); try { const t = k && localStorage.getItem(k); if (t) return normaliser(JSON.parse(t)); } catch (e) {} return etatVide(); }
 let etat = etatVide();
 let syncOk = false, syncConfirmee = false, minuterie = null, enAttente = false, ecriture = false, aRecrire = false;
+/* Repère de synchronisation : la valeur « maj » de la dernière version que cet appareil a lue dans le compte ou y a écrite.
+   null : aucune ligne connue dans le compte ; -1 : une ligne existe, sans repère exploitable. */
+let base = null;
+/* Vrai tant qu'une copie laissée sur l'appareil par l'ancienne version du site, sans repère, n'a pas été comparée au compte. */
+let sansRepere = false;
+function lireBase() { const k = cleLocale(); try { const t = k && localStorage.getItem(k + ":sync"); const n = t == null ? NaN : Number(t); return Number.isFinite(n) ? n : null; } catch (e) { return null; } }
+function poserBase(v) {
+  base = v;
+  const k = cleLocale();
+  try { if (k) { localStorage.setItem(k + ":sync", v == null ? "aucune" : String(v)); } } catch (e) {}
+}
 function planifier(ms) { enAttente = true; clearTimeout(minuterie); minuterie = setTimeout(pousser, ms); }
 function enregistrer() {
   etat.maj = Date.now();
@@ -112,6 +126,104 @@ function enregistrer() {
 let differe = null;
 function enregistrerBientot() { clearTimeout(differe); differe = setTimeout(() => { differe = null; enregistrer(); }, 800); }
 function enregistrerDiffere() { if (differe) { clearTimeout(differe); differe = null; enregistrer(); } }
+
+/* Réunit deux versions de la progression qui ont divergé depuis « repere », la « maj » de leur dernière version
+   commune. Rien de ce qui a été écrit d'un côté n'est perdu : quand la même étape du dossier a été modifiée
+   des deux côtés, la plus récente est gardée et l'autre est mise de côté. */
+function fusionner(a, b, repere) {
+  const recent = b.maj > a.maj ? b : a, ancien = recent === a ? b : a;   // pour les réglages simples, la version la plus récente l'emporte
+  const f = normaliser(JSON.parse(JSON.stringify(recent)));
+  for (const [id, q] of Object.entries(ancien.quiz)) { const p = f.quiz[id]; if (!p || (q.n || 0) > (p.n || 0)) f.quiz[id] = q; }
+  for (const [id, j] of Object.entries(ancien.lues)) if (!f.lues[id]) f.lues[id] = j;
+  for (const [id, p] of Object.entries(ancien.pos)) { const q = f.pos[id]; if (!q || (p.m || 0) > (q.m || 0)) f.pos[id] = p; }
+  if (ancien.hebdo && (!f.hebdo || ancien.hebdo.s > f.hebdo.s)) f.hebdo = ancien.hebdo;
+  else if (ancien.hebdo && f.hebdo && ancien.hebdo.s === f.hebdo.s) f.hebdo.q = Math.max(f.hebdo.q || 0, ancien.hebdo.q || 0);
+  /* Entretiens : tous les bilans, et l'entretien le plus avancé ou commencé le plus récemment. */
+  const vus = new Set(f.jury.bilans.map(x => x.date));
+  f.jury.bilans = f.jury.bilans.concat(ancien.jury.bilans.filter(x => !vus.has(x.date))).sort((x, y) => (x.date < y.date ? 1 : -1)).slice(0, 5);
+  const sa = ancien.jury.session, sf = f.jury.session, neuf = x => x && Date.parse(x.debut) > repere;
+  if (sa && sf && sa.debut === sf.debut) { if (sa.tours.length > sf.tours.length || (sa.termine && !sf.termine)) f.jury.session = sa; }
+  else if (neuf(sa) && (!neuf(sf) || sa.debut > sf.debut)) f.jury.session = sa;
+  /* Dossier, étape par étape. */
+  const da = a.dossier, db = b.dossier, d = f.dossier, autres = {};
+  const texte = (x, id) => (typeof x.parties[id] === "string" ? x.parties[id] : "");
+  const heure = (e, id) => Number(e.dossier.m[id]) || (texte(e.dossier, id).trim() ? Number(e.maj) || 0 : 0);   // sans heure connue : celle de la version entière
+  const deCote = (id, v) => { if (!v || typeof v.texte !== "string" || !v.texte.trim()) return; const l = autres[id] || (autres[id] = []); if (!l.some(x => x.texte === v.texte)) l.push({ texte: v.texte, date: Number(v.date) || 0 }); };
+  for (const x of [da, db]) for (const [id, l] of Object.entries(x.autres)) if (Array.isArray(l)) l.forEach(v => deCote(id, v));
+  d.parties = {}; d.m = {}; d.autres = {};
+  for (const id of new Set(Object.keys(da.parties).concat(Object.keys(db.parties), Object.keys(da.m), Object.keys(db.m), Object.keys(autres)))) {
+    const ta = texte(da, id), tb = texte(db, id), ha = heure(a, id), hb = heure(b, id);
+    let garde = ta, quand = Math.max(ha, hb);
+    if (ta !== tb) {
+      const ca = ha > repere, cb = hb > repere;
+      const prendA = ca !== cb ? ca : ha > hb;   // un seul côté a changé depuis le repère : c'est lui ; sinon, le plus récent
+      garde = prendA ? ta : tb; quand = prendA ? ha : hb;
+      if (ca === cb) deCote(id, prendA ? { texte: tb, date: hb } : { texte: ta, date: ha });
+    }
+    if (garde.trim()) d.parties[id] = garde;
+    if (quand) d.m[id] = quand;
+    const reste = (autres[id] || []).filter(v => v.texte !== garde).sort((x, y) => y.date - x.date).slice(0, 2);
+    if (reste.length) d.autres[id] = reste;
+  }
+  for (const k of ["relecture", "anticipation"]) { const x = da[k], y = db[k]; d[k] = !x ? y : !y ? x : (x.date >= y.date ? x : y); }
+  d.j = Math.max(da.j || 0, db.j || 0);
+  return f;
+}
+/* Prend en compte la version du compte : elle remplace celle de l'appareil s'il n'a rien de neuf, sinon les deux sont réunies. */
+function integrer(d) {
+  enregistrerDiffere();
+  const distant = normaliser(d), dm = Number(distant.maj), avant = etat, ancienne = sansRepere;
+  sansRepere = false;
+  /* Copie sans repère : on ne sait pas ce qu'elle a de neuf. Comme avant, la plus récente des deux l'emporte, une seule fois. */
+  if (!etat.maj || (base != null && etat.maj === base) || (ancienne && dm > etat.maj)) etat = distant;                 // rien de neuf sur cet appareil
+  else if (dm === etat.maj || (base != null && dm === base) || ancienne) { /* le compte n'a pas changé : l'appareil est à jour ou en avance */ }
+  else { etat = fusionner(etat, distant, base > 0 ? base : 0); etat.maj = Math.max(Date.now(), (dm || 0) + 1); }
+  /* Un entretien en cours garde le même objet : la page ouverte continue d'y écrire. */
+  const sa = avant.jury.session, sn = etat.jury.session;
+  if (sa && sn && sa !== sn && sa.debut === sn.debut && sa.tours.length === sn.tours.length) etat.jury.session = sa;
+  poserBase(Number.isFinite(dm) ? dm : -1);
+  try { localStorage.setItem(cleLocale(), JSON.stringify(etat)); } catch (e) {}
+  appliquerTaille();
+}
+/* Après une mise à jour venue du compte, on redessine la page, sauf si la personne est en train d'écrire
+   dans un champ que cette mise à jour ne touche pas. */
+function apresFusion() {
+  if (!D) return;
+  const a = document.activeElement, saisie = a && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && a.type !== "radio" && a.type !== "checkbox"));
+  const z = document.getElementById("dossier-texte");
+  if (!saisie || (z && z.value !== texteEtape(z.dataset.etape))) { rendre(); return; }
+  /* Étape en cours d'écriture, texte inchangé : si une version vient d'être mise de côté, on l'annonce sans déplacer le curseur. */
+  if (a === z && document.querySelectorAll("#autres-versions details").length !== versionsDeCote(z.dataset.etape).length) {
+    const debut = z.selectionStart, fin = z.selectionEnd, haut = z.scrollTop;
+    rendre();
+    const n = document.getElementById("dossier-texte");
+    if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(debut, fin); } catch (e) {} n.scrollTop = haut; }
+  }
+}
+/* Écrit la progression dans le compte, à condition qu'il n'ait pas changé depuis le repère ; sinon, reprend
+   d'abord sa version. Un autre appareil ne peut donc pas être écrasé sans avoir été lu. Rend true si c'est écrit. */
+async function ecrire(moi) {
+  for (let essai = 0; essai < 3; essai++) {
+    const copie = JSON.parse(JSON.stringify(etat)), ligne = { etat: copie, maj: new Date().toISOString() };
+    if (base == null) {
+      const r = await sb.from("progressions").insert(Object.assign({ user_id: moi }, ligne));
+      if (!utilisateur || utilisateur.id !== moi) return false;
+      if (!r.error) { poserBase(copie.maj); return true; }
+      if (r.error.code !== "23505") return false;
+    } else {
+      let q = sb.from("progressions").update(ligne).eq("user_id", moi);
+      if (base >= 0) q = q.eq("etat->>maj", String(base));
+      const r = await q.select("user_id");
+      if (!utilisateur || utilisateur.id !== moi || r.error) return false;
+      if (r.data && r.data.length) { poserBase(copie.maj); return true; }
+    }
+    const d = await sb.from("progressions").select("etat").eq("user_id", moi).maybeSingle();
+    if (d.error || !utilisateur || utilisateur.id !== moi) return false;
+    if (!d.data) { poserBase(null); continue; }
+    integrer(d.data.etat); apresFusion();
+  }
+  return false;
+}
 async function pousser() {
   clearTimeout(minuterie); enAttente = false;
   if (!sb || !utilisateur || !syncOk) return;
@@ -119,38 +231,54 @@ async function pousser() {
   ecriture = true; aRecrire = false;
   const moi = utilisateur.id;
   let echec = false;
-  try { const r = await sb.from("progressions").upsert({ user_id: moi, etat: etat, maj: new Date().toISOString() }); echec = !!r.error; }
-  catch (e) { echec = true; }
+  try { echec = !(await ecrire(moi)); } catch (e) { echec = true; }
   ecriture = false;
   if (!utilisateur || utilisateur.id !== moi) return;
   syncConfirmee = !echec;
   piedSync();
   if (echec) planifier(30000);
-  else if (aRecrire) await pousser();
+  else if (aRecrire || etat.maj !== base) await pousser();
 }
 async function initSync() {
   const moi = utilisateur.id;
   try {
     const r = await sb.from("progressions").select("etat").eq("user_id", moi).maybeSingle();
     if (r.error || !utilisateur || utilisateur.id !== moi) return;
-    const d = r.data && r.data.etat;
     syncOk = true;
-    if (d && Number(d.maj) > etat.maj) {
-      etat = normaliser(d);
-      try { localStorage.setItem(cleLocale(), JSON.stringify(etat)); } catch (e) {}
-      syncConfirmee = true;
-      appliquerTaille();
-    } else if (etat.maj && (!d || Number(d.maj) < etat.maj)) pousser();
-    else syncConfirmee = !!d;
+    if (!r.data) { sansRepere = false; poserBase(null); if (etat.maj) pousser(); }
+    else {
+      integrer(r.data.etat);
+      if (etat.maj !== base) pousser(); else syncConfirmee = true;
+    }
     piedSync();
   } catch (e) {}
 }
+/* Quand on revient sur la page ou sur le dossier, on regarde si un autre appareil a écrit entre-temps. */
+let dernierControle = 0;
+async function verifierDistant() {
+  if (!sb || !utilisateur || !syncOk || !D || ecriture || Date.now() - dernierControle < 15000) return;
+  dernierControle = Date.now();
+  const moi = utilisateur.id, encore = () => utilisateur && utilisateur.id === moi && !ecriture;
+  try {
+    const r = await sb.from("progressions").select("m:etat->>maj").eq("user_id", moi).maybeSingle();
+    if (r.error || !r.data || !encore() || (base != null && Number(r.data.m) === base)) return;
+    const d = await sb.from("progressions").select("etat").eq("user_id", moi).maybeSingle();
+    if (d.error || !d.data || !encore()) return;
+    integrer(d.data.etat); apresFusion();
+    if (etat.maj !== base) pousser(); else { syncConfirmee = true; piedSync(); }
+  } catch (e) {}
+}
+window.addEventListener("focus", verifierDistant);
+setInterval(() => { if (document.visibilityState === "visible") verifierDistant(); }, 60000);
 function piedSync() {
   document.getElementById("pied-sync").textContent = !utilisateur ? ""
     : (syncOk && syncConfirmee) ? "Votre progression est enregistrée sur cet appareil et dans votre compte : vous la retrouvez sur vos autres appareils."
     : "Votre progression est enregistrée sur cet appareil.";
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "hidden") return; enregistrerDiffere(); if (enAttente) pousser(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "hidden") { verifierDistant(); return; }
+  enregistrerDiffere(); if (enAttente) pousser();
+});
 
 /* ---------- Taille du texte ---------- */
 function appliquerTaille() {
@@ -666,6 +794,7 @@ function vueBilan(s) {
 
 /* ---------- Atelier dossier (épreuve 2) ---------- */
 function texteEtape(id) { const t = etat.dossier.parties[id]; return typeof t === "string" ? t : ""; }
+function versionsDeCote(id) { const l = etat.dossier.autres[id]; return Array.isArray(l) ? l.filter(v => v && typeof v.texte === "string") : []; }
 function bilanDossier() {
   const etapes = D.dossier.map(e => ({ e, n: texteEtape(e.id).trim().length }));
   return { etapes, total: etapes.reduce((s, x) => s + x.n, 0), faites: etapes.filter(x => x.n >= SEUIL_ETAPE).length,
@@ -723,7 +852,8 @@ function vueDossier() {
   ctx.addEventListener("input", () => { etat.jury.contexte = ctx.value.trim(); enregistrerBientot(); });
   const etapes = h("ol", { class: "etapes" }, b.etapes.map((x, i) => h("li", null, h("a", { href: "#d-" + x.e.id },
     h("span", { class: "num", "aria-hidden": "true" }, String(i + 1)),
-    h("span", null, h("span", { class: "titre" }, x.e.titre), h("span", { class: "res" }, x.e.questions[0])),
+    h("span", null, h("span", { class: "titre" }, x.e.titre),
+      versionsDeCote(x.e.id).length ? h("span", { class: "res" }, h("span", { class: "pastille attention" }, "une autre version a été mise de côté")) : h("span", { class: "res" }, x.e.questions[0])),
     x.n >= SEUIL_ETAPE ? h("span", { class: "pastille ok" }, nombre(x.n) + " caractères")
       : x.n ? h("span", { class: "pastille attention" }, "commencée") : h("span", { class: "pastille" }, "à commencer")))));
   const carte = (type) => {
@@ -753,7 +883,9 @@ function vueDossier() {
     h("section", { class: "pile" },
       h("div", { class: "entete" }, h("h2", null, "Votre plan de travail"),
         h("span", { class: "pastille" + (b.faites === b.etapes.length ? " ok" : "") }, b.faites + " sur " + b.etapes.length + " étapes rédigées")),
-      etapes),
+      etapes,
+      b.total ? h("div", { class: "rang" }, h("a", { class: "btn sec", href: "#dossier-texte" }, "Voir et exporter le texte complet"),
+        h("span", { class: "petit doux" }, nombre(b.total) + " caractères au total")) : null),
     h("section", { class: "pile" },
       h("h2", null, "Faire relire votre texte"),
       h("p", { class: "note alerte" }, "N'écrivez aucun nom d'élève, de famille, de collègue ou d'établissement : désignez les élèves par une initiale ou un prénom d'emprunt."),
@@ -784,16 +916,42 @@ function vueEtape(id) {
   const i = D.dossier.findIndex(e => e.id === id);
   if (i < 0) { location.hash = "#dossier"; return; }
   const e = D.dossier[i], avant = D.dossier[i - 1], apres = D.dossier[i + 1];
-  const zone = h("textarea", { id: "dossier-texte", maxlength: String(e.max), value: texteEtape(e.id) });
+  const zone = h("textarea", { id: "dossier-texte", "data-etape": e.id, maxlength: String(e.max), value: texteEtape(e.id) });
   zone.style.minHeight = "18rem";
   const compteur = h("span", { class: "petit doux" });
   const compter = () => { compteur.textContent = nombre(zone.value.length) + " sur " + nombre(e.max) + " caractères · enregistré automatiquement"; };
   zone.addEventListener("input", () => {
     if (zone.value.trim()) etat.dossier.parties[e.id] = zone.value; else delete etat.dossier.parties[e.id];
-    etat.dossier.j = jour();
+    etat.dossier.m[e.id] = Date.now(); etat.dossier.j = jour();
     compter(); enregistrerBientot();
   });
   compter();
+  /* Versions mises de côté quand deux appareils ont modifié cette étape chacun de leur côté. */
+  const autres = versionsDeCote(e.id);
+  const ranger = () => { if (!etat.dossier.autres[e.id].length) delete etat.dossier.autres[e.id]; enregistrer(); rendre(); };
+  const blocAutres = autres.length ? h("section", { class: "note alerte pile", id: "autres-versions" },
+    h("h3", null, autres.length > 1 ? "D'autres versions de ce texte ont été mises de côté" : "Une autre version de ce texte a été mise de côté"),
+    h("p", null, "Cette étape a été modifiée sur deux appareils qui ne s'étaient pas mis à jour entre-temps. Rien n'est perdu : comparez, puis gardez ce qui vous convient."),
+    h("div", null, autres.map((v) => {
+      const retirer = h("button", { class: "lien", type: "button" }, "Supprimer cette version");
+      retirer.addEventListener("click", () => {
+        if (!retirer.dataset.sur) { retirer.dataset.sur = "1"; retirer.textContent = "Confirmer la suppression"; return; }
+        const l = etat.dossier.autres[e.id], k = l.indexOf(v); if (k >= 0) l.splice(k, 1); ranger();
+      });
+      return h("details", null, h("summary", null, "Version du " + dateHeure(v.date) + " (" + nombre(v.texte.length) + " caractères)"),
+        h("div", { class: "pile", style: "padding-top:.6rem" }, h("div", { class: "texte-dossier" }, v.texte),
+          h("div", { class: "rang" },
+            h("button", { class: "btn sec mini", type: "button", onclick: () => {
+              /* Les deux textes échangent leur place : celui qui était affiché passe de côté. */
+              enregistrerDiffere();
+              const l = etat.dossier.autres[e.id], k = l.indexOf(v), actuel = texteEtape(e.id);
+              if (k < 0) return;
+              if (actuel.trim()) l[k] = { texte: actuel, date: Number(etat.dossier.m[e.id]) || Date.now() }; else l.splice(k, 1);
+              etat.dossier.parties[e.id] = v.texte; etat.dossier.m[e.id] = Date.now(); etat.dossier.j = jour();
+              ranger();
+            } }, "Reprendre cette version"),
+            retirer)));
+    }))) : null;
   afficher(h("article", { class: "fiche pile" },
     h("p", null, h("a", { href: "#dossier" }, "← Atelier dossier")),
     h("div", null, h("span", { class: "etiquette" }, "Étape " + (i + 1) + " sur " + D.dossier.length), h("h1", null, e.titre)),
@@ -802,9 +960,43 @@ function vueEtape(id) {
     h("section", null, h("h3", null, "Pièges à éviter"), h("ul", null, e.pieges.map(q => h("li", null, q)))),
     h("div", { class: "champ" }, h("label", { for: "dossier-texte" }, e.champ),
       h("span", { class: "aide" }, "Sans nom d'élève, de famille, de collègue ni d'établissement."), zone, compteur),
+    blocAutres,
     h("div", { class: "rang" },
       apres ? h("a", { class: "btn", href: "#d-" + apres.id }, "Étape suivante : " + apres.court.toLowerCase() + " →") : h("a", { class: "btn", href: "#dossier" }, "Terminer et revenir à l'atelier"),
       avant ? h("a", { class: "btn discret", href: "#d-" + avant.id }, "← Étape précédente") : null)));
+}
+
+/* Le texte entier, dans l'ordre des étapes, pour le relire d'une traite et le sortir de l'outil. */
+function vueTexteDossier() {
+  const parts = D.dossier.map(e => ({ e, t: texteEtape(e.id).trim() })).filter(x => x.t);
+  if (!parts.length) { location.hash = "#dossier"; return; }
+  const complet = parts.map(x => x.e.titre.toUpperCase() + "\n\n" + x.t).join("\n\n\n");
+  const mots = parts.reduce((n, x) => n + (x.t.match(/\S+/g) || []).length, 0), signes = parts.reduce((n, x) => n + x.t.length, 0);
+  const info = h("p", { class: "petit doux sans-impression", role: "status" });
+  const copier = async () => {
+    try { await navigator.clipboard.writeText(complet); info.textContent = "Texte copié : collez-le dans votre traitement de texte."; }
+    catch (e) { info.textContent = "La copie n'a pas abouti sur cet appareil : téléchargez le fichier, ou sélectionnez le texte ci-dessous."; }
+  };
+  const telecharger = () => {
+    /* Fichier texte lisible partout : marque d'encodage en tête et fins de ligne de Windows. */
+    const url = URL.createObjectURL(new Blob(["\ufeff" + complet.replace(/\r?\n/g, "\r\n")], { type: "text/plain;charset=utf-8" }));
+    const a = h("a", { href: url, download: "dossier-cappei.txt" });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    info.textContent = "Fichier « dossier-cappei.txt » téléchargé.";
+  };
+  afficher(h("article", { class: "fiche pile" },
+    h("p", { class: "sans-impression" }, h("a", { href: "#dossier" }, "← Atelier dossier")),
+    h("div", null, h("span", { class: "etiquette sans-impression" }, "Épreuve 2"), h("h1", null, "Votre texte complet"),
+      h("p", { class: "doux sans-impression" }, nombre(mots) + " mots, " + nombre(signes) + " caractères espaces compris. Les titres sont ceux du plan de travail : gardez-les ou remplacez-les par les vôtres.")),
+    h("div", { class: "rang sans-impression" },
+      h("button", { class: "btn", type: "button", onclick: copier }, "Copier le texte"),
+      h("button", { class: "btn sec", type: "button", onclick: telecharger }, "Télécharger (.txt)"),
+      h("button", { class: "btn sec", type: "button", onclick: () => window.print() }, "Imprimer")),
+    info,
+    parts.map(x => h("section", null,
+      h("div", { class: "entete" }, h("h2", null, x.e.titre), h("a", { class: "petit sans-impression", href: "#d-" + x.e.id }, "Modifier")),
+      h("div", { class: "texte-dossier" }, x.t)))));
 }
 
 /* ---------- Auto-positionnement sur le référentiel ---------- */
@@ -832,11 +1024,11 @@ function vuePosition() {
     const p = etat.pos[c.id] || {};
     const champNote = h("input", { type: "text", id: "pos-note-" + c.id, maxlength: "300", value: typeof p.t === "string" ? p.t : "", placeholder: "Par exemple : la co-intervention en CE2 sur la résolution de problèmes" });
     const note = h("div", { class: "champ", hidden: !niveau(c.id) }, h("label", { for: "pos-note-" + c.id, class: "petit" }, "Situation que vous pourriez citer (facultatif)"), champNote);
-    champNote.addEventListener("input", () => { if (etat.pos[c.id]) { etat.pos[c.id].t = champNote.value; enregistrerBientot(); } });
+    champNote.addEventListener("input", () => { if (etat.pos[c.id]) { etat.pos[c.id].t = champNote.value; etat.pos[c.id].m = Date.now(); enregistrerBientot(); } });
     const choix = NIVEAUX.map((nv, i) => {
       const radio = h("input", { type: "radio", name: "pos-" + c.id, value: String(i + 1), "aria-label": (i + 1) + " : " + nv[1] });
       radio.checked = niveau(c.id) === i + 1;
-      radio.addEventListener("change", () => { etat.pos[c.id] = { n: i + 1, t: champNote.value }; enregistrer(); note.hidden = false; majResume(); });
+      radio.addEventListener("change", () => { etat.pos[c.id] = { n: i + 1, t: champNote.value, m: Date.now() }; enregistrer(); note.hidden = false; majResume(); });
       return h("label", { class: "niveau", title: nv[1] }, radio, h("span", { "aria-hidden": "true" }, h("b", null, String(i + 1)), " " + nv[0]));
     });
     return h("div", { class: "comp", role: "group", "aria-labelledby": "pos-titre-" + c.id },
@@ -1020,6 +1212,7 @@ function rendre() {
   else if (nom === "jury") vueJury();
   else if (nom === "sigles") vueSigles();
   else if (nom === "dossier") vueDossier();
+  else if (nom === "dossier-texte") { rubrique = "dossier"; vueTexteDossier(); }
   else if (nom.slice(0, 2) === "d-") { rubrique = "dossier"; vueEtape(nom.slice(2)); }
   else if (nom === "plan") { rubrique = "accueil"; vuePlan(); }
   else if (nom === "position") { rubrique = "accueil"; vuePosition(); }
@@ -1031,6 +1224,7 @@ function rendre() {
 }
 window.addEventListener("hashchange", () => {
   enregistrerDiffere();
+  if (/^#(dossier|d-)/.test(location.hash || "")) verifierDistant();
   if ((location.hash || "").slice(1) !== "jury") { prepa = null; banque = null; }
   if ((location.hash || "").slice(1) !== "admin") admin.invitations = null;
   rendre();
@@ -1124,7 +1318,7 @@ async function deconnecter() {
   if (syncOk && (enAttente || ecriture)) { try { await pousser(); } catch (e) {} }
   /* La copie de l'appareil n'est retirée que si le compte en ligne est à jour. */
   const k = cleLocale();
-  if (k && syncOk && syncConfirmee && !enAttente && !ecriture) { try { localStorage.removeItem(k); } catch (e) {} }
+  if (k && syncOk && syncConfirmee && !enAttente && !ecriture) { try { localStorage.removeItem(k); localStorage.removeItem(k + ":sync"); } catch (e) {} }
   await sb.auth.signOut({ scope: "local" });
 }
 function surSession(s) {
@@ -1136,7 +1330,10 @@ function surSession(s) {
   utilisateur = u; acces = null; D = null; session = null; prepa = null; banque = null; appel = null; appelD = null; aMontrer = null;
   syncOk = false; syncConfirmee = false; enAttente = false; restantJury = null;
   admin = { invitations: null, contenus: null, usage: null, erreur: "", message: "" };
-  etat = lire(); appliquerTaille(); piedCompte(); piedSync();
+  etat = lire(); base = lireBase(); dernierControle = 0;
+  sansRepere = false;
+  try { sansRepere = !!(u && etat.maj) && localStorage.getItem(cleLocale() + ":sync") == null; } catch (e) {}
+  appliquerTaille(); piedCompte(); piedSync();
   if (!u) { barre(false); connexion = { etape: "adresse", email: "", erreur: "", info: "" }; vueConnexion(); return; }
   ouvrir();
 }
