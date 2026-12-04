@@ -1,8 +1,10 @@
 # Prépa CAPPEI
 
 Outil de révision pour le CAPPEI (certificat d'aptitude professionnelle aux
-pratiques de l'éducation inclusive) : fiches, quiz à répétition espacée, sigles
-et entretien simulé avec le jury. L'accès est réservé aux personnes invitées.
+pratiques de l'éducation inclusive) : fiches, quiz à répétition espacée, sigles,
+entretien simulé avec le jury, atelier pour le dossier de l'épreuve 2,
+auto-positionnement sur le référentiel et plan de révision jusqu'à l'épreuve.
+L'accès est réservé aux personnes invitées.
 
 Outil indépendant, sans lien avec le ministère de l'Éducation nationale.
 
@@ -10,12 +12,12 @@ Outil indépendant, sans lien avec le ministère de l'Éducation nationale.
 
 | Dossier | Rôle |
 |---|---|
-| `src/` | Les contenus, à la main : fiches, questions, sigles, épreuves, référentiel. |
+| `src/` | Les contenus, à la main : fiches, questions, sigles, épreuves, référentiel, étapes du dossier, lien entre compétences et fiches. |
 | `build.py` | Contrôle les contenus et produit `data/*.json`. |
 | `data/` | Les contenus prêts à publier (produits par `build.py`). |
 | `site/` | Le site : pages, polices et bibliothèque de connexion. Aucun contenu de révision n'y figure. |
 | `supabase/migrations/` | La base : invitations, contenus, progression, journal du jury, règles d'accès. |
-| `supabase/functions/jury/` | La fonction serveur qui interroge Claude pour l'entretien simulé. |
+| `supabase/functions/jury/` | La fonction serveur qui interroge Claude pour l'entretien simulé et pour le travail sur le dossier. |
 | `essais/` | Les vérifications automatiques (règles d'accès, parcours dans le navigateur). |
 | `recherche/` | Les deux rapports de sources qui ont servi à rédiger et contrôler les fiches. |
 | `artifact/` | La première version, publiée comme page claude.ai (sans comptes). |
@@ -43,20 +45,40 @@ Le script signale toute erreur (identifiant en double, thème inconnu, question
 sans explication…). Ensuite, dans le site, page **Administration** → « Remplacer
 des contenus » : choisissez les fichiers de `data/` à publier.
 
+## Le dossier, le positionnement et le plan
+
+- **Atelier dossier** (`src/dossier.json`) : six étapes, chacune avec son but,
+  des questions pour guider l'écriture et les pièges à éviter. Le candidat écrit
+  son texte dans le site ; il est enregistré avec sa progression. Deux demandes
+  à Claude sont possibles : une relecture critique et la liste des questions
+  que la commission posera probablement. L'outil ne rédige pas à la place du
+  candidat, et seul le texte est transmis, pas les documents.
+- **Auto-positionnement** (`src/positionnement.json`) : pour chacune des vingt
+  compétences du référentiel, le candidat se situe sur quatre niveaux. Le
+  fichier relie chaque compétence aux fiches qui la travaillent.
+- **Plan de révision** : calculé dans le navigateur à partir de la date de
+  l'épreuve, des fiches lues et du positionnement. Les fiches sur l'examen
+  viennent d'abord, puis celles des compétences jugées les moins sûres ; la
+  dernière semaine est gardée pour réviser. Les objectifs de la semaine (fiches,
+  questions de quiz, un entretien simulé, une étape du dossier) sont fixés le
+  lundi et ne bougent plus de la semaine.
+
 ## Le jury simulé
 
 `supabase/functions/jury/index.ts` reçoit l'épreuve et le fil de l'entretien,
-vérifie l'accès et les plafonds, compose les consignes à partir des contenus
-publiés et renvoie la réponse de Claude au fil de l'eau.
+ou le texte du dossier pour une relecture, vérifie l'accès et les plafonds,
+compose les consignes à partir des contenus publiés et renvoie la réponse de
+Claude au fil de l'eau.
 
 - Modèle : `claude-opus-5-5` (modifiable par le secret `JURY_MODELE`), effort
-  `low` pour les questions et `medium` pour le bilan, repli automatique sur le
+  `low` pour les questions, `medium` pour le bilan et le dossier, repli automatique sur le
   modèle recommandé si une demande est déclinée.
 - Plafonds sur 24 heures glissantes, dans la table `private.reglages` :
   40 échanges par personne, 400 pour l'ensemble du site. Chaque question et
-  chaque bilan compte pour un échange.
+  chaque bilan compte pour un échange ; une relecture de dossier ou une liste
+  de questions probables en compte cinq (colonne `poids` du journal).
 - Le journal `jury_appels` garde le nombre de jetons de chaque échange, jamais
-  le texte des entretiens.
+  le texte des entretiens ni celui des dossiers.
 
 ## Mise en service (à faire une fois)
 
@@ -115,9 +137,15 @@ python3 essais/regles.py data
 python3 essais/sessions.py && node essais/site.js
 ```
 
-Le premier contrôle les règles d'accès sur l'API réelle ; le second parcourt le
-site dans un navigateur (le site doit être servi sur le port 8770). Supprimez
-les comptes d'essai ensuite.
+```bash
+python3 essais/dossier.py
+```
+
+Le premier contrôle les règles d'accès sur l'API réelle ; le deuxième parcourt le
+site dans un navigateur (le site doit être servi sur le port 8770), en simulant
+les réponses de Claude ; le troisième appelle réellement Claude (une question
+d'entretien, une relecture et une liste de questions probables sur un dossier
+fictif, soit onze échanges facturés). Supprimez les comptes d'essai ensuite.
 
 ## Bibliothèques et polices embarquées
 

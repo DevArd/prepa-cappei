@@ -1,7 +1,7 @@
 import json, os, sys, urllib.request, urllib.error
 URL = "https://ekueytadcmacczuwnzov.supabase.co"
 CLE = "sb_publishable_U5EL4vFhcfzNqBJxI4DG8g_IRtaaEVl"
-MDP = os.environ["ESSAI_MDP"]  # mot de passe des comptes d'essai, jamais écrit dans le dépôt
+MDP = os.environ.get("ESSAI_MDP")  # mot de passe des comptes d'essai, jamais écrit dans le dépôt
 
 def appel(methode, chemin, corps=None, jeton=None, entetes=None):
     h = {"apikey": CLE, "Content-Type": "application/json"}
